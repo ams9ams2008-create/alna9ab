@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>alna9ab | لعبة النصاب</title>
+  <title>لعبة النصّاب | alna9ab</title>
+  <meta name="description" content="لعبة النصّاب alna9ab - لعبة جماعية أونلاين وبالجلسة: الكل يجاوب على نفس السؤال إلا واحد عنده سؤال مختلف ويحاول يرقعها!" />
   <style>
     :root {
       --bg: #FFF9F0;
@@ -79,7 +80,7 @@
       align-items: center;
       gap: 8px;
       font-weight: 900;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--secondary);
       cursor: pointer;
     }
@@ -101,7 +102,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       background: #FFF3CD;
       color: #856404;
@@ -152,7 +153,7 @@
     }
 
     h2 {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--secondary);
       text-align: center;
@@ -161,18 +162,18 @@
     p.subtitle {
       text-align: center;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
       line-height: 1.6;
       margin-top: 6px;
     }
 
     .btn {
       width: 100%;
-      padding: 16px 20px;
+      padding: 15px 20px;
       text-decoration: none;
       border: none;
       border-radius: 18px;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -181,6 +182,7 @@
       justify-content: center;
       gap: 10px;
       touch-action: manipulation;
+      user-select: none;
     }
 
     .btn:active {
@@ -205,6 +207,14 @@
 
     .btn-teal:active {
       box-shadow: 0 2px 0 var(--teal-dark);
+    }
+
+    .btn-amber {
+      background: var(--accent);
+      color: #1E1E2F;
+      box-shadow: 0 4px 0 #D99B00;
+      font-size: 0.98rem;
+      padding: 12px 16px;
     }
 
     .btn-outline {
@@ -234,6 +244,7 @@
       text-align: right;
       box-shadow: 0 6px 0 var(--border);
       touch-action: manipulation;
+      user-select: none;
     }
 
     .mode-card:hover {
@@ -284,6 +295,110 @@
       margin-bottom: 4px;
     }
 
+    /* Categories Selector */
+    .cat-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+    }
+
+    .cat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cat-header span {
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: var(--secondary);
+    }
+
+    .cat-toggle-all {
+      background: #F1F5F9;
+      border: 1.5px solid #CBD5E1;
+      color: var(--secondary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: right;
+      transition: all 0.12s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .cat-pill.selected {
+      background: #FFF6F4;
+      border-color: var(--primary);
+      box-shadow: 0 3px 0 #FFD6CC;
+    }
+
+    .cat-pill-title {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--secondary);
+      display: block;
+    }
+
+    .cat-pill-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .cat-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid #CBD5E1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .cat-pill.selected .cat-check {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .active-cats-badge {
+      background: #EFF6FF;
+      border: 1.5px solid #BFDBFE;
+      color: #1E40AF;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-align: center;
+      margin-top: 10px;
+    }
+
     .input-row {
       display: flex;
       gap: 10px;
@@ -319,41 +434,52 @@
       cursor: pointer;
       white-space: nowrap;
       touch-action: manipulation;
+      user-select: none;
     }
 
     .players-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 16px;
+      margin-top: 12px;
     }
 
     .player-chip {
       background: #F1F5F9;
       border: 2px solid #E2E8F0;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 14px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       display: flex;
       align-items: center;
       gap: 8px;
       color: var(--secondary);
     }
 
-    .player-chip button {
-      background: #FFCDD2;
-      color: #C62828;
-      border: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
+    .player-chip.is-host {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+    }
+
+    .kick-btn {
+      background: #FEE2E2;
+      color: #DC2626;
+      border: 1.5px solid #FCA5A5;
+      padding: 2px 8px;
+      border-radius: 8px;
       font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
+      font-size: 0.78rem;
+      touch-action: manipulation;
+    }
+
+    .kick-btn:hover {
+      background: #DC2626;
+      color: #fff;
     }
 
     .pass-box {
@@ -381,6 +507,18 @@
       font-weight: 900;
       color: var(--primary);
       margin: 6px 0;
+    }
+
+    .cat-pill-mini {
+      display: inline-block;
+      background: rgba(255, 183, 3, 0.2);
+      color: var(--accent);
+      border: 1px solid rgba(255, 183, 3, 0.45);
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 8px;
     }
 
     .question-box {
@@ -471,6 +609,7 @@
       align-items: center;
       transition: all 0.15s;
       touch-action: manipulation;
+      user-select: none;
     }
 
     .vote-option:hover {
@@ -570,6 +709,15 @@
       margin-top: 10px;
     }
 
+    .host-controls-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 2px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     #confettiCanvas {
       position: fixed;
       top: 0;
@@ -596,7 +744,7 @@
         <span>alna9ab • النصّاب</span>
       </div>
       <div class="q-counter">
-        <span>الأسئلة: <strong id="remainingCount">100</strong>/100</span>
+        <span>الأسئلة: <strong id="remainingCount">0</strong>/<strong id="totalCount">0</strong></span>
         <button type="button" class="reset-q-btn" onclick="resetUsedQuestions()">تصفير</button>
       </div>
     </div>
@@ -614,7 +762,7 @@
         <div class="mode-info">
           <span class="badge-tag">الخيار الأساسي • بدون نت</span>
           <h3>اللعب بجلسة (تمرير الجوال)</h3>
-          <p>اجمع الشباب ومرروا جوال واحد بينكم، الكل يكتب إجابته وبعدها يبدأ التصويت!</p>
+          <p>اجمع الشباب ومرروا جوال واحد بينكم، اختر الفئات والكل يكتب إجابته!</p>
         </div>
       </button>
 
@@ -623,7 +771,7 @@
         <div class="mode-info">
           <span class="badge-tag" style="background: var(--secondary);">كل لاعب من جواله</span>
           <h3>لعب أونلاين (رابط مباشر)</h3>
-          <p>أنشئ غرفة وأرسل الرابط لخوياك في الواتساب عشان يدخلون معك من جوالاتهم.</p>
+          <p>أنشئ غرفة، حدد الفئات، وأرسل الرابط لخوياك في الواتساب.</p>
         </div>
       </button>
     </div>
@@ -631,8 +779,8 @@
     <!-- SCREEN 2: LOCAL SETUP -->
     <div id="screen-local-setup" class="screen">
       <div class="card">
-        <h2>إضافة اللاعبين</h2>
-        <p class="subtitle">اكتب أسماء الموجودين بالجلسة (3 لاعبين على الأقل)</p>
+        <h2>إعداد الجلسة</h2>
+        <p class="subtitle">أضف أسماء اللاعبين (3 على الأقل) واختر فئات الأسئلة</p>
 
         <div class="input-row">
           <input type="text" id="playerNameInput" placeholder="اكتب اسم اللاعب..." maxlength="20" onkeypress="if(event.key==='Enter') addLocalPlayer()" />
@@ -641,7 +789,16 @@
 
         <div id="localPlayersList" class="players-list"></div>
 
-        <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px;">
+        <!-- Category Selector for Local -->
+        <div class="cat-section">
+          <div class="cat-header">
+            <span>📂 فئات الأسئلة:</span>
+            <button type="button" class="cat-toggle-all" onclick="toggleAllCategories('local')">تحديد / إلغاء الكل</button>
+          </div>
+          <div id="localCategoriesGrid" class="cat-grid"></div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
           <button type="button" id="startLocalGameBtn" class="btn btn-primary" onclick="beginLocalRound()" disabled>
             🚀 بدء اللعب
           </button>
@@ -656,8 +813,12 @@
         <div class="big-avatar" id="passAvatar">؟</div>
         <p style="font-size: 1.1rem; color: var(--muted); font-weight: 700;">عطوا الجوال لـ</p>
         <div class="player-turn-name" id="passPlayerName">اللاعب</div>
-        <p class="subtitle" style="margin-bottom: 24px;">تأكد إن محد يناظر الشاشة غيرك!</p>
+        <p class="subtitle" style="margin-bottom: 20px;">تأكد إن محد يناظر الشاشة غيرك!</p>
         <button type="button" class="btn btn-primary" onclick="showLocalQuestion()">التالي ⬅️</button>
+
+        <div class="host-controls-bar">
+          <button type="button" class="btn btn-amber" onclick="skipCurrentQuestion()">⏭️ سكب السؤال (تغيير السؤال)</button>
+        </div>
       </div>
     </div>
 
@@ -669,6 +830,7 @@
         </div>
 
         <div class="question-box">
+          <div class="cat-pill-mini" id="localQuestionCatBadge">فئة</div>
           <span class="question-label">سؤالك السري هو:</span>
           <div class="question-text" id="secretQuestionText">...</div>
         </div>
@@ -677,6 +839,10 @@
         <input type="text" id="localAnswerInput" placeholder="اكتب إجابتك هنا..." maxlength="80" onkeypress="if(event.key==='Enter') submitLocalAnswer()" />
 
         <button type="button" class="btn btn-teal" style="margin-top: 16px;" onclick="submitLocalAnswer()">التالي ✔️</button>
+
+        <div class="host-controls-bar">
+          <button type="button" class="btn btn-amber" onclick="skipCurrentQuestion()">⏭️ سكب السؤال (جولة بسؤال جديد)</button>
+        </div>
       </div>
     </div>
 
@@ -687,7 +853,7 @@
         <p class="subtitle" style="margin-bottom: 14px;">قارنوا إجابات الكل بالسؤال الأصلي واكشفوا النصّاب!</p>
 
         <div class="majority-banner">
-          <span class="tag">📌 سؤال الجميع (اللي كان عند الأشخاص غير النصّاب)</span>
+          <span class="tag">📌 سؤال الجميع (<span id="revealCatLabel">عام</span>)</span>
           <div class="q-main" id="revealMajorityQuestion">...</div>
         </div>
 
@@ -696,6 +862,10 @@
         <button type="button" class="btn btn-primary" style="margin-top: 16px;" onclick="startVotingPhase()">
           🗳️ بدء التصويت
         </button>
+
+        <div class="host-controls-bar">
+          <button type="button" class="btn btn-amber" onclick="skipCurrentQuestion()">⏭️ سكب السؤال (جولة جديدة)</button>
+        </div>
       </div>
     </div>
 
@@ -740,7 +910,7 @@
         <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px;">
           <button type="button" id="nextRoundBtn" class="btn btn-primary" onclick="playNextRound()">🔄 جولة جديدة (سؤال جديد)</button>
           <div id="guestNextWait" style="display: none; text-align: center; font-weight: 800; color: var(--primary); padding: 10px;">
-            ⏳ بانتظار صاحب الغرفة يبدأ الجولة الجديدة...
+            ⏳ بانتظار الليدر يبدأ الجولة الجديدة...
           </div>
           <button type="button" class="btn btn-outline" onclick="goHome()">🏠 القائمة الرئيسية</button>
         </div>
@@ -759,7 +929,7 @@
         </div>
 
         <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
-          <button type="button" class="btn btn-primary" onclick="createOnlineRoom()">✨ إنشاء غرفة جديدة</button>
+          <button type="button" class="btn btn-primary" onclick="createOnlineRoom()">✨ إنشاء غرفة جديدة (ليدر)</button>
         </div>
 
         <div style="text-align: center; margin: 14px 0; font-weight: 800; color: var(--muted);">— أو انضم لغرفة موجودة —</div>
@@ -772,7 +942,7 @@
         <div id="onlineStatusMsg" style="text-align: center; color: var(--primary); font-weight: 800; margin-top: 10px; font-size: 0.9rem;"></div>
 
         <div class="notice-box" id="localFileNotice" style="display: none;">
-          💡 <strong>ملاحظة:</strong> أنت فاتح اللعبة كملف محلي (`file://`). عشان يشتغل رابط الأونلاين مع أصدقائك، ارفع هذا الملف على GitHub Pages باسم مستودع <strong>alna9ab</strong> ليصبح رابطك جاهزاً للمشاركة!
+          💡 <strong>ملاحظة:</strong> أنت فاتح اللعبة كملف محلي (`file://`). عشان يشتغل رابط الأونلاين مع أصدقائك، افتح رابط GitHub Pages المباشر!
         </div>
 
         <button type="button" class="btn btn-outline" style="margin-top: 16px;" onclick="goHome()">رجوع</button>
@@ -795,11 +965,25 @@
         <div style="font-weight: 800; margin-top: 10px;">اللاعبون المتصلون (<span id="onlineCount">1</span>):</div>
         <div id="onlinePlayersList" class="players-list"></div>
 
-        <div id="hostStartArea" style="margin-top: 20px;">
+        <!-- Host Category Selector -->
+        <div id="hostCategorySection" class="cat-section" style="display: none;">
+          <div class="cat-header">
+            <span>📂 اختر الفئات للجولة (تحكم الليدر):</span>
+            <button type="button" class="cat-toggle-all" onclick="toggleAllCategories('online')">الكل</button>
+          </div>
+          <div id="onlineCategoriesGrid" class="cat-grid"></div>
+        </div>
+
+        <!-- Guest View of Selected Categories -->
+        <div id="guestCategoryBanner" class="active-cats-badge" style="display: none;">
+          📂 الفئات المختارة: <span id="guestSelectedCatsText">الكل</span>
+        </div>
+
+        <div id="hostStartArea" style="margin-top: 18px;">
           <button type="button" id="startOnlineBtn" class="btn btn-primary" onclick="hostStartOnlineRound()" disabled>🚀 بدء الجولة للجميع</button>
         </div>
-        <div id="guestWaitArea" style="display: none; text-align: center; margin-top: 20px; font-weight: 800; color: var(--primary);">
-          ⏳ بانتظار صاحب الغرفة يبدأ الجولة...
+        <div id="guestWaitArea" style="display: none; text-align: center; margin-top: 18px; font-weight: 800; color: var(--primary);">
+          ⏳ بانتظار الليدر يختار الفئات ويبدأ الجولة...
         </div>
 
         <button type="button" class="btn btn-outline" style="margin-top: 12px;" onclick="leaveOnlineRoom()">خروج من الغرفة</button>
@@ -810,6 +994,7 @@
     <div id="screen-online-question" class="screen">
       <div class="card">
         <div class="question-box">
+          <div class="cat-pill-mini" id="onlineQuestionCatBadge">فئة</div>
           <span class="question-label">سؤالك السري هو:</span>
           <div class="question-text" id="onlineSecretQ">...</div>
         </div>
@@ -817,6 +1002,10 @@
         <button type="button" id="submitOnlineAnsBtn" class="btn btn-teal" style="margin-top: 14px;" onclick="sendOnlineAnswer()">إرسال الإجابة ✔️</button>
         <div id="onlineAnswerWait" style="display: none; text-align: center; margin-top: 14px; font-weight: 800; color: var(--teal-dark);">
           ✅ تم إرسال إجابتك! بانتظار بقية اللاعبين...
+        </div>
+
+        <div id="hostQuestionControls" class="host-controls-bar" style="display: none;">
+          <button type="button" class="btn btn-amber" onclick="hostSkipOnlineQuestion()">⏭️ سكب السؤال (تغيير السؤال للجميع)</button>
         </div>
       </div>
     </div>
@@ -826,7 +1015,7 @@
       <div class="card">
         <h2>إجابات الجميع 👀</h2>
         <div class="majority-banner">
-          <span class="tag">📌 سؤال الجميع (اللي كان عند الأشخاص غير النصّاب)</span>
+          <span class="tag">📌 سؤال الجميع (<span id="onlineRevealCatLabel">عام</span>)</span>
           <div class="q-main" id="onlineMajorityQ">...</div>
         </div>
 
@@ -839,6 +1028,10 @@
         <div id="onlineVoteWait" style="display: none; text-align: center; margin-top: 14px; font-weight: 800; color: var(--primary);">
           ⏳ تم تسجيل تصويتك! بانتظار البقية...
         </div>
+
+        <div id="hostRevealControls" class="host-controls-bar" style="display: none;">
+          <button type="button" class="btn btn-amber" onclick="hostSkipOnlineQuestion()">⏭️ سكب السؤال (جولة جديدة)</button>
+        </div>
       </div>
     </div>
 
@@ -849,6 +1042,14 @@
       var banner = document.getElementById('jsWarningBanner');
       if (banner) banner.style.display = 'none';
     })();
+
+    var __actionLockUntil = 0;
+    function canRunAction() {
+      var now = Date.now();
+      if (now < __actionLockUntil) return false;
+      __actionLockUntil = now + 240;
+      return true;
+    }
 
     var memoryStore = {};
     var safeStorage = {
@@ -868,113 +1069,151 @@
       }
     };
 
-    var QUESTIONS_BANK = [
-      { m: "وش أكثر مطعم تطلب منه وقت الجوع آخر الليل؟", i: "وش أسوأ مطعم جربته بحياتك ومستحيل ترجع له؟" },
-      { m: "كم ساعة تقضيها على الجوال يومياً برأيك؟", i: "كم ساعة تنام في اليوم بالعادة؟" },
-      { m: "وش أغرب مكان نمت فيه بحياتك؟", i: "وش أفضل مكان تحب تذاكر أو تشتغل فيه؟" },
-      { m: "وش الشيء اللي مستحيل تطلع من البيت بدونه؟", i: "وش الشيء اللي دايم تنساه وتضطر ترجع للبيت عشانه؟" },
-      { m: "لو فزت بمليون ريال اليوم، وش أول شيء بتشتريه؟", i: "لو معك 500 ريال ولازم تصرفها خلال ساعة، وين بتروح؟" },
-      { m: "وش أكثر طريق يرفع ضغطك بسبب الزحمة؟", i: "وش أكثر مكان تروح له في الويكند عشان تغير جو؟" },
-      { m: "وش أكلة شعبية مستحيل تمل منها؟", i: "وش أكلة شعبية ما تتقبلها أبداً؟" },
-      { m: "كم تعطي نفسك من 10 في السواقة؟", i: "كم تعطي نفسك من 10 في الطبخ؟" },
-      { m: "وش أكثر تطبيق تفتحه أول ما تصحى من النوم؟", i: "وش أكثر تطبيق تحس إنك مضيع فلوسك عليه؟" },
-      { m: "لو انقطعت الكهرباء والنت 24 ساعة، وش بتسوي؟", i: "وش أكثر شيء يسليك إذا مسكت خط سفر طويل؟" },
-      { m: "وش أسوأ هدية وصلتك بحياتك؟", i: "وش أغلى شيء شريته لنفسك وتحسفت عليه؟" },
-      { m: "وش أكثر حركة تنرفزك في الشارع من السواقين؟", i: "وش أكثر حركة تنرفزك في قروبات الواتساب؟" },
-      { m: "لو تقدر تسافر لأي دولة الحين على حساب غيرك، وين بتروح؟", i: "وش أكثر ديرة سافرت لها وتحس إنك ما ودك ترجع لها؟" },
-      { m: "وش أكثر عذر تستخدمه إذا تأخرت على الشباب؟", i: "وش أكثر تصريفة تقولها إذا ما ودك تطلع من البيت؟" },
-      { m: "وش مشروبك المفضل في الكافيهات؟", i: "وش أكثر مشروب تحس سعره مبالغ فيه على الفاضي؟" },
-      { m: "كم ريال تشوف إنه مبلغ مناسب كهدية زواج لخويك؟", i: "كم ريال تصرف بالعادة في طلعة ويكند وحدة؟" },
-      { m: "وش أفضل مسلسل تابعته وما تمل من إعادته؟", i: "وش أكثر مسلسل مشهور تحس إنه ما يستاهل الضجة؟" },
-      { m: "وش أول سيارة تتمنى تمتلكها أو تمتلك مثلها؟", i: "وش أكثر سيارة تشوفها منتشرة بالشارع بشكل مبالغ فيه؟" },
-      { m: "وش أكثر شيء يخليك تعصب بسرعة؟", i: "وش أكثر شيء يضحكك حتى لو كنت متضايق؟" },
-      { m: "لو صرت وزير ليوم واحد، وش أول قرار بتطلعه؟", i: "لو صرت مدير مدرستك أو جامعتك ليوم واحد، وش بتغير؟" },
-      { m: "وش أفضل وقت بالنسبة لك للطلعات والتمشية؟", i: "وش أسوأ وقت تطلع فيه من البيت؟" },
-      { m: "وش أكثر شيء تطلبه من البقالة؟", i: "وش أكثر شيء تشتريه من الصيدلية؟" },
-      { m: "كم مرة في الأسبوع تاكل من مطاعم؟", i: "كم مرة في الشهر تروح للحلاق أو الصالون؟" },
-      { m: "وش أكثر رياضة تحب تتابعها أو تلعبها؟", i: "وش أكثر رياضة تحس إنها مملة وما تفهم قوانينها؟" },
-      { m: "وش أفضل حي تتمنى تسكن فيه؟", i: "وش أكثر حي تحس زحمته لا تطاق؟" },
-      { m: "وش الشيء اللي لو لقيته بالشارع مستحيل تاخذه؟", i: "وش الشيء اللي دايم يضيع منك في البيت؟" },
-      { m: "وش أفضل موسم في السنة بالسعودية؟", i: "وش أكثر شهر في السنة تحس إنه يمر ببطء؟" },
-      { m: "وش أول شيء تسويه إذا رجعت البيت من دوام أو جامعة؟", i: "وش آخر شيء تسويه قبل لا تحط راسك وتنام؟" },
-      { m: "وش أكثر كلمة ترددها في كلامك اليومي؟", i: "وش أكثر كلمة تنرفزك إذا سمعتها من أحد؟" },
-      { m: "لو فتحوا مطعم باسمك، وش بتكون أكلته الرئيسية؟", i: "وش الأكلة اللي تعرف تطبخها بإتقان؟" },
-      { m: "وش أفضل لعبة لعبتها في طفولتك؟", i: "وش أكثر لعبة إدمان لعبتها على الجوال أو السوني؟" },
-      { m: "كم دقيقة تحتاج عشان تتجهز لطلعة مهمة؟", i: "كم دقيقة تقعد في السيارة بعد ما توصل البيت؟" },
-      { m: "وش أكثر شيء يخوفك في البر أو الكشتات؟", i: "وش أهم غرض لازم يكون معك في عزبة الكشتة؟" },
-      { m: "وش أفضل نوع تمر تحبه مع القهوة السعودية؟", i: "وش أفضل حلى تحب تاكله مع القهوة؟" },
-      { m: "لو خيروك تعيش في مدينة ساحلية أو جبلية، وش تختار؟", i: "وش أكثر مدينة سعودية ودك تزورها قريب؟" },
-      { m: "وش أكثر مادة دراسية كنت تبدع فيها؟", i: "وش أكثر مادة دراسية كنت شايل همها؟" },
-      { m: "وش أفضل فطور يوم الجمعة؟", i: "وش أفضل عشاء في يوم برد ومطر؟" },
-      { m: "وش أكثر صوت يزعجك وأنت تحاول تنام؟", i: "وش الصوت اللي يروقك ويهدي أعصابك؟" },
-      { m: "لو انحشرت في مصعد مع شخص مشهور، من تتمنى يكون؟", i: "من الشخص اللي لو شفته في مكان عام بتروح تصور معه؟" },
-      { m: "وش أكثر صفة تعجبك في خويك المفضل؟", i: "وش الصفة اللي مستحيل تتحملها في أي صديق؟" },
-      { m: "كم شاحن جوال خرب عليك خلال آخر سنة؟", i: "كم مره طاح جوالك وانكسرت شاشته؟" },
-      { m: "وش أفضل تطبيق توصيل طلبات تعتمد عليه؟", i: "وش أكثر تطبيق تحذفه وترجع تحمله؟" },
-      { m: "وش الشيء اللي مستحيل تاكله حتى لو كنت ميت جوع؟", i: "وش الشيء اللي مستعد تاكله كل يوم بدون ملل؟" },
-      { m: "وش أكثر موقف محرج صار لك في عزيمة أو مناسبة؟", i: "وش أكثر موقف مضحك صار لك في السفر؟" },
-      { m: "لو عطوك تذكرة سينما مجانية الحين، أي نوع أفلام تختار؟", i: "وش أكثر نوع أفلام يجيب لك النوم؟" },
-      { m: "وش أفضل وقت تشرب فيه قهوتك؟", i: "وش أكثر مشروب تشربه في الصباح؟" },
-      { m: "كم نسبة شحن جوالك الحين تقريباً؟", i: "كم نسبة طاقتك ونشاطك اليوم من 100؟" },
-      { m: "وش أكثر شيء تكرهه في فصل الصيف؟", i: "وش أكثر شيء تحبه في فصل الشتاء؟" },
-      { m: "وش أول شيء تطالع فيه في الشخص أول ما تقابله؟", i: "وش أكثر شيء يلفت انتباهك في أي مطعم تدخله؟" },
-      { m: "لو تقدر تتعلم لغة جديدة في يوم واحد، وش تختار؟", i: "لو تقدر تتقن مهارة جديدة في يوم واحد، وش تختار؟" },
-      { m: "وش أكثر شيء يضيع وقتك بدون ما تحس؟", i: "وش أكثر شيء تحس إنه مفيد وتسويه كل يوم؟" },
-      { m: "وش أفضل عصير طازج تحب تطلبه؟", i: "وش أفضل آيسكريم تحب تاكله في الصيف؟" },
-      { m: "كم مرة تغسل سيارتك في الشهر؟", i: "كم مرة ترتب غرفتك أو مكتبك في الشهر؟" },
-      { m: "وش أكثر مكان تروح له إذا طفشت لحالك؟", i: "وش أفضل مكان تجمع فيه الشباب؟" },
-      { m: "وش الشيء اللي دايم تشتريه من السوبرماركت حتى لو ما تحتاجه؟", i: "وش الشيء اللي دايم تنسى تشتريه من السوبرماركت؟" },
-      { m: "وش أفضل لون تحبه في الملابس؟", i: "وش أكثر لون تحبه في السيارات؟" },
-      { m: "لو رجع فيك الزمن 5 سنوات، وش نصيحتك لنفسك؟", i: "وش أكبر هدف ودك تحققه خلال السنة الجاية؟" },
-      { m: "وش أكثر حيوان تحب تربيه أو تشوفه؟", i: "وش أكثر حشرة أو حيوان تقرف منه؟" },
-      { m: "وش أفضل وجبة سريعة (برجر/شاورما/بيتزا...) عندك؟", i: "وش أكثر وجبة تحسها ثقيلة على المعدة؟" },
-      { m: "كم عدد التنبيهات غير المقروءة في جوالك الحين؟", i: "كم عدد الصور الموجودة في ألبوم جوالك تقريباً؟" },
-      { m: "وش أكثر شيء يخليك تتحمس للدوام أو الدراسة؟", i: "وش أكثر شيء يخليك تسحب على الدوام أو الطلعة؟" },
-      { m: "وش أفضل طريقة تقضي فيها إجازة نهاية الأسبوع؟", i: "وش أسوأ طريقة ممكن يضيع فيها الويكند؟" },
-      { m: "وش أكثر شيء تحب تسويه وقت المطر؟", i: "وش أكثر شيء تسويه وقت الغبار؟" },
-      { m: "لو صرت مليونير، وش الشيء اللي مستحيل تتخلى عنه من حياتك الحالية؟", i: "وش أول شيء بتغيره في حياتك لو تحسنت ظروفك المادية؟" },
-      { m: "وش أفضل برنامج يوتيوب تتابعه باستمرار؟", i: "وش أكثر نوع مقاطع تطلع لك في الإكسبلور؟" },
-      { m: "وش الشيء اللي دايم يخلص شحنه في أسوأ وقت؟", i: "وش الجهاز الإلكتروني اللي ما تقدر تستغني عنه؟" },
-      { m: "كم ساعة تقدر تصمد بدون قهوة أو كافيين؟", i: "كم ساعة تقدر تصمد بدون جوال وإنترنت؟" },
-      { m: "وش أكثر شيء ينرفزك في المطاعم الكشخة؟", i: "وش أكثر شيء يعجبك في البوفيات الشعبية؟" },
-      { m: "وش أفضل ذكرى عندك من أيام المدرسة؟", i: "وش أكثر عقاب أو موقف صار لك في المدرسة؟" },
-      { m: "لو تقدر تسكن في أي دولة لمدة سنة، وين تروح؟", i: "وش أكثر دولة تتمنى تجرب أكلها الشعبي؟" },
-      { m: "وش أكثر شيء تحبه في رمضان؟", i: "وش أكثر شيء تحبه في أيام العيد؟" },
-      { m: "وش أفضل أكلة على سفرة رمضان بالنسبة لك؟", i: "وش أكثر شيء تشربه على الفطور في رمضان؟" },
-      { m: "كم تعطي نفسك من 10 في حفظ الأسرار؟", i: "كم تعطي نفسك من 10 في التخطيط للطلعات؟" },
-      { m: "وش أكثر شيء يضحكك في مقاطع التيك توك أو الريلز؟", i: "وش أكثر نوع مقاطع تسوي لها سكيب بسرعة؟" },
-      { m: "وش أفضل مكان في البيت تحب تجلس فيه؟", i: "وش أكثر مكان في البيت تحس إنه دايم حوسة؟" },
-      { m: "لو طلبوا منك تختار اسم ثاني لنفسك، وش بتختار؟", i: "وش اللقب اللي ينادونك فيه الشباب دايم؟" },
-      { m: "وش أكثر شيء تحب تشتريه أونلاين؟", i: "وش أكثر شيء تفضل تشتريه من المحل بنفسك؟" },
-      { m: "وش أسوأ تجربة لك مع شركات الشحن والتوصيل؟", i: "وش أكثر طلب تأخر عليك وانقهرت؟" },
-      { m: "وش أفضل نوع شوكولاتة أو سناك عندك؟", i: "وش أكثر سناك مالح تحب تاكله وقت الفيلم؟" },
-      { m: "كم مرة غيرت جوالك خلال آخر 4 سنوات؟", i: "وش أفضل جوال استخدمته في حياتك؟" },
-      { m: "وش أكثر شيء يخليك تتوتر قبل أي مقابلة أو اختبار؟", i: "وش طريقتك عشان تهدي نفسك إذا توترت؟" },
-      { m: "لو فتحت مشروع تجاري بسيط، وش بيكون مجاله؟", i: "وش أكثر مشروع تحسه ناجح ومربح هالأيام؟" },
-      { m: "وش أكثر شيء يعجبك في شخصيتك؟", i: "وش أكثر عادة ودك تتركها في شخصيتك؟" },
-      { m: "وش أفضل وقت تسوق فيه السيارة؟", i: "وش أكثر مشوار تحب تمسك فيه خط؟" },
-      { m: "وش أكثر شيء يخرب مزاجك أول ما تصحى؟", i: "وش أفضل شيء يعدل مزاجك في ثواني؟" },
-      { m: "لو تقدر تشتري تذكرة مباراة نهائية، أي فريقين ودك تشوف؟", i: "وش أفضل ملعب أو فعالية رياضية حضرتها؟" },
-      { m: "وش أكثر شيء تحب تسويه إذا سافرت بالطيارة؟", i: "وش أكثر شيء يزعجك في السفر بالطيارة؟" },
-      { m: "وش أفضل عطر تستخدمه أو يعجبك ريحته؟", i: "وش أكثر ريحة تكرهها وتصدع براسك؟" },
-      { m: "كم تعطي نفسك من 10 في الكرم والعزايم؟", i: "كم تعطي نفسك من 10 في الالتزام بالمواعيد؟" },
-      { m: "وش أكثر شيء تحبه في جمعة الأهل؟", i: "وش أكثر شيء تحبه في جمعة الأصدقاء؟" },
-      { m: "لو عطوك صلاحية تحذف تطبيق واحد من العالم، وش تحذف؟", i: "وش التطبيق اللي تحس العالم ما يقدر يعيش بدونه؟" },
-      { m: "وش أكثر أكلة تحبها من يد الوالدة أو البيت؟", i: "وش أكثر أكلة تطلبها إذا كنت مستعجل؟" },
-      { m: "وش الشيء اللي دايم تشيله في شنطتك أو سيارتك احتياط؟", i: "وش أكثر شيء مرمي في سيارتك ماله داعي؟" },
-      { m: "وش أفضل طريقة تتعامل فيها مع الشخص العصبي؟", i: "وش أفضل طريقة تتعامل فيها مع الشخص البارد؟" },
-      { m: "كم ساعة أطول نومة نمتها متواصلة؟", i: "كم ساعة أطول مدة قعدت فيها صاحي بدون نوم؟" },
-      { m: "وش أكثر شيء يبهرك في التكنولوجيا الجديدة؟", i: "وش أكثر اختراع تتمنى يصير حقيقة قريب؟" },
-      { m: "وش أفضل مكان للتمشية في الليل؟", i: "وش أفضل مكان للتمشية الصباح بدري؟" },
-      { m: "وش أكثر شيء يخليك تحس بالفخر بنفسك؟", i: "وش أكثر إنجاز بسيط يفرحك في يومك؟" },
-      { m: "لو صرت بطل خارق، وش القوة اللي تختارها؟", i: "وش أكثر قوة خارقة تحسها مالها فايدة؟" },
-      { m: "وش كلمتك الأخيرة للي يشك فيك إنك النصّاب؟", i: "وش أكثر جملة يقولها النصّاب عشان يبرر لنفسه؟" }
+    // ==================== CATEGORIES & QUESTIONS BANK ====================
+    var CATEGORIES = [
+      { id: 'movies', name: 'مسلسلات وأفلام', emoji: '🎬' },
+      { id: 'what_would_you_do', name: 'وش بتسوي؟', emoji: '🤔' },
+      { id: 'food', name: 'أكل ومطاعم', emoji: '🍔' },
+      { id: 'daily', name: 'مواقف ويوميات', emoji: '📱' },
+      { id: 'general', name: 'أسئلة عامة', emoji: '🌍' },
+      { id: 'rate', name: 'تقييم وأرقام', emoji: '🔢' }
     ];
+
+    var QUESTIONS_BANK = [
+      // === 1. مسلسلات وأفلام (movies) ===
+      { cat: 'movies', m: "وش أفضل مسلسل تابعته وما تمل من إعادته؟", i: "وش أكثر مسلسل مشهور تحس إنه ما يستاهل الضجة؟" },
+      { cat: 'movies', m: "لو عطوك تذكرة سينما مجانية الحين، أي نوع أفلام تختار؟", i: "وش أكثر نوع أفلام يجيب لك النوم؟" },
+      { cat: 'movies', m: "وش أكثر شخصية في مسلسل أو فيلم تحسها تشبهك؟", i: "وش أكثر شخصية شريرة في فيلم أو مسلسل تعجبك؟" },
+      { cat: 'movies', m: "وش أفضل فيلم رعب أو إثارة شفته بحياتك؟", i: "وش أكثر فيلم كوميدي يضحكك كل ما شفته؟" },
+      { cat: 'movies', m: "وش أفضل أنمي أو كرتون تابعته بحياتك؟", i: "وش أكثر مسلسل عربي أو خليجي عالق في ذاكرتك؟" },
+      { cat: 'movies', m: "لو بتمثل دور بطولة في فيلم، وش بيكون نوع الفيلم؟", i: "وش أكثر فيلم نهايته صدمتك وما توقعتها؟" },
+      { cat: 'movies', m: "وش أفضل منصة تتابع فيها أفلام ومسلسلات (نتفليكس، شاهد، يوتيوب...)؟", i: "وش السناك اللي مستحيل تتابع فيلم بدونه؟" },
+      { cat: 'movies', m: "من الممثل اللي إذا شفت اسمه على فيلم تتحمس تتابعه فوراً؟", i: "وش أكثر مسلسل سحبت عليه من أول حلقتين؟" },
+      { cat: 'movies', m: "وش أفضل فيلم شفته في السينما وكان يستاهل التذكرة؟", i: "وش أطول مسلسل تابعته وخلصت كل مواسمه؟" },
+      { cat: 'movies', m: "لو تقدر تدخل تعيش داخل عالم مسلسل أو فيلم، أي واحد تختار؟", i: "وش أكثر فيلم أو مسلسل خلاك تدمع أو تتأثر؟" },
+      { cat: 'movies', m: "وش أفضل برنامج يوتيوب تتابعه باستمرار؟", i: "وش أكثر نوع مقاطع تطلع لك في الإكسبلور؟" },
+      { cat: 'movies', m: "وش أكثر شيء يضحكك في مقاطع التيك توك أو الريلز؟", i: "وش أكثر نوع مقاطع تسوي لها سكيب بسرعة؟" },
+
+      // === 2. وش بتسوي؟ (what_would_you_do) ===
+      { cat: 'what_would_you_do', m: "لو فزت بمليون ريال اليوم، وش أول شيء بتشتريه؟", i: "لو معك 500 ريال ولازم تصرفها خلال ساعة، وين بتروح؟" },
+      { cat: 'what_would_you_do', m: "لو انقطعت الكهرباء والنت 24 ساعة، وش بتسوي؟", i: "وش أكثر شيء يسليك إذا مسكت خط سفر طويل؟" },
+      { cat: 'what_would_you_do', m: "لو تقدر تسافر لأي دولة الحين على حساب غيرك، وين بتروح؟", i: "وش أكثر ديرة سافرت لها وتحس إنك ما ودك ترجع لها؟" },
+      { cat: 'what_would_you_do', m: "لو صرت وزير ليوم واحد، وش أول قرار بتطلعه؟", i: "لو صرت مدير مدرستك أو جامعتك ليوم واحد، وش بتغير؟" },
+      { cat: 'what_would_you_do', m: "لو فتحوا مطعم باسمك، وش بتكون أكلته الرئيسية؟", i: "وش الأكلة اللي تعرف تطبخها بإتقان؟" },
+      { cat: 'what_would_you_do', m: "لو خيروك تعيش في مدينة ساحلية أو جبلية، وش تختار؟", i: "وش أكثر مدينة سعودية ودك تزورها قريب؟" },
+      { cat: 'what_would_you_do', m: "لو انحشرت في مصعد مع شخص مشهور، من تتمنى يكون؟", i: "من الشخص اللي لو شفته في مكان عام بتروح تصور معه؟" },
+      { cat: 'what_would_you_do', m: "لو تقدر تتعلم لغة جديدة في يوم واحد، وش تختار؟", i: "لو تقدر تتقن مهارة جديدة في يوم واحد، وش تختار؟" },
+      { cat: 'what_would_you_do', m: "لو رجع فيك الزمن 5 سنوات، وش نصيحتك لنفسك؟", i: "وش أكبر هدف ودك تحققه خلال السنة الجاية؟" },
+      { cat: 'what_would_you_do', m: "لو صرت مليونير، وش الشيء اللي مستحيل تتخلى عنه من حياتك الحالية؟", i: "وش أول شيء بتغيره في حياتك لو تحسنت ظروفك المادية؟" },
+      { cat: 'what_would_you_do', m: "لو تقدر تسكن في أي دولة لمدة سنة، وين تروح؟", i: "وش أكثر دولة تتمنى تجرب أكلها الشعبي؟" },
+      { cat: 'what_would_you_do', m: "لو طلبوا منك تختار اسم ثاني لنفسك، وش بتختار؟", i: "وش اللقب اللي ينادونك فيه الشباب دايم؟" },
+      { cat: 'what_would_you_do', m: "لو فتحت مشروع تجاري بسيط، وش بيكون مجاله؟", i: "وش أكثر مشروع تحسه ناجح ومربح هالأيام؟" },
+      { cat: 'what_would_you_do', m: "لو تقدر تشتري تذكرة مباراة نهائية، أي فريقين ودك تشوف؟", i: "وش أفضل ملعب أو فعالية رياضية حضرتها؟" },
+      { cat: 'what_would_you_do', m: "لو عطوك صلاحية تحذف تطبيق واحد من العالم، وش تحذف؟", i: "وش التطبيق اللي تحس العالم ما يقدر يعيش بدونه؟" },
+      { cat: 'what_would_you_do', m: "لو صرت بطل خارق، وش القوة اللي تختارها؟", i: "وش أكثر قوة خارقة تحسها مالها فايدة؟" },
+      { cat: 'what_would_you_do', m: "لو لقيت شنطة فيها 50 ألف ريال بالشارع بدون أي إثبات، وش بتسوي؟", i: "لو حول لك شخص غريب مبلغ بالغلط في حسابك، وش بتسوي؟" },
+      { cat: 'what_would_you_do', m: "لو خيروك تعيش بدون جوال شهر كامل أو بدون سيارة شهر كامل، وش تختار؟", i: "لو اضطريت تاكل أكلة وحدة بس لمدة أسبوع كامل، وش تختار؟" },
+
+      // === 3. أكل ومطاعم (food) ===
+      { cat: 'food', m: "وش أكثر مطعم تطلب منه وقت الجوع آخر الليل؟", i: "وش أسوأ مطعم جربته بحياتك ومستحيل ترجع له؟" },
+      { cat: 'food', m: "وش أكلة شعبية مستحيل تمل منها؟", i: "وش أكلة شعبية ما تتقبلها أبداً؟" },
+      { cat: 'food', m: "وش مشروبك المفضل في الكافيهات؟", i: "وش أكثر مشروب تحس سعره مبالغ فيه على الفاضي؟" },
+      { cat: 'food', m: "وش أكثر شيء تطلبه من البقالة؟", i: "وش أكثر شيء تشتريه من الصيدلية؟" },
+      { cat: 'food', m: "وش أفضل نوع تمر تحبه مع القهوة السعودية؟", i: "وش أفضل حلى تحب تاكله مع القهوة؟" },
+      { cat: 'food', m: "وش أفضل فطور يوم الجمعة؟", i: "وش أفضل عشاء في يوم برد ومطر؟" },
+      { cat: 'food', m: "وش أفضل تطبيق توصيل طلبات تعتمد عليه؟", i: "وش أكثر تطبيق تحذفه وترجع تحمله؟" },
+      { cat: 'food', m: "وش الشيء اللي مستحيل تاكله حتى لو كنت ميت جوع؟", i: "وش الشيء اللي مستعد تاكله كل يوم بدون ملل؟" },
+      { cat: 'food', m: "وش أفضل وقت تشرب فيه قهوتك؟", i: "وش أكثر مشروب تشربه في الصباح؟" },
+      { cat: 'food', m: "وش أفضل عصير طازج تحب تطلبه؟", i: "وش أفضل آيسكريم تحب تاكله في الصيف؟" },
+      { cat: 'food', m: "وش الشيء اللي دايم تشتريه من السوبرماركت حتى لو ما تحتاجه؟", i: "وش الشيء اللي دايم تنسى تشتريه من السوبرماركت؟" },
+      { cat: 'food', m: "وش أفضل وجبة سريعة (برجر/شاورما/بيتزا...) عندك؟", i: "وش أكثر وجبة تحسها ثقيلة على المعدة؟" },
+      { cat: 'food', m: "وش أكثر شيء ينرفزك في المطاعم الكشخة؟", i: "وش أكثر شيء يعجبك في البوفيات الشعبية؟" },
+      { cat: 'food', m: "وش أفضل أكلة على سفرة رمضان بالنسبة لك؟", i: "وش أكثر شيء تشربه على الفطور في رمضان؟" },
+      { cat: 'food', m: "وش أفضل نوع شوكولاتة أو سناك عندك؟", i: "وش أكثر سناك مالح تحب تاكله وقت الفيلم؟" },
+      { cat: 'food', m: "وش أكثر أكلة تحبها من يد الوالدة أو البيت؟", i: "وش أكثر أكلة تطلبها إذا كنت مستعجل؟" },
+
+      // === 4. مواقف ويوميات (daily) ===
+      { cat: 'daily', m: "وش أغرب مكان نمت فيه بحياتك؟", i: "وش أفضل مكان تحب تذاكر أو تشتغل فيه؟" },
+      { cat: 'daily', m: "وش الشيء اللي مستحيل تطلع من البيت بدونه؟", i: "وش الشيء اللي دايم تنساه وتضطر ترجع للبيت عشانه؟" },
+      { cat: 'daily', m: "وش أكثر تطبيق تفتحه أول ما تصحى من النوم؟", i: "وش أكثر تطبيق تحس إنك مضيع فلوسك عليه؟" },
+      { cat: 'daily', m: "وش أكثر حركة تنرفزك في الشارع من السواقين؟", i: "وش أكثر حركة تنرفزك في قروبات الواتساب؟" },
+      { cat: 'daily', m: "وش أكثر عذر تستخدمه إذا تأخرت على الشباب؟", i: "وش أكثر تصريفة تقولها إذا ما ودك تطلع من البيت؟" },
+      { cat: 'daily', m: "وش أكثر شيء يخليك تعصب بسرعة؟", i: "وش أكثر شيء يضحكك حتى لو كنت متضايق؟" },
+      { cat: 'daily', m: "وش أول شيء تسويه إذا رجعت البيت من دوام أو جامعة؟", i: "وش آخر شيء تسويه قبل لا تحط راسك وتنام؟" },
+      { cat: 'daily', m: "وش أكثر كلمة ترددها في كلامك اليومي؟", i: "وش أكثر كلمة تنرفزك إذا سمعتها من أحد؟" },
+      { cat: 'daily', m: "وش أكثر صوت يزعجك وأنت تحاول تنام؟", i: "وش الصوت اللي يروقك ويهدي أعصابك؟" },
+      { cat: 'daily', m: "وش أكثر موقف محرج صار لك في عزيمة أو مناسبة؟", i: "وش أكثر موقف مضحك صار لك في السفر؟" },
+      { cat: 'daily', m: "وش أول شيء تطالع فيه في الشخص أول ما تقابله؟", i: "وش أكثر شيء يلفت انتباهك في أي مطعم تدخله؟" },
+      { cat: 'daily', m: "وش أكثر شيء يضيع وقتك بدون ما تحس؟", i: "وش أكثر شيء تحس إنه مفيد وتسويه كل يوم؟" },
+      { cat: 'daily', m: "وش أكثر شيء يخليك تتحمس للدوام أو الدراسة؟", i: "وش أكثر شيء يخليك تسحب على الدوام أو الطلعة؟" },
+      { cat: 'daily', m: "وش الشيء اللي دايم يخلص شحنه في أسوأ وقت؟", i: "وش الجهاز الإلكتروني اللي ما تقدر تستغني عنه؟" },
+      { cat: 'daily', m: "وش أسوأ تجربة لك مع شركات الشحن والتوصيل؟", i: "وش أكثر طلب تأخر عليك وانقهرت؟" },
+      { cat: 'daily', m: "وش أكثر شيء يخليك تتوتر قبل أي مقابلة أو اختبار؟", i: "وش طريقتك عشان تهدي نفسك إذا توترت؟" },
+      { cat: 'daily', m: "وش أكثر شيء يخرب مزاجك أول ما تصحى؟", i: "وش أفضل شيء يعدل مزاجك في ثواني؟" },
+      { cat: 'daily', m: "وش الشيء اللي دايم تشيله في شنطتك أو سيارتك احتياط؟", i: "وش أكثر شيء مرمي في سيارتك ماله داعي؟" },
+
+      // === 5. أسئلة عامة (general) ===
+      { cat: 'general', m: "وش أكثر طريق يرفع ضغطك بسبب الزحمة؟", i: "وش أكثر مكان تروح له في الويكند عشان تغير جو؟" },
+      { cat: 'general', m: "وش أسوأ هدية وصلتك بحياتك؟", i: "وش أغلى شيء شريته لنفسك وتحسفت عليه؟" },
+      { cat: 'general', m: "وش أول سيارة تتمنى تمتلكها أو تمتلك مثلها؟", i: "وش أكثر سيارة تشوفها منتشرة بالشارع بشكل مبالغ فيه؟" },
+      { cat: 'general', m: "وش أفضل وقت بالنسبة لك للطلعات والتمشية؟", i: "وش أسوأ وقت تطلع فيه من البيت؟" },
+      { cat: 'general', m: "وش أكثر رياضة تحب تتابعها أو تلعبها؟", i: "وش أكثر رياضة تحس إنها مملة وما تفهم قوانينها؟" },
+      { cat: 'general', m: "وش أفضل حي تتمنى تسكن فيه؟", i: "وش أكثر حي تحس زحمته لا تطاق؟" },
+      { cat: 'general', m: "وش الشيء اللي لو لقيته بالشارع مستحيل تاخذه؟", i: "وش الشيء اللي دايم يضيع منك في البيت؟" },
+      { cat: 'general', m: "وش أفضل موسم في السنة بالسعودية؟", i: "وش أكثر شهر في السنة تحس إنه يمر ببطء؟" },
+      { cat: 'general', m: "وش أفضل لعبة لعبتها في طفولتك؟", i: "وش أكثر لعبة إدمان لعبتها على الجوال أو السوني؟" },
+      { cat: 'general', m: "وش أكثر شيء يخوفك في البر أو الكشتات؟", i: "وش أهم غرض لازم يكون معك في عزبة الكشتة؟" },
+      { cat: 'general', m: "وش أكثر مادة دراسية كنت تبدع فيها؟", i: "وش أكثر مادة دراسية كنت شايل همها؟" },
+      { cat: 'general', m: "وش أكثر صفة تعجبك في خويك المفضل؟", i: "وش الصفة اللي مستحيل تتحملها في أي صديق؟" },
+      { cat: 'general', m: "وش أكثر شيء تكرهه في فصل الصيف؟", i: "وش أكثر شيء تحبه في فصل الشتاء؟" },
+      { cat: 'general', m: "وش أكثر مكان تروح له إذا طفشت لحالك؟", i: "وش أفضل مكان تجمع فيه الشباب؟" },
+      { cat: 'general', m: "وش أفضل لون تحبه في الملابس؟", i: "وش أكثر لون تحبه في السيارات؟" },
+      { cat: 'general', m: "وش أكثر حيوان تحب تربيه أو تشوفه؟", i: "وش أكثر حشرة أو حيوان تقرف منه؟" },
+      { cat: 'general', m: "وش أفضل طريقة تقضي فيها إجازة نهاية الأسبوع؟", i: "وش أسوأ طريقة ممكن يضيع فيها الويكند؟" },
+      { cat: 'general', m: "وش أكثر شيء تحب تسويه وقت المطر؟", i: "وش أكثر شيء تسويه وقت الغبار؟" },
+      { cat: 'general', m: "وش أفضل ذكرى عندك من أيام المدرسة؟", i: "وش أكثر عقاب أو موقف صار لك في المدرسة؟" },
+      { cat: 'general', m: "وش أكثر شيء تحبه في رمضان؟", i: "وش أكثر شيء تحبه في أيام العيد؟" },
+      { cat: 'general', m: "وش أفضل مكان في البيت تحب تجلس فيه؟", i: "وش أكثر مكان في البيت تحس إنه دايم حوسة؟" },
+      { cat: 'general', m: "وش أكثر شيء تحب تشتريه أونلاين؟", i: "وش أكثر شيء تفضل تشتريه من المحل بنفسك؟" },
+      { cat: 'general', m: "وش أكثر شيء يعجبك في شخصيتك؟", i: "وش أكثر عادة ودك تتركها في شخصيتك؟" },
+      { cat: 'general', m: "وش أفضل وقت تسوق فيه السيارة؟", i: "وش أكثر مشوار تحب تمسك فيه خط؟" },
+      { cat: 'general', m: "وش أكثر شيء تحب تسويه إذا سافرت بالطيارة؟", i: "وش أكثر شيء يزعجك في السفر بالطيارة؟" },
+      { cat: 'general', m: "وش أفضل عطر تستخدمه أو يعجبك ريحته؟", i: "وش أكثر ريحة تكرهها وتصدع براسك؟" },
+      { cat: 'general', m: "وش أكثر شيء تحبه في جمعة الأهل؟", i: "وش أكثر شيء تحبه في جمعة الأصدقاء؟" },
+      { cat: 'general', m: "وش أفضل طريقة تتعامل فيها مع الشخص العصبي؟", i: "وش أفضل طريقة تتعامل فيها مع الشخص البارد؟" },
+      { cat: 'general', m: "وش أكثر شيء يبهرك في التكنولوجيا الجديدة؟", i: "وش أكثر اختراع تتمنى يصير حقيقة قريب؟" },
+      { cat: 'general', m: "وش أفضل مكان للتمشية في الليل؟", i: "وش أفضل مكان للتمشية الصباح بدري؟" },
+      { cat: 'general', m: "وش أكثر شيء يخليك تحس بالفخر بنفسك؟", i: "وش أكثر إنجاز بسيط يفرحك في يومك؟" },
+      { cat: 'general', m: "وش كلمتك الأخيرة للي يشك فيك إنك النصّاب؟", i: "وش أكثر جملة يقولها النصّاب عشان يبرر لنفسه؟" },
+
+      // === 6. تقييم وأرقام (rate) ===
+      { cat: 'rate', m: "كم ساعة تقضيها على الجوال يومياً برأيك؟", i: "كم ساعة تنام في اليوم بالعادة؟" },
+      { cat: 'rate', m: "كم تعطي نفسك من 10 في السواقة؟", i: "كم تعطي نفسك من 10 في الطبخ؟" },
+      { cat: 'rate', m: "كم ريال تشوف إنه مبلغ مناسب كهدية زواج لخويك؟", i: "كم ريال تصرف بالعادة في طلعة ويكند وحدة؟" },
+      { cat: 'rate', m: "كم مرة في الأسبوع تاكل من مطاعم؟", i: "كم مرة في الشهر تروح للحلاق أو الصالون؟" },
+      { cat: 'rate', m: "كم دقيقة تحتاج عشان تتجهز لطلعة مهمة؟", i: "كم دقيقة تقعد في السيارة بعد ما توصل البيت؟" },
+      { cat: 'rate', m: "كم شاحن جوال خرب عليك خلال آخر سنة؟", i: "كم مره طاح جوالك وانكسرت شاشته؟" },
+      { cat: 'rate', m: "كم نسبة شحن جوالك الحين تقريباً؟", i: "كم نسبة طاقتك ونشاطك اليوم من 100؟" },
+      { cat: 'rate', m: "كم مرة تغسل سيارتك في الشهر؟", i: "كم مرة ترتب غرفتك أو مكتبك في الشهر؟" },
+      { cat: 'rate', m: "كم عدد التنبيهات غير المقروءة في جوالك الحين؟", i: "كم عدد الصور الموجودة في ألبوم جوالك تقريباً؟" },
+      { cat: 'rate', m: "كم ساعة تقدر تصمد بدون قهوة أو كافيين؟", i: "كم ساعة تقدر تصمد بدون جوال وإنترنت؟" },
+      { cat: 'rate', m: "كم تعطي نفسك من 10 في حفظ الأسرار؟", i: "كم تعطي نفسك من 10 في التخطيط للطلعات؟" },
+      { cat: 'rate', m: "كم مرة غيرت جوالك خلال آخر 4 سنوات؟", i: "وش أفضل جوال استخدمته في حياتك؟" },
+      { cat: 'rate', m: "كم تعطي نفسك من 10 في الكرم والعزايم؟", i: "كم تعطي نفسك من 10 في الالتزام بالمواعيد؟" },
+      { cat: 'rate', m: "كم ساعة أطول نومة نمتها متواصلة؟", i: "كم ساعة أطول مدة قعدت فيها صاحي بدون نوم؟" }
+    ];
+
+    var allCatIds = CATEGORIES.map(function(c) { return c.id; });
+    var selectedCategories = safeStorage.get('alna9ab_selected_cats', allCatIds.slice());
+    if (!Array.isArray(selectedCategories) || selectedCategories.length === 0) {
+      selectedCategories = allCatIds.slice();
+    }
 
     var usedIndices = safeStorage.get('alna9ab_used_q', []);
     var localPlayers = safeStorage.get('alna9ab_players', []);
     var scores = {};
     var currentRound = {
+      catName: '',
       majorityQ: '',
       imposterQ: '',
       imposterIndex: 0,
@@ -984,31 +1223,141 @@
       votes: {}
     };
 
+    function getCategoryMeta(catId) {
+      for (var i = 0; i < CATEGORIES.length; i++) {
+        if (CATEGORIES[i].id === catId) return CATEGORIES[i];
+      }
+      return { id: 'general', name: 'أسئلة عامة', emoji: '🌍' };
+    }
+
+    function getCategoryCount(catId) {
+      var c = 0;
+      for (var i = 0; i < QUESTIONS_BANK.length; i++) {
+        if (QUESTIONS_BANK[i].cat === catId) c++;
+      }
+      return c;
+    }
+
+    function getPoolIndices() {
+      var indices = [];
+      for (var i = 0; i < QUESTIONS_BANK.length; i++) {
+        if (selectedCategories.indexOf(QUESTIONS_BANK[i].cat) !== -1) {
+          indices.push(i);
+        }
+      }
+      return indices;
+    }
+
     function updateRemainingUI() {
-      var rem = QUESTIONS_BANK.length - usedIndices.length;
+      var pool = getPoolIndices();
+      var rem = 0;
+      for (var i = 0; i < pool.length; i++) {
+        if (usedIndices.indexOf(pool[i]) === -1) rem++;
+      }
       document.getElementById('remainingCount').textContent = rem;
+      document.getElementById('totalCount').textContent = pool.length;
     }
 
     function resetUsedQuestions() {
       usedIndices = [];
       safeStorage.set('alna9ab_used_q', usedIndices);
       updateRemainingUI();
-      alert('تم تصفير سجل الأسئلة! رجعت لك الـ 100 سؤال كاملة.');
+      alert('تم تصفير سجل الأسئلة! رجعت لك جميع الأسئلة كاملة.');
     }
 
     function pickUniqueQuestion() {
-      if (usedIndices.length >= QUESTIONS_BANK.length) {
-        usedIndices = [];
+      var pool = getPoolIndices();
+      if (pool.length === 0) {
+        selectedCategories = allCatIds.slice();
+        pool = getPoolIndices();
       }
       var available = [];
-      for (var i = 0; i < QUESTIONS_BANK.length; i++) {
-        if (usedIndices.indexOf(i) === -1) available.push(i);
+      for (var i = 0; i < pool.length; i++) {
+        if (usedIndices.indexOf(pool[i]) === -1) available.push(pool[i]);
+      }
+      if (available.length === 0) {
+        usedIndices = usedIndices.filter(function(idx) {
+          return pool.indexOf(idx) === -1;
+        });
+        available = pool.slice();
       }
       var chosen = available[Math.floor(Math.random() * available.length)];
       usedIndices.push(chosen);
       safeStorage.set('alna9ab_used_q', usedIndices);
       updateRemainingUI();
       return QUESTIONS_BANK[chosen];
+    }
+
+    // ==================== CATEGORY UI RENDERING ====================
+    function renderCategoryGrids() {
+      renderSingleCategoryGrid('localCategoriesGrid', 'local');
+      renderSingleCategoryGrid('onlineCategoriesGrid', 'online');
+      updateRemainingUI();
+    }
+
+    function renderSingleCategoryGrid(containerId, context) {
+      var grid = document.getElementById(containerId);
+      if (!grid) return;
+      grid.innerHTML = '';
+      for (var i = 0; i < CATEGORIES.length; i++) {
+        (function(cat) {
+          var isSelected = selectedCategories.indexOf(cat.id) !== -1;
+          var count = getCategoryCount(cat.id);
+          var pill = document.createElement('div');
+          pill.className = 'cat-pill' + (isSelected ? ' selected' : '');
+          pill.innerHTML =
+            '<div>' +
+              '<span class="cat-pill-title">' + cat.emoji + ' ' + escapeHTML(cat.name) + '</span>' +
+              '<span class="cat-pill-count">' + count + ' سؤال</span>' +
+            '</div>' +
+            '<span class="cat-check">' + (isSelected ? '✓' : '') + '</span>';
+          pill.onclick = function() {
+            toggleCategory(cat.id, context);
+          };
+          grid.appendChild(pill);
+        })(CATEGORIES[i]);
+      }
+    }
+
+    function toggleCategory(catId, context) {
+      var idx = selectedCategories.indexOf(catId);
+      if (idx !== -1) {
+        if (selectedCategories.length === 1) {
+          alert('لازم تختار فئة واحدة على الأقل!');
+          return;
+        }
+        selectedCategories.splice(idx, 1);
+      } else {
+        selectedCategories.push(catId);
+      }
+      safeStorage.set('alna9ab_selected_cats', selectedCategories);
+      renderCategoryGrids();
+      if (context === 'online' && isHost) {
+        broadcastLobby();
+      }
+    }
+
+    function toggleAllCategories(context) {
+      if (selectedCategories.length === CATEGORIES.length) {
+        selectedCategories = [CATEGORIES[0].id];
+      } else {
+        selectedCategories = allCatIds.slice();
+      }
+      safeStorage.set('alna9ab_selected_cats', selectedCategories);
+      renderCategoryGrids();
+      if (context === 'online' && isHost) {
+        broadcastLobby();
+      }
+    }
+
+    function getSelectedCategoriesLabel(catIdsList) {
+      if (!catIdsList || catIdsList.length === CATEGORIES.length) {
+        return 'جميع الفئات (' + CATEGORIES.length + ')';
+      }
+      return catIdsList.map(function(id) {
+        var meta = getCategoryMeta(id);
+        return meta.emoji + ' ' + meta.name;
+      }).join(' • ');
     }
 
     function showScreen(id) {
@@ -1028,12 +1377,15 @@
 
     // ==================== LOCAL PASS & PLAY ====================
     function startLocalSetup() {
+      if (!canRunAction()) return;
       isOnlineMode = false;
       renderLocalPlayers();
+      renderCategoryGrids();
       showScreen('screen-local-setup');
     }
 
     function addLocalPlayer() {
+      if (!canRunAction()) return;
       var input = document.getElementById('playerNameInput');
       var name = input.value.trim();
       if (!name) return;
@@ -1062,7 +1414,7 @@
         if (scores[p] === undefined) scores[p] = 0;
         var chip = document.createElement('div');
         chip.className = 'player-chip';
-        chip.innerHTML = '<span>' + escapeHTML(p) + '</span><button type="button" onclick="removeLocalPlayer(' + i + ')">×</button>';
+        chip.innerHTML = '<span>' + escapeHTML(p) + '</span><button type="button" class="kick-btn" onclick="removeLocalPlayer(' + i + ')">طرد ✕</button>';
         list.appendChild(chip);
       }
       document.getElementById('startLocalGameBtn').disabled = localPlayers.length < 3;
@@ -1071,8 +1423,10 @@
     function beginLocalRound() {
       if (localPlayers.length < 3) return;
       var qPair = pickUniqueQuestion();
+      var catMeta = getCategoryMeta(qPair.cat);
       var impIdx = Math.floor(Math.random() * localPlayers.length);
       currentRound = {
+        catName: catMeta.emoji + ' ' + catMeta.name,
         majorityQ: qPair.m,
         imposterQ: qPair.i,
         imposterIndex: impIdx,
@@ -1084,6 +1438,12 @@
       preparePassScreen();
     }
 
+    function skipCurrentQuestion() {
+      if (!canRunAction()) return;
+      if (!confirm('تبي تسوي سكب وتغير السؤال الحالي لجولة جديدة؟')) return;
+      beginLocalRound();
+    }
+
     function preparePassScreen() {
       var player = localPlayers[currentRound.turnIndex];
       document.getElementById('passPlayerName').textContent = player;
@@ -1092,10 +1452,12 @@
     }
 
     function showLocalQuestion() {
+      if (!canRunAction()) return;
       var idx = currentRound.turnIndex;
       var player = localPlayers[idx];
       var isImp = idx === currentRound.imposterIndex;
       document.getElementById('qPlayerName').textContent = player;
+      document.getElementById('localQuestionCatBadge').textContent = 'فئة: ' + currentRound.catName;
       document.getElementById('secretQuestionText').textContent = isImp ? currentRound.imposterQ : currentRound.majorityQ;
       document.getElementById('localAnswerInput').value = '';
       showScreen('screen-local-question');
@@ -1103,6 +1465,7 @@
     }
 
     function submitLocalAnswer() {
+      if (!canRunAction()) return;
       var ans = document.getElementById('localAnswerInput').value.trim();
       if (!ans) {
         alert('اكتب إجابتك أولاً!');
@@ -1121,6 +1484,7 @@
     }
 
     function showRevealAnswers() {
+      document.getElementById('revealCatLabel').textContent = currentRound.catName;
       document.getElementById('revealMajorityQuestion').textContent = currentRound.majorityQ;
 
       var list = document.getElementById('allAnswersList');
@@ -1138,6 +1502,7 @@
     }
 
     function startVotingPhase() {
+      if (!canRunAction()) return;
       currentRound.voterIndex = 0;
       currentRound.votes = {};
       for (var i = 0; i < localPlayers.length; i++) {
@@ -1241,6 +1606,7 @@
     }
 
     function playNextRound() {
+      if (!canRunAction()) return;
       stopConfetti();
       if (isOnlineMode) {
         if (isHost) hostStartOnlineRound();
@@ -1261,6 +1627,7 @@
     var onlineAnswers = {};
     var onlineVotes = {};
     var onlineRoundData = null;
+    var onlineRoundActive = false;
 
     var PEER_CONFIG = {
       config: {
@@ -1287,6 +1654,7 @@
     }
 
     function openOnlineLobby() {
+      if (!canRunAction()) return;
       isOnlineMode = true;
       if (window.location.protocol === 'file:') {
         document.getElementById('localFileNotice').style.display = 'block';
@@ -1295,6 +1663,7 @@
     }
 
     function createOnlineRoom() {
+      if (!canRunAction()) return;
       myOnlineName = document.getElementById('onlineMyName').value.trim();
       if (!myOnlineName) { alert('اكتب اسمك أولاً!'); return; }
       document.getElementById('onlineStatusMsg').textContent = 'جاري إنشاء الغرفة...';
@@ -1302,17 +1671,23 @@
       ensurePeerJS(function() {
         if (peer) { try { peer.destroy(); } catch (e) {} }
         isHost = true;
+        onlineRoundActive = false;
         roomCode = String(Math.floor(1000 + Math.random() * 9000));
         peer = new Peer('alna9ab-room-' + roomCode, PEER_CONFIG);
 
         peer.on('open', function(id) {
           document.getElementById('onlineStatusMsg').textContent = '';
-          onlinePlayers = [{ id: id, name: myOnlineName }];
+          onlinePlayers = [{ id: id, name: myOnlineName, isHost: true }];
           guestConns = [];
           document.getElementById('displayRoomCode').textContent = roomCode;
           updateShareLinks();
+
+          document.getElementById('hostCategorySection').style.display = 'block';
+          document.getElementById('guestCategoryBanner').style.display = 'none';
           document.getElementById('hostStartArea').style.display = 'block';
           document.getElementById('guestWaitArea').style.display = 'none';
+
+          renderCategoryGrids();
           updateOnlineLobbyUI();
           showScreen('screen-online-room');
         });
@@ -1320,8 +1695,15 @@
         peer.on('connection', function(conn) {
           conn.on('data', function(data) { handleHostReceive(conn, data); });
           conn.on('close', function() {
+            var leftPlayer = onlinePlayers.find(function(p) { return p.id === conn.peer; });
             guestConns = guestConns.filter(function(c) { return c !== conn; });
             onlinePlayers = onlinePlayers.filter(function(p) { return p.id !== conn.peer; });
+            if (leftPlayer && onlineRoundActive) {
+              delete onlineAnswers[leftPlayer.name];
+              delete onlineVotes[leftPlayer.name];
+              checkAllOnlineAnswers();
+              checkAllOnlineVotes();
+            }
             broadcastLobby();
           });
         });
@@ -1333,6 +1715,7 @@
     }
 
     function joinOnlineRoom() {
+      if (!canRunAction()) return;
       myOnlineName = document.getElementById('onlineMyName').value.trim();
       var code = document.getElementById('joinRoomCodeInput').value.trim();
       if (!myOnlineName) { alert('اكتب اسمك أولاً!'); return; }
@@ -1342,6 +1725,7 @@
       ensurePeerJS(function() {
         if (peer) { try { peer.destroy(); } catch (e) {} }
         isHost = false;
+        onlineRoundActive = false;
         roomCode = code;
         peer = new Peer(PEER_CONFIG);
         var connected = false;
@@ -1361,14 +1745,21 @@
             hostConn.send({ type: 'join', name: myOnlineName });
             document.getElementById('displayRoomCode').textContent = roomCode;
             updateShareLinks();
+
+            document.getElementById('hostCategorySection').style.display = 'none';
+            document.getElementById('guestCategoryBanner').style.display = 'block';
             document.getElementById('hostStartArea').style.display = 'none';
             document.getElementById('guestWaitArea').style.display = 'block';
+
             showScreen('screen-online-room');
           });
           hostConn.on('data', function(data) { handleGuestReceive(data); });
           hostConn.on('close', function() {
-            alert('انقطع الاتصال بصاحب الغرفة.');
-            goHome();
+            if (isOnlineMode) {
+              alert('انقطع الاتصال أو تم إغلاق الغرفة.');
+              isOnlineMode = false;
+              goHome();
+            }
           });
         });
 
@@ -1383,11 +1774,43 @@
       });
     }
 
+    function hostKickPlayer(playerId) {
+      if (!isHost) return;
+      var targetPlayer = onlinePlayers.find(function(p) { return p.id === playerId; });
+      if (!targetPlayer || targetPlayer.isHost) return;
+      if (!confirm('متأكد تبي تطرد اللاعب (' + targetPlayer.name + ') من الغرفة؟')) return;
+
+      var targetConn = guestConns.find(function(c) { return c.peer === playerId; });
+      if (targetConn) {
+        try {
+          targetConn.send({ type: 'kicked' });
+        } catch (e) {}
+        setTimeout(function() {
+          try { targetConn.close(); } catch (e) {}
+        }, 150);
+      }
+
+      guestConns = guestConns.filter(function(c) { return c.peer !== playerId; });
+      onlinePlayers = onlinePlayers.filter(function(p) { return p.id !== playerId; });
+      delete scores[targetPlayer.name];
+      broadcastLobby();
+    }
+
     function handleHostReceive(conn, data) {
       if (data.type === 'join') {
+        var cleanName = String(data.name || '').trim().slice(0, 18);
+        var finalName = cleanName;
+        var counter = 2;
+        while (onlinePlayers.some(function(p) { return p.name === finalName; })) {
+          finalName = cleanName + ' ' + counter;
+          counter++;
+        }
         guestConns.push(conn);
-        onlinePlayers.push({ id: conn.peer, name: data.name });
-        if (scores[data.name] === undefined) scores[data.name] = 0;
+        onlinePlayers.push({ id: conn.peer, name: finalName, isHost: false });
+        if (scores[finalName] === undefined) scores[finalName] = 0;
+        if (finalName !== cleanName) {
+          conn.send({ type: 'assigned_name', name: finalName });
+        }
         broadcastLobby();
       } else if (data.type === 'answer') {
         onlineAnswers[data.name] = data.answer;
@@ -1400,8 +1823,13 @@
 
     function broadcastLobby() {
       updateOnlineLobbyUI();
+      var payload = {
+        type: 'lobby',
+        players: onlinePlayers,
+        selectedCats: selectedCategories
+      };
       for (var i = 0; i < guestConns.length; i++) {
-        guestConns[i].send({ type: 'lobby', players: onlinePlayers });
+        guestConns[i].send(payload);
       }
     }
 
@@ -1410,52 +1838,82 @@
       var list = document.getElementById('onlinePlayersList');
       list.innerHTML = '';
       for (var i = 0; i < onlinePlayers.length; i++) {
-        var p = onlinePlayers[i];
-        if (scores[p.name] === undefined) scores[p.name] = 0;
-        var chip = document.createElement('div');
-        chip.className = 'player-chip';
-        chip.innerHTML = '<span>👤 ' + escapeHTML(p.name) + '</span>';
-        list.appendChild(chip);
+        (function(p) {
+          if (scores[p.name] === undefined) scores[p.name] = 0;
+          var chip = document.createElement('div');
+          chip.className = 'player-chip' + (p.isHost ? ' is-host' : '');
+          if (p.isHost) {
+            chip.innerHTML = '<span>👑 ' + escapeHTML(p.name) + ' (الليدر)</span>';
+          } else if (isHost) {
+            chip.innerHTML = '<span>👤 ' + escapeHTML(p.name) + '</span><button type="button" class="kick-btn" onclick="hostKickPlayer(\'' + escapeHTML(p.id) + '\')">طرد ✕</button>';
+          } else {
+            chip.innerHTML = '<span>👤 ' + escapeHTML(p.name) + '</span>';
+          }
+          list.appendChild(chip);
+        })(onlinePlayers[i]);
       }
-      document.getElementById('startOnlineBtn').disabled = onlinePlayers.length < 3;
+      if (isHost) {
+        document.getElementById('startOnlineBtn').disabled = onlinePlayers.length < 3;
+      }
     }
 
     function handleGuestReceive(data) {
-      if (data.type === 'lobby') {
+      if (data.type === 'assigned_name') {
+        myOnlineName = data.name;
+      } else if (data.type === 'kicked') {
+        isOnlineMode = false;
+        if (peer) { try { peer.destroy(); } catch (e) {} }
+        alert('تم طردك من الغرفة بواسطة الليدر.');
+        goHome();
+      } else if (data.type === 'lobby') {
         onlinePlayers = data.players;
+        if (data.selectedCats) {
+          document.getElementById('guestSelectedCatsText').textContent = getSelectedCategoriesLabel(data.selectedCats);
+        }
         updateOnlineLobbyUI();
       } else if (data.type === 'start_round') {
         stopConfetti();
+        onlineRoundActive = true;
+        document.getElementById('onlineQuestionCatBadge').textContent = 'فئة: ' + (data.catName || 'عام');
         document.getElementById('onlineSecretQ').textContent = data.question;
         document.getElementById('onlineAnswerInput').value = '';
         document.getElementById('submitOnlineAnsBtn').style.display = 'flex';
         document.getElementById('onlineAnswerWait').style.display = 'none';
+        document.getElementById('hostQuestionControls').style.display = 'none';
         showScreen('screen-online-question');
       } else if (data.type === 'reveal') {
-        renderOnlineReveal(data.majorityQ, data.answers);
+        renderOnlineReveal(data.majorityQ, data.answers, data.catName);
       } else if (data.type === 'result') {
+        onlineRoundActive = false;
         renderOnlineResult(data);
       }
     }
 
     function hostStartOnlineRound() {
+      if (!canRunAction()) return;
       if (onlinePlayers.length < 3) return;
       stopConfetti();
+      onlineRoundActive = true;
       var qPair = pickUniqueQuestion();
+      var catMeta = getCategoryMeta(qPair.cat);
+      var catLabel = catMeta.emoji + ' ' + catMeta.name;
       var impIdx = Math.floor(Math.random() * onlinePlayers.length);
       onlineAnswers = {};
       onlineVotes = {};
       onlineRoundData = {
+        catName: catLabel,
         majorityQ: qPair.m,
         imposterQ: qPair.i,
         imposterName: onlinePlayers[impIdx].name
       };
 
       var hostIsImp = impIdx === 0;
+      document.getElementById('onlineQuestionCatBadge').textContent = 'فئة: ' + catLabel;
       document.getElementById('onlineSecretQ').textContent = hostIsImp ? qPair.i : qPair.m;
       document.getElementById('onlineAnswerInput').value = '';
       document.getElementById('submitOnlineAnsBtn').style.display = 'flex';
       document.getElementById('onlineAnswerWait').style.display = 'none';
+      document.getElementById('hostQuestionControls').style.display = 'flex';
       showScreen('screen-online-question');
 
       for (var i = 1; i < onlinePlayers.length; i++) {
@@ -1463,12 +1921,23 @@
         var isImp = i === impIdx;
         var conn = guestConns.find(function(c) { return c.peer === p.id; });
         if (conn) {
-          conn.send({ type: 'start_round', question: isImp ? qPair.i : qPair.m });
+          conn.send({
+            type: 'start_round',
+            catName: catLabel,
+            question: isImp ? qPair.i : qPair.m
+          });
         }
       }
     }
 
+    function hostSkipOnlineQuestion() {
+      if (!isHost) return;
+      if (!confirm('تبي تسوي سكب للسؤال الحالي وتبدأ سؤال جديد للجميع؟')) return;
+      hostStartOnlineRound();
+    }
+
     function sendOnlineAnswer() {
+      if (!canRunAction()) return;
       var ans = document.getElementById('onlineAnswerInput').value.trim();
       if (!ans) { alert('اكتب إجابتك أولاً!'); return; }
       document.getElementById('submitOnlineAnsBtn').style.display = 'none';
@@ -1483,20 +1952,23 @@
     }
 
     function checkAllOnlineAnswers() {
+      if (!onlineRoundActive || !onlineRoundData) return;
       if (Object.keys(onlineAnswers).length >= onlinePlayers.length) {
         var payload = {
           type: 'reveal',
+          catName: onlineRoundData.catName,
           majorityQ: onlineRoundData.majorityQ,
           answers: onlineAnswers
         };
-        renderOnlineReveal(payload.majorityQ, payload.answers);
+        renderOnlineReveal(payload.majorityQ, payload.answers, payload.catName);
         for (var i = 0; i < guestConns.length; i++) {
           guestConns[i].send(payload);
         }
       }
     }
 
-    function renderOnlineReveal(majorityQ, answersObj) {
+    function renderOnlineReveal(majorityQ, answersObj, catName) {
+      document.getElementById('onlineRevealCatLabel').textContent = catName || 'عام';
       document.getElementById('onlineMajorityQ').textContent = majorityQ;
       var list = document.getElementById('onlineAnswersList');
       list.innerHTML = '';
@@ -1526,6 +1998,7 @@
 
       document.getElementById('onlineVoteSection').style.display = 'block';
       document.getElementById('onlineVoteWait').style.display = 'none';
+      document.getElementById('hostRevealControls').style.display = isHost ? 'flex' : 'none';
       showScreen('screen-online-reveal');
     }
 
@@ -1542,7 +2015,9 @@
     }
 
     function checkAllOnlineVotes() {
+      if (!onlineRoundActive || !onlineRoundData) return;
       if (Object.keys(onlineVotes).length >= onlinePlayers.length) {
+        onlineRoundActive = false;
         var counts = {};
         var voters = Object.keys(onlineVotes);
         for (var i = 0; i < voters.length; i++) {
@@ -1642,10 +2117,10 @@
       updateShareLinks();
       var waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(getShareMessage());
       if (window.self !== window.top) {
-        e.preventDefault();
+        if (e && e.preventDefault) e.preventDefault();
         var win = window.open(waUrl, '_blank', 'noopener,noreferrer');
         if (!win) {
-          window.top.location.href = waUrl;
+          try { window.top.location.href = waUrl; } catch (err) { window.location.href = waUrl; }
         }
         return false;
       }
@@ -1680,10 +2155,11 @@
     function leaveOnlineRoom() {
       if (peer) { try { peer.destroy(); } catch (e) {} }
       isOnlineMode = false;
+      onlineRoundActive = false;
       goHome();
     }
 
-    updateRemainingUI();
+    renderCategoryGrids();
     try {
       var params = new URLSearchParams(window.location.search);
       var r = params.get('room');
@@ -1740,5 +2216,5 @@
     }
   </script>
 </body>
-</html> 
+</html>
  
