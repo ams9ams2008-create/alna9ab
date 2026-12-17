@@ -709,6 +709,78 @@
       margin-top: 10px;
     }
 
+    .rounds-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px dashed var(--border);
+    }
+
+    .rounds-label {
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: var(--secondary);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .rounds-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .round-pill {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: var(--secondary);
+      transition: all 0.12s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .round-pill.selected {
+      background: #FFF6F4;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 3px 0 #FFD6CC;
+    }
+
+    .round-badge-info {
+      display: inline-block;
+      background: #EEF2FF;
+      color: #3730A3;
+      border: 1.5px solid #C7D2FE;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .countdown-box {
+      margin-top: 14px;
+      background: #FFFBEB;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .countdown-num {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      display: block;
+      margin-top: 4px;
+    }
+
     .host-controls-bar {
       margin-top: 14px;
       padding-top: 14px;
@@ -798,6 +870,12 @@
           <div id="localCategoriesGrid" class="cat-grid"></div>
         </div>
 
+        <!-- Rounds Selector for Local -->
+        <div class="rounds-section">
+          <span class="rounds-label">🔁 عدد الراوندات:</span>
+          <div id="localRoundsGrid" class="rounds-grid"></div>
+        </div>
+
         <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
           <button type="button" id="startLocalGameBtn" class="btn btn-primary" onclick="beginLocalRound()" disabled>
             🚀 بدء اللعب
@@ -885,10 +963,18 @@
     <!-- SCREEN 7: RESULTS & WINNER -->
     <div id="screen-result" class="screen">
       <div class="card">
+        <div style="text-align: center;">
+          <span class="round-badge-info" id="roundProgressBadge">راوند 1 من 5</span>
+        </div>
         <div id="winnerBanner" class="winner-banner">
           <div style="font-size: 3rem;" id="winnerEmoji">🎉</div>
           <h2 style="color: #fff; font-size: 1.8rem; margin: 6px 0;" id="winnerTitle">فازوا الجماعة!</h2>
           <p style="font-weight: 700; opacity: 0.95;" id="winnerSubtitle">النصّاب هو فلان!</p>
+        </div>
+
+        <div id="nextRoundTimerBox" class="countdown-box" style="display: none;">
+          <div style="font-weight: 900; font-size: 0.95rem;">⏳ يبدأ الراوند التالي تلقائياً خلال:</div>
+          <span class="countdown-num" id="nextRoundCountdownNum">10</span>
         </div>
 
         <div class="compare-box">
@@ -908,9 +994,9 @@
         </div>
 
         <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px;">
-          <button type="button" id="nextRoundBtn" class="btn btn-primary" onclick="playNextRound()">🔄 جولة جديدة (سؤال جديد)</button>
+          <button type="button" id="nextRoundBtn" class="btn btn-primary" onclick="playNextRound()">⏭️ بدء الراوند التالي الآن</button>
           <div id="guestNextWait" style="display: none; text-align: center; font-weight: 800; color: var(--primary); padding: 10px;">
-            ⏳ بانتظار الليدر يبدأ الجولة الجديدة...
+            ⏳ بانتظار بدء الراوند التالي...
           </div>
           <button type="button" class="btn btn-outline" onclick="goHome()">🏠 القائمة الرئيسية</button>
         </div>
@@ -977,6 +1063,17 @@
         <!-- Guest View of Selected Categories -->
         <div id="guestCategoryBanner" class="active-cats-badge" style="display: none;">
           📂 الفئات المختارة: <span id="guestSelectedCatsText">الكل</span>
+        </div>
+
+        <!-- Host Rounds Selector -->
+        <div id="hostRoundsSection" class="rounds-section" style="display: none;">
+          <span class="rounds-label">🔁 عدد الراوندات (تحكم الليدر):</span>
+          <div id="onlineRoundsGrid" class="rounds-grid"></div>
+        </div>
+
+        <!-- Guest View of Selected Rounds -->
+        <div id="guestRoundsBanner" class="active-cats-badge" style="display: none;">
+          🔁 عدد الراوندات: <span id="guestSelectedRoundsText">5 راوندات</span>
         </div>
 
         <div id="hostStartArea" style="margin-top: 18px;">
@@ -1203,6 +1300,41 @@
       { cat: 'rate', m: "كم ساعة أطول نومة نمتها متواصلة؟", i: "كم ساعة أطول مدة قعدت فيها صاحي بدون نوم؟" }
     ];
 
+    var ROUND_CHOICES = [1, 3, 5, 7, 10];
+    var totalRoundsSetting = safeStorage.get('alna9ab_total_rounds', 5);
+    if (ROUND_CHOICES.indexOf(totalRoundsSetting) === -1) totalRoundsSetting = 5;
+    var currentRoundNumber = 0;
+
+    var autoNextTimer = null;
+    var autoNextSecondsLeft = 10;
+
+    function clearAutoNextTimer() {
+      if (autoNextTimer) {
+        clearInterval(autoNextTimer);
+        autoNextTimer = null;
+      }
+      var box = document.getElementById('nextRoundTimerBox');
+      if (box) box.style.display = 'none';
+    }
+
+    function startTenSecondNextRoundTimer(onComplete) {
+      clearAutoNextTimer();
+      autoNextSecondsLeft = 10;
+      var box = document.getElementById('nextRoundTimerBox');
+      var numEl = document.getElementById('nextRoundCountdownNum');
+      if (box) box.style.display = 'block';
+      if (numEl) numEl.textContent = String(autoNextSecondsLeft);
+
+      autoNextTimer = setInterval(function() {
+        autoNextSecondsLeft--;
+        if (numEl) numEl.textContent = String(Math.max(0, autoNextSecondsLeft));
+        if (autoNextSecondsLeft <= 0) {
+          clearAutoNextTimer();
+          if (typeof onComplete === 'function') onComplete();
+        }
+      }, 1000);
+    }
+
     var allCatIds = CATEGORIES.map(function(c) { return c.id; });
     var selectedCategories = safeStorage.get('alna9ab_selected_cats', allCatIds.slice());
     if (!Array.isArray(selectedCategories) || selectedCategories.length === 0) {
@@ -1288,7 +1420,45 @@
       return QUESTIONS_BANK[chosen];
     }
 
-    // ==================== CATEGORY UI RENDERING ====================
+    // ==================== ROUNDS & CATEGORY UI RENDERING ====================
+    function renderRoundsGrids() {
+      renderSingleRoundsGrid('localRoundsGrid', 'local');
+      renderSingleRoundsGrid('onlineRoundsGrid', 'online');
+      var guestRoundsEl = document.getElementById('guestSelectedRoundsText');
+      if (guestRoundsEl) {
+        guestRoundsEl.textContent = formatRoundsLabel(totalRoundsSetting);
+      }
+    }
+
+    function formatRoundsLabel(num) {
+      if (num === 1) return 'راوند واحد';
+      return num + ' راوندات';
+    }
+
+    function renderSingleRoundsGrid(containerId, context) {
+      var grid = document.getElementById(containerId);
+      if (!grid) return;
+      grid.innerHTML = '';
+      for (var i = 0; i < ROUND_CHOICES.length; i++) {
+        (function(rCount) {
+          var isSelected = totalRoundsSetting === rCount;
+          var pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'round-pill' + (isSelected ? ' selected' : '');
+          pill.textContent = rCount === 1 ? '1 راوند' : (rCount + ' راوند');
+          pill.onclick = function() {
+            totalRoundsSetting = rCount;
+            safeStorage.set('alna9ab_total_rounds', totalRoundsSetting);
+            renderRoundsGrids();
+            if (context === 'online' && isHost) {
+              broadcastLobby();
+            }
+          };
+          grid.appendChild(pill);
+        })(ROUND_CHOICES[i]);
+      }
+    }
+
     function renderCategoryGrids() {
       renderSingleCategoryGrid('localCategoriesGrid', 'local');
       renderSingleCategoryGrid('onlineCategoriesGrid', 'online');
@@ -1370,6 +1540,7 @@
     }
 
     function goHome() {
+      clearAutoNextTimer();
       stopConfetti();
       isOnlineMode = false;
       showScreen('screen-home');
@@ -1378,9 +1549,11 @@
     // ==================== LOCAL PASS & PLAY ====================
     function startLocalSetup() {
       if (!canRunAction()) return;
+      clearAutoNextTimer();
       isOnlineMode = false;
       renderLocalPlayers();
       renderCategoryGrids();
+      renderRoundsGrids();
       showScreen('screen-local-setup');
     }
 
@@ -1420,8 +1593,29 @@
       document.getElementById('startLocalGameBtn').disabled = localPlayers.length < 3;
     }
 
+    function startNewLocalMatch() {
+      if (!canRunAction()) return;
+      if (localPlayers.length < 3) return;
+      clearAutoNextTimer();
+      scores = {};
+      for (var i = 0; i < localPlayers.length; i++) {
+        scores[localPlayers[i]] = 0;
+      }
+      currentRoundNumber = 0;
+      beginLocalRound();
+    }
+
     function beginLocalRound() {
       if (localPlayers.length < 3) return;
+      clearAutoNextTimer();
+      if (currentRoundNumber >= totalRoundsSetting) {
+        currentRoundNumber = 0;
+        scores = {};
+        for (var i = 0; i < localPlayers.length; i++) {
+          scores[localPlayers[i]] = 0;
+        }
+      }
+      currentRoundNumber++;
       var qPair = pickUniqueQuestion();
       var catMeta = getCategoryMeta(qPair.cat);
       var impIdx = Math.floor(Math.random() * localPlayers.length);
@@ -1440,8 +1634,22 @@
 
     function skipCurrentQuestion() {
       if (!canRunAction()) return;
-      if (!confirm('تبي تسوي سكب وتغير السؤال الحالي لجولة جديدة؟')) return;
-      beginLocalRound();
+      if (!confirm('تبي تسوي سكب وتغير السؤال الحالي بنفس رقم الراوند؟')) return;
+      clearAutoNextTimer();
+      var qPair = pickUniqueQuestion();
+      var catMeta = getCategoryMeta(qPair.cat);
+      var impIdx = Math.floor(Math.random() * localPlayers.length);
+      currentRound = {
+        catName: catMeta.emoji + ' ' + catMeta.name,
+        majorityQ: qPair.m,
+        imposterQ: qPair.i,
+        imposterIndex: impIdx,
+        turnIndex: 0,
+        answers: [],
+        voterIndex: 0,
+        votes: {}
+      };
+      preparePassScreen();
     }
 
     function preparePassScreen() {
@@ -1457,7 +1665,7 @@
       var player = localPlayers[idx];
       var isImp = idx === currentRound.imposterIndex;
       document.getElementById('qPlayerName').textContent = player;
-      document.getElementById('localQuestionCatBadge').textContent = 'فئة: ' + currentRound.catName;
+      document.getElementById('localQuestionCatBadge').textContent = 'راوند ' + currentRoundNumber + '/' + totalRoundsSetting + ' • ' + currentRound.catName;
       document.getElementById('secretQuestionText').textContent = isImp ? currentRound.imposterQ : currentRound.majorityQ;
       document.getElementById('localAnswerInput').value = '';
       showScreen('screen-local-question');
@@ -1484,7 +1692,7 @@
     }
 
     function showRevealAnswers() {
-      document.getElementById('revealCatLabel').textContent = currentRound.catName;
+      document.getElementById('revealCatLabel').textContent = 'راوند ' + currentRoundNumber + '/' + totalRoundsSetting + ' • ' + currentRound.catName;
       document.getElementById('revealMajorityQuestion').textContent = currentRound.majorityQ;
 
       var list = document.getElementById('allAnswersList');
@@ -1578,16 +1786,31 @@
         scores[imposterName] = (scores[imposterName] || 0) + 2;
       }
 
+      document.getElementById('roundProgressBadge').textContent = 'راوند ' + currentRoundNumber + ' من ' + totalRoundsSetting;
       document.getElementById('resMajorityQ').textContent = currentRound.majorityQ;
       document.getElementById('resNassabName').textContent = imposterName;
       document.getElementById('resNassabQ').textContent = currentRound.imposterQ;
 
-      document.getElementById('nextRoundBtn').style.display = 'flex';
-      document.getElementById('guestNextWait').style.display = 'none';
-
       renderScoreboard();
       showScreen('screen-result');
       launchConfetti();
+
+      var hasMoreRounds = currentRoundNumber < totalRoundsSetting;
+      var nextBtn = document.getElementById('nextRoundBtn');
+      document.getElementById('guestNextWait').style.display = 'none';
+
+      if (hasMoreRounds) {
+        nextBtn.style.display = 'flex';
+        nextBtn.textContent = '⏭️ بدء الراوند التالي الآن (' + (currentRoundNumber + 1) + '/' + totalRoundsSetting + ')';
+        startTenSecondNextRoundTimer(function() {
+          stopConfetti();
+          beginLocalRound();
+        });
+      } else {
+        clearAutoNextTimer();
+        nextBtn.style.display = 'flex';
+        nextBtn.textContent = '🔄 بدء مباراة جديدة (' + totalRoundsSetting + ' راوندات)';
+      }
     }
 
     function renderScoreboard() {
@@ -1607,9 +1830,10 @@
 
     function playNextRound() {
       if (!canRunAction()) return;
+      clearAutoNextTimer();
       stopConfetti();
       if (isOnlineMode) {
-        if (isHost) hostStartOnlineRound();
+        if (isHost) hostStartOnlineRound(true);
       } else {
         beginLocalRound();
       }
@@ -1655,6 +1879,7 @@
 
     function openOnlineLobby() {
       if (!canRunAction()) return;
+      clearAutoNextTimer();
       isOnlineMode = true;
       if (window.location.protocol === 'file:') {
         document.getElementById('localFileNotice').style.display = 'block';
@@ -1672,22 +1897,28 @@
         if (peer) { try { peer.destroy(); } catch (e) {} }
         isHost = true;
         onlineRoundActive = false;
+        currentRoundNumber = 0;
+        scores = {};
         roomCode = String(Math.floor(1000 + Math.random() * 9000));
         peer = new Peer('alna9ab-room-' + roomCode, PEER_CONFIG);
 
         peer.on('open', function(id) {
           document.getElementById('onlineStatusMsg').textContent = '';
           onlinePlayers = [{ id: id, name: myOnlineName, isHost: true }];
+          scores[myOnlineName] = 0;
           guestConns = [];
           document.getElementById('displayRoomCode').textContent = roomCode;
           updateShareLinks();
 
           document.getElementById('hostCategorySection').style.display = 'block';
           document.getElementById('guestCategoryBanner').style.display = 'none';
+          document.getElementById('hostRoundsSection').style.display = 'block';
+          document.getElementById('guestRoundsBanner').style.display = 'none';
           document.getElementById('hostStartArea').style.display = 'block';
           document.getElementById('guestWaitArea').style.display = 'none';
 
           renderCategoryGrids();
+          renderRoundsGrids();
           updateOnlineLobbyUI();
           showScreen('screen-online-room');
         });
@@ -1726,6 +1957,7 @@
         if (peer) { try { peer.destroy(); } catch (e) {} }
         isHost = false;
         onlineRoundActive = false;
+        currentRoundNumber = 0;
         roomCode = code;
         peer = new Peer(PEER_CONFIG);
         var connected = false;
@@ -1748,6 +1980,8 @@
 
             document.getElementById('hostCategorySection').style.display = 'none';
             document.getElementById('guestCategoryBanner').style.display = 'block';
+            document.getElementById('hostRoundsSection').style.display = 'none';
+            document.getElementById('guestRoundsBanner').style.display = 'block';
             document.getElementById('hostStartArea').style.display = 'none';
             document.getElementById('guestWaitArea').style.display = 'block';
 
@@ -1755,6 +1989,7 @@
           });
           hostConn.on('data', function(data) { handleGuestReceive(data); });
           hostConn.on('close', function() {
+            clearAutoNextTimer();
             if (isOnlineMode) {
               alert('انقطع الاتصال أو تم إغلاق الغرفة.');
               isOnlineMode = false;
@@ -1826,7 +2061,8 @@
       var payload = {
         type: 'lobby',
         players: onlinePlayers,
-        selectedCats: selectedCategories
+        selectedCats: selectedCategories,
+        totalRounds: totalRoundsSetting
       };
       for (var i = 0; i < guestConns.length; i++) {
         guestConns[i].send(payload);
@@ -1861,6 +2097,7 @@
       if (data.type === 'assigned_name') {
         myOnlineName = data.name;
       } else if (data.type === 'kicked') {
+        clearAutoNextTimer();
         isOnlineMode = false;
         if (peer) { try { peer.destroy(); } catch (e) {} }
         alert('تم طردك من الغرفة بواسطة الليدر.');
@@ -1870,11 +2107,18 @@
         if (data.selectedCats) {
           document.getElementById('guestSelectedCatsText').textContent = getSelectedCategoriesLabel(data.selectedCats);
         }
+        if (data.totalRounds) {
+          totalRoundsSetting = data.totalRounds;
+          document.getElementById('guestSelectedRoundsText').textContent = formatRoundsLabel(totalRoundsSetting);
+        }
         updateOnlineLobbyUI();
       } else if (data.type === 'start_round') {
+        clearAutoNextTimer();
         stopConfetti();
         onlineRoundActive = true;
-        document.getElementById('onlineQuestionCatBadge').textContent = 'فئة: ' + (data.catName || 'عام');
+        if (data.roundNumber) currentRoundNumber = data.roundNumber;
+        if (data.totalRounds) totalRoundsSetting = data.totalRounds;
+        document.getElementById('onlineQuestionCatBadge').textContent = 'راوند ' + currentRoundNumber + '/' + totalRoundsSetting + ' • ' + (data.catName || 'عام');
         document.getElementById('onlineSecretQ').textContent = data.question;
         document.getElementById('onlineAnswerInput').value = '';
         document.getElementById('submitOnlineAnsBtn').style.display = 'flex';
@@ -1882,16 +2126,70 @@
         document.getElementById('hostQuestionControls').style.display = 'none';
         showScreen('screen-online-question');
       } else if (data.type === 'reveal') {
-        renderOnlineReveal(data.majorityQ, data.answers, data.catName);
+        renderOnlineReveal(data.majorityQ, data.answers, data.catName, data.roundNumber, data.totalRounds);
       } else if (data.type === 'result') {
         onlineRoundActive = false;
         renderOnlineResult(data);
       }
     }
 
-    function hostStartOnlineRound() {
-      if (!canRunAction()) return;
+    function hostStartOnlineRound(isRestartAfterMatch) {
       if (onlinePlayers.length < 3) return;
+      clearAutoNextTimer();
+      stopConfetti();
+      onlineRoundActive = true;
+
+      if (isRestartAfterMatch || currentRoundNumber >= totalRoundsSetting) {
+        currentRoundNumber = 0;
+        scores = {};
+        for (var k = 0; k < onlinePlayers.length; k++) {
+          scores[onlinePlayers[k].name] = 0;
+        }
+      }
+      currentRoundNumber++;
+
+      var qPair = pickUniqueQuestion();
+      var catMeta = getCategoryMeta(qPair.cat);
+      var catLabel = catMeta.emoji + ' ' + catMeta.name;
+      var impIdx = Math.floor(Math.random() * onlinePlayers.length);
+      onlineAnswers = {};
+      onlineVotes = {};
+      onlineRoundData = {
+        catName: catLabel,
+        majorityQ: qPair.m,
+        imposterQ: qPair.i,
+        imposterName: onlinePlayers[impIdx].name
+      };
+
+      var hostIsImp = impIdx === 0;
+      document.getElementById('onlineQuestionCatBadge').textContent = 'راوند ' + currentRoundNumber + '/' + totalRoundsSetting + ' • ' + catLabel;
+      document.getElementById('onlineSecretQ').textContent = hostIsImp ? qPair.i : qPair.m;
+      document.getElementById('onlineAnswerInput').value = '';
+      document.getElementById('submitOnlineAnsBtn').style.display = 'flex';
+      document.getElementById('onlineAnswerWait').style.display = 'none';
+      document.getElementById('hostQuestionControls').style.display = 'flex';
+      showScreen('screen-online-question');
+
+      for (var i = 1; i < onlinePlayers.length; i++) {
+        var p = onlinePlayers[i];
+        var isImp = i === impIdx;
+        var conn = guestConns.find(function(c) { return c.peer === p.id; });
+        if (conn) {
+          conn.send({
+            type: 'start_round',
+            roundNumber: currentRoundNumber,
+            totalRounds: totalRoundsSetting,
+            catName: catLabel,
+            question: isImp ? qPair.i : qPair.m
+          });
+        }
+      }
+    }
+
+    function hostSkipOnlineQuestion() {
+      if (!isHost) return;
+      if (!confirm('تبي تسوي سكب للسؤال الحالي وتغير السؤال بنفس رقم الراوند؟')) return;
+      clearAutoNextTimer();
       stopConfetti();
       onlineRoundActive = true;
       var qPair = pickUniqueQuestion();
@@ -1908,7 +2206,7 @@
       };
 
       var hostIsImp = impIdx === 0;
-      document.getElementById('onlineQuestionCatBadge').textContent = 'فئة: ' + catLabel;
+      document.getElementById('onlineQuestionCatBadge').textContent = 'راوند ' + currentRoundNumber + '/' + totalRoundsSetting + ' • ' + catLabel;
       document.getElementById('onlineSecretQ').textContent = hostIsImp ? qPair.i : qPair.m;
       document.getElementById('onlineAnswerInput').value = '';
       document.getElementById('submitOnlineAnsBtn').style.display = 'flex';
@@ -1923,17 +2221,13 @@
         if (conn) {
           conn.send({
             type: 'start_round',
+            roundNumber: currentRoundNumber,
+            totalRounds: totalRoundsSetting,
             catName: catLabel,
             question: isImp ? qPair.i : qPair.m
           });
         }
       }
-    }
-
-    function hostSkipOnlineQuestion() {
-      if (!isHost) return;
-      if (!confirm('تبي تسوي سكب للسؤال الحالي وتبدأ سؤال جديد للجميع؟')) return;
-      hostStartOnlineRound();
     }
 
     function sendOnlineAnswer() {
@@ -1956,19 +2250,23 @@
       if (Object.keys(onlineAnswers).length >= onlinePlayers.length) {
         var payload = {
           type: 'reveal',
+          roundNumber: currentRoundNumber,
+          totalRounds: totalRoundsSetting,
           catName: onlineRoundData.catName,
           majorityQ: onlineRoundData.majorityQ,
           answers: onlineAnswers
         };
-        renderOnlineReveal(payload.majorityQ, payload.answers, payload.catName);
+        renderOnlineReveal(payload.majorityQ, payload.answers, payload.catName, payload.roundNumber, payload.totalRounds);
         for (var i = 0; i < guestConns.length; i++) {
           guestConns[i].send(payload);
         }
       }
     }
 
-    function renderOnlineReveal(majorityQ, answersObj, catName) {
-      document.getElementById('onlineRevealCatLabel').textContent = catName || 'عام';
+    function renderOnlineReveal(majorityQ, answersObj, catName, roundNum, totalR) {
+      var rDisp = roundNum || currentRoundNumber;
+      var tDisp = totalR || totalRoundsSetting;
+      document.getElementById('onlineRevealCatLabel').textContent = 'راوند ' + rDisp + '/' + tDisp + ' • ' + (catName || 'عام');
       document.getElementById('onlineMajorityQ').textContent = majorityQ;
       var list = document.getElementById('onlineAnswersList');
       list.innerHTML = '';
@@ -2045,6 +2343,8 @@
 
         var resPayload = {
           type: 'result',
+          roundNumber: currentRoundNumber,
+          totalRounds: totalRoundsSetting,
           caught: caught,
           imposterName: impName,
           majorityQ: onlineRoundData.majorityQ,
@@ -2059,6 +2359,11 @@
     }
 
     function renderOnlineResult(data) {
+      var rNum = data.roundNumber || currentRoundNumber;
+      var tNum = data.totalRounds || totalRoundsSetting;
+      currentRoundNumber = rNum;
+      totalRoundsSetting = tNum;
+
       var banner = document.getElementById('winnerBanner');
       if (data.caught) {
         banner.classList.remove('nassab-won');
@@ -2072,23 +2377,48 @@
         document.getElementById('winnerSubtitle').textContent = 'قدر يمشيها عليكم!';
       }
 
+      document.getElementById('roundProgressBadge').textContent = 'راوند ' + rNum + ' من ' + tNum;
       document.getElementById('resMajorityQ').textContent = data.majorityQ;
       document.getElementById('resNassabName').textContent = data.imposterName;
       document.getElementById('resNassabQ').textContent = data.imposterQ;
-
-      if (isHost) {
-        document.getElementById('nextRoundBtn').style.display = 'flex';
-        document.getElementById('guestNextWait').style.display = 'none';
-      } else {
-        document.getElementById('nextRoundBtn').style.display = 'none';
-        document.getElementById('guestNextWait').style.display = 'block';
-      }
 
       localPlayers = onlinePlayers.map(function(p) { return p.name; });
       scores = data.scores;
       renderScoreboard();
       showScreen('screen-result');
       launchConfetti();
+
+      var hasMoreRounds = rNum < tNum;
+      var nextBtn = document.getElementById('nextRoundBtn');
+      var waitEl = document.getElementById('guestNextWait');
+
+      if (hasMoreRounds) {
+        if (isHost) {
+          nextBtn.style.display = 'flex';
+          nextBtn.textContent = '⏭️ بدء الراوند التالي الآن (' + (rNum + 1) + '/' + tNum + ')';
+          waitEl.style.display = 'none';
+          startTenSecondNextRoundTimer(function() {
+            stopConfetti();
+            hostStartOnlineRound(false);
+          });
+        } else {
+          nextBtn.style.display = 'none';
+          waitEl.style.display = 'block';
+          waitEl.textContent = '⏳ يبدأ الراوند التالي تلقائياً خلال 10 ثواني...';
+          startTenSecondNextRoundTimer(null);
+        }
+      } else {
+        clearAutoNextTimer();
+        if (isHost) {
+          nextBtn.style.display = 'flex';
+          nextBtn.textContent = '🔄 بدء مباراة جديدة (' + tNum + ' راوندات)';
+          waitEl.style.display = 'none';
+        } else {
+          nextBtn.style.display = 'none';
+          waitEl.style.display = 'block';
+          waitEl.textContent = '🏁 انتهت الراوندات! بانتظار الليدر لبدء مباراة جديدة...';
+        }
+      }
     }
 
     function getShareUrl() {
@@ -2153,6 +2483,7 @@
     }
 
     function leaveOnlineRoom() {
+      clearAutoNextTimer();
       if (peer) { try { peer.destroy(); } catch (e) {} }
       isOnlineMode = false;
       onlineRoundActive = false;
@@ -2160,6 +2491,7 @@
     }
 
     renderCategoryGrids();
+    renderRoundsGrids();
     try {
       var params = new URLSearchParams(window.location.search);
       var r = params.get('room');
