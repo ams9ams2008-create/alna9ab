@@ -29,7 +29,7 @@
 
     body {
       margin: 0;
-      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-family: 'Cairo', 'Tajawal', -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
       min-height: 100dvh;
@@ -38,33 +38,70 @@
     .app {
       max-width: 780px;
       margin: 0 auto;
-      padding: 20px 16px 56px;
+      padding: 20px 16px 64px;
     }
 
     .card {
       background: var(--card);
       border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
       box-shadow: 0 10px 0 var(--border);
       margin-bottom: 16px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 2.6rem;
+      font-weight: 900;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      margin: 0 auto 22px;
+      max-width: 520px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .mode-grid { grid-template-columns: 1fr; }
     }
 
     .btn {
       font-family: inherit;
       font-weight: 800;
+      font-size: 1rem;
       border: none;
       border-radius: 18px;
-      padding: 13px 18px;
+      padding: 14px 20px;
       cursor: pointer;
       color: #fff;
-      transition: transform 0.08s ease;
+      transition: transform 0.08s ease, opacity 0.15s ease;
     }
     .btn:active { transform: translateY(3px); }
     .btn-coral { background: var(--coral); box-shadow: 0 5px 0 var(--coral-dark); }
     .btn-purple { background: var(--purple); box-shadow: 0 5px 0 var(--purple-dark); }
     .btn-gold { background: var(--gold); color: #1E1B2E; box-shadow: 0 5px 0 var(--gold-dark); }
     .btn-emerald { background: var(--emerald); box-shadow: 0 5px 0 var(--emerald-dark); }
+    .btn-soft { background: #F5EFE6; color: var(--ink); box-shadow: 0 5px 0 #E3D8C6; }
 
     .badge {
       display: inline-flex;
@@ -72,59 +109,723 @@
       gap: 6px;
       background: #F5EFE6;
       color: var(--ink);
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.9rem;
+    }
+
+    input[type="text"] {
+      font-family: inherit;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      background: #FFFDF9;
+      color: var(--ink);
+      min-width: 170px;
+      flex: 1;
+    }
+
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF8EE;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 12px;
+      font-weight: 800;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid var(--border);
+      background: #FFFDF9;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: #ECE7FF;
+      border-color: var(--purple);
+      color: var(--purple-dark);
+    }
+
+    .reveal-box {
+      border: 2px dashed var(--purple);
+      background: #FAF8FF;
+      border-radius: 20px;
+      padding: 24px 18px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      z-index: 999;
     }
 
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <main class="app" id="appRoot">
-    <!-- الشاشة الرئيسية النظيفة -->
+  <main class="app">
+    <!-- الصفحة الرئيسية الأصلية -->
     <section class="card" id="homeScreen">
-      <h1 style="margin:0 0 6px;font-size:2.2rem;font-weight:900;">النصّاب</h1>
-      <p style="margin:0 0 18px;color:var(--muted);font-weight:700;">لعبة جلسات — مين يضبط السالفة ومين يصرّف؟</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;">
-        <button class="btn btn-coral" id="startLocalBtn">جلسة على نفس الجوال</button>
-        <button class="btn btn-purple" id="startOnlineBtn">لعب أونلاين</button>
-        <button class="btn btn-gold" id="openRulesBtn">طريقة اللعب</button>
+      <h1 class="hero-title">النصّاب</h1>
+      <p class="hero-desc">
+        لعبة جلسات خفيفة وممتعة — كل اللاعبين يجاوبون على نفس السؤال، إلا <strong>النصّاب</strong> يجيه سؤال مختلف شوي ويحاول يصرّف! بعد النقاش صوّتوا واكشفوه.
+      </p>
+      <div class="mode-grid">
+        <button type="button" class="btn btn-coral" id="startLocalBtn">جلسة واحدة (نفس الجوال)</button>
+        <button type="button" class="btn btn-purple" id="openOnlineBtn">لعب أونلاين</button>
       </div>
     </section>
 
-    <!-- إعدادات الجولات والغرفة (المعرّفات المطلوبة) -->
-    <section class="card" id="roundsScreen">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span class="badge" id="roundProgressBadge">الجولة 1</span>
+    <!-- شاشة إعداد الأونلاين -->
+    <section class="card hidden" id="onlineSetupScreen">
+      <div class="row" style="justify-content:space-between;margin-bottom:14px;">
+        <h2 style="margin:0;font-weight:900;">لعب أونلاين</h2>
+        <button type="button" class="btn btn-soft" id="backHomeFromOnlineBtn">رجوع</button>
       </div>
+      <div class="row" style="margin-bottom:10px;">
+        <input type="text" id="onlineNameInput" placeholder="اكتب اسمك" maxlength="20" />
+      </div>
+      <div class="row" style="margin-bottom:14px;">
+        <input type="text" id="onlineCodeInput" placeholder="كود الغرفة (لو بتنضم)" maxlength="8" />
+        <button type="button" class="btn btn-emerald" id="createRoomBtn">إنشاء غرفة</button>
+        <button type="button" class="btn btn-purple" id="joinRoomBtn">انضمام</button>
+      </div>
+      <div class="row hidden" id="roomShareBox">
+        <span class="badge" id="roomCodeBadge">الكود: -----</span>
+        <button type="button" class="btn btn-gold" id="copyInviteBtn">نسخ رابط الدعوة</button>
+      </div>
+    </section>
 
-      <div id="hostRoundsSection" style="margin-top:14px;">
-        <div style="font-weight:800;margin-bottom:8px;">عدد الجولات</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="roundChoices">
-          <button class="btn btn-purple" data-rounds="3">3</button>
-          <button class="btn btn-purple" data-rounds="5">5</button>
-          <button class="btn btn-purple" data-rounds="10">10</button>
-          <button class="btn btn-purple" data-rounds="15">15</button>
-          <button class="btn btn-gold" data-rounds="Infinity">∞</button>
+    <!-- شاشة اللوبي والإعدادات -->
+    <section class="card hidden" id="lobbyScreen">
+      <div class="row" style="justify-content:space-between;margin-bottom:14px;">
+        <span class="badge" id="roundProgressBadge">الجولة 1 / 5</span>
+        <div class="row">
+          <button type="button" class="btn btn-soft" id="resetQuestionsBtn">تصفير الأسئلة</button>
+          <button type="button" class="btn btn-soft" id="backHomeFromLobbyBtn">الرئيسية</button>
         </div>
       </div>
 
-      <div id="guestRoundsBanner" class="badge hidden" style="margin-top:14px;">
+      <div id="hostRoundsSection" style="margin-bottom:16px;">
+        <div style="font-weight:800;margin-bottom:8px;">عدد الجولات</div>
+        <div class="row" id="roundChoices">
+          <button type="button" class="btn btn-purple" data-rounds="3">3</button>
+          <button type="button" class="btn btn-purple" data-rounds="5">5</button>
+          <button type="button" class="btn btn-purple" data-rounds="10">10</button>
+          <button type="button" class="btn btn-purple" data-rounds="15">15</button>
+          <button type="button" class="btn btn-gold" data-rounds="Infinity">∞</button>
+        </div>
+      </div>
+
+      <div id="guestRoundsBanner" class="badge hidden" style="margin-bottom:16px;">
         الجولات المختارة: <span id="guestSelectedRoundsText">5</span>
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <div style="font-weight:800;margin-bottom:8px;">اللاعبون</div>
+        <div class="row" style="margin-bottom:10px;">
+          <input type="text" id="playerNameInput" placeholder="أضف اسم لاعب" maxlength="20" />
+          <button type="button" class="btn btn-emerald" id="addPlayerBtn">إضافة</button>
+        </div>
+        <div class="row" id="playersList"></div>
+      </div>
+
+      <div style="margin-bottom:18px;">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+          <span style="font-weight:800;">الفئات</span>
+          <div class="row">
+            <button type="button" class="btn btn-soft" id="selectAllCatsBtn">الكل</button>
+            <button type="button" class="btn btn-soft" id="clearCatsBtn">إلغاء الكل</button>
+          </div>
+        </div>
+        <div class="row" id="categoriesList"></div>
+      </div>
+
+      <button type="button" class="btn btn-coral" id="startRoundBtn" style="width:100%;">ابدأ الجولة</button>
+    </section>
+
+    <!-- شاشة اللعب والكشف -->
+    <section class="card hidden" id="playScreen">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+        <span class="badge" id="playRoundBadge">الجولة 1</span>
+        <span class="badge" id="playCategoryBadge">الفئة</span>
+      </div>
+      <div class="reveal-box">
+        <div id="turnPlayerLabel" style="font-weight:900;font-size:1.3rem;margin-bottom:10px;">دور اللاعب</div>
+        <div id="secretRoleText" class="hidden" style="font-size:1.2rem;font-weight:900;margin:12px 0;color:var(--purple-dark);"></div>
+        <div class="row" style="justify-content:center;">
+          <button type="button" class="btn btn-purple" id="toggleRevealBtn">اكشف سؤالك</button>
+          <button type="button" class="btn btn-emerald hidden" id="nextTurnBtn">اللاعب التالي</button>
+        </div>
+      </div>
+      <div class="row" style="justify-content:space-between;">
+        <button type="button" class="btn btn-gold" id="skipQuestionBtn">تخطي السؤال</button>
+        <button type="button" class="btn btn-coral" id="revealResultsBtn">كشف النصّاب والنتائج</button>
       </div>
     </section>
 
     <!-- شاشة النتائج والعدّاد التلقائي 10 ثوانٍ -->
-    <section class="card" id="resultsScreen">
-      <div id="nextRoundTimerBox" class="badge">
-        الراوند التالي خلال <span id="nextRoundCountdownNum">10</span> ثوانٍ
+    <section class="card hidden" id="resultsScreen">
+      <h2 style="margin:0 0 8px;font-weight:900;">نتيجة الجولة</h2>
+      <div id="impostorSummary" style="font-weight:800;font-size:1.2rem;margin-bottom:12px;"></div>
+      <div class="card" style="background:#FFF8EE;box-shadow:none;margin-bottom:12px;padding:16px;">
+        <div><strong>سؤال الأغلبية:</strong> <span id="majorityQuestionText"></span></div>
+        <div style="margin-top:8px;"><strong>سؤال النصّاب:</strong> <span id="impostorQuestionText"></span></div>
       </div>
-      <div style="margin-top:14px;">
-        <button class="btn btn-emerald" id="nextRoundNowBtn">الراوند التالي الآن</button>
+      <div class="row" id="scoreButtonsRow" style="margin-bottom:16px;"></div>
+      <div class="row" style="justify-content:space-between;">
+        <div id="nextRoundTimerBox" class="badge">
+          الراوند التالي خلال <span id="nextRoundCountdownNum">10</span> ثوانٍ
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-emerald" id="nextRoundNowBtn">الراوند التالي الآن</button>
+          <button type="button" class="btn btn-soft" id="backToLobbyBtn">اللوبي</button>
+        </div>
       </div>
     </section>
   </main>
+
+  <div class="toast hidden" id="toastEl"></div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "alna9ab_v4_state";
+
+      var CATEGORIES_DATA = {
+        "الأكل والمطاعم": [
+          { majority: "أكثر وجبة تطلبها في نص الليل؟", impostor: "أكثر وجبة تطلبها في فطور الجمعة؟" },
+          { majority: "أفضل صوص مع البطاطس؟", impostor: "أفضل صوص مع البرجر؟" },
+          { majority: "مشروب مستحيل يضبط بدون ثلج؟", impostor: "مشروب يضبط حتى وهو دافي؟" },
+          { majority: "أكثر مطعم تتفق عليه الشلة؟", impostor: "أكثر مطعم يختلف عليه اثنين؟" },
+          { majority: "إضافة تخرب البيتزا فوراً؟", impostor: "إضافة ترفع سعر البيتزا بدون داعي؟" }
+        ],
+        "القهوة والكافيهات": [
+          { majority: "أفضل وقت للقهوة السوداء؟", impostor: "أفضل وقت للقهوة بالحليب؟" },
+          { majority: "إيحاء قهوة يعجبك فوراً؟", impostor: "إيحاء قهوة تستغربه أول مرة؟" },
+          { majority: "أكثر شي يرفع سعر الكوب؟", impostor: "أكثر شي يخليك ترجع للكافيه؟" },
+          { majority: "جلسة كافيه تناسب المذاكرة؟", impostor: "جلسة كافيه تناسب السوالف؟" },
+          { majority: "حلى يمشي مع الإسبريسو؟", impostor: "حلى يمشي مع الماتشا؟" }
+        ],
+        "السفر والطلعات": [
+          { majority: "أول شي تجهزه قبل السفر؟", impostor: "أول شي تنساه في البيت؟" },
+          { majority: "أفضل مقعد في الطيارة؟", impostor: "أفضل مقعد في السيارة؟" },
+          { majority: "وجهة تناسب أسبوع كامل؟", impostor: "وجهة تكفيها نهاية أسبوع؟" },
+          { majority: "أكثر شي يطوّل الطريق؟", impostor: "أكثر شي يختصر الطريق؟" },
+          { majority: "سناك ما يغيب عن الشنطة؟", impostor: "سناك يذوب بسرعة في الطريق؟" }
+        ],
+        "الأفلام والمسلسلات": [
+          { majority: "نهاية مسلسل تقهرك؟", impostor: "بداية مسلسل تشدك من أول دقيقة؟" },
+          { majority: "نوع فيلم يصلح للسهرة؟", impostor: "نوع فيلم يصلح للنومة؟" },
+          { majority: "شخصية دايم تظلمها الجماهير؟", impostor: "شخصية دايم يبالغون في مدحها؟" },
+          { majority: "أفضل وقت لمتابعة حلقة؟", impostor: "أسوأ وقت لمتابعة حلقة؟" },
+          { majority: "موسيقى تصويرية تعلق في الراس؟", impostor: "مقطع كوميدي ينعاد أكثر من مرة؟" }
+        ],
+        "الألعاب والقيمنق": [
+          { majority: "طور لعب يرفع الضغط؟", impostor: "طور لعب يروق الأعصاب؟" },
+          { majority: "عذر كلاسيكي عند الخسارة؟", impostor: "عذر كلاسيكي عند التأخير؟" },
+          { majority: "لعبة تصلح مع العائلة؟", impostor: "لعبة تصلح للتحدي بين اثنين؟" },
+          { majority: "أكثر شي يخرّب القيم؟", impostor: "أكثر شي يقلب القيم لصالحك؟" },
+          { majority: "سلاح أو شخصية الكل يختارها؟", impostor: "سلاح أو شخصية محد يلمسها؟" }
+        ],
+        "الرياضة والملعب": [
+          { majority: "مركز في الكورة يبغى لياقة عالية؟", impostor: "مركز في الكورة يبغى هدوء؟" },
+          { majority: "لقطة تخلي الجمهور يوقف؟", impostor: "لقطة تخلي الحكم يراجع الفار؟" },
+          { majority: "رياضة تتابعها حتى لو مو جوك؟", impostor: "رياضة تجربها لو جاك عرض؟" },
+          { majority: "أكثر شي يرفع حماس المدرج؟", impostor: "أكثر شي يسكّت المدرج؟" },
+          { majority: "قرار تحكيمي يطول النقاش فيه؟", impostor: "تبديل يغيّر مجرى المباراة؟" }
+        ],
+        "التقنية والبرمجة": [
+          { majority: "ميزة في الجوال مستحيل تستغني عنها؟", impostor: "ميزة في الجوال دايم تطفيها؟" },
+          { majority: "إشعار يوترّك فوراً؟", impostor: "إشعار تسحب عليه ساعات؟" },
+          { majority: "أداة تسرّع الشغل؟", impostor: "أداة تضيّع الوقت؟" },
+          { majority: "مشكلة تقنية تنحل بإعادة التشغيل؟", impostor: "مشكلة تقنية تطلع وقت العرض؟" },
+          { majority: "اختصار كيبورد يفك أزمات؟", impostor: "إعداد يغيّر شكل الجهاز بالكامل؟" }
+        ],
+        "الجامعة والدراسة": [
+          { majority: "وقت مذاكرة يطلع فيه التركيز؟", impostor: "وقت مذاكرة يضيع فيه الوقت؟" },
+          { majority: "مادة تحتاج تلخيص مرتب؟", impostor: "مادة تحتاج حل مسائل بيدك؟" },
+          { majority: "أكثر جملة تسمعها قبل الكويز؟", impostor: "أكثر جملة تسمعها بعد التسليم؟" },
+          { majority: "مكان يضبط فيه الشرح الجماعي؟", impostor: "مكان يشتت الانتباه؟" },
+          { majority: "عادة دراسية تندم إنك ما بديتها بدري؟", impostor: "عادة دراسية تنقذك آخر الليل؟" }
+        ],
+        "السيارات والطرق": [
+          { majority: "أكثر شي يضايقك في الزحمة؟", impostor: "أكثر شي يريحك في الخط السريع؟" },
+          { majority: "لون سيارة يلفت النظر؟", impostor: "لون سيارة يجمع الغبار بسرعة؟" },
+          { majority: "صوت في السيارة يخليك توقف؟", impostor: "ميزة في السيارة تحبها بالشتاء؟" },
+          { majority: "موقف يختبر صبر السواق؟", impostor: "حركة في الطريق تنرفز الجميع؟" },
+          { majority: "أغنية أو بودكاست يمشي الخط؟", impostor: "شي لازم يكون في الدرج؟" }
+        ],
+        "المواقف والاجتماعيات": [
+          { majority: "تصريفة مشهورة للتأخير؟", impostor: "عذر مقنع لإلغاء الطلعة؟" },
+          { majority: "سؤال يفتح سوالف طويلة؟", impostor: "سؤال يقفّل النقاش؟" },
+          { majority: "طبع في الضيف يبيّن ذوقه؟", impostor: "طبع في المضيف يريحك؟" },
+          { majority: "موقف يخلّيك تمسك ضحكتك؟", impostor: "موقف يقلب جو الجلسة؟" },
+          { majority: "أكثر شي يثبت إنك فاهم الشلة؟", impostor: "أكثر شي يفضح إنك شارد؟" }
+        ],
+        "الذكريات والطفولة": [
+          { majority: "كرتون قديم مستحيل تنساه؟", impostor: "لعبة حارة كانت تجمع الكل؟" },
+          { majority: "حركة كنت تسويها وأنت صغير؟", impostor: "شي كنت تخاف منه وأنت صغير؟" },
+          { majority: "أكلة من البيت ترجعك للماضي؟", impostor: "أغنية أو شارة تذكّرك بالمدرسة؟" },
+          { majority: "هدية فرحتك وقتها؟", impostor: "مقلب أكلته ولا نسيته؟" },
+          { majority: "إجازة صيفية عالقة في بالك؟", impostor: "رحلة عائلية تتكرر قصتها؟" }
+        ],
+        "تحديات وجرأة": [
+          { majority: "قرار تاخذه بدون تفكير؟", impostor: "قرار تاخذ فيه أسبوع تفكير؟" },
+          { majority: "شي تقدر تشرحه في 10 ثواني؟", impostor: "شي يحتاج ساعة عشان تشرحه؟" },
+          { majority: "تحدي يفضح الكذّاب بسرعة؟", impostor: "تحدي يبيّن سرعة البديهة؟" },
+          { majority: "معلومة غريبة تحب تقولها؟", impostor: "عادة غريبة عندك ومحد يدري؟" },
+          { majority: "أصعب شي تسويه قدام الناس؟", impostor: "أسهل شي تسويه وأنت لحالك؟" }
+        ]
+      };
+
+      var state = {
+        mode: "local",
+        roomCode: "",
+        isHost: true,
+        roundsTotal: 5,
+        roundIndex: 1,
+        players: [
+          { id: "p1", name: "الليدر", score: 0 },
+          { id: "p2", name: "لاعب 2", score: 0 },
+          { id: "p3", name: "لاعب 3", score: 0 }
+        ],
+        selectedCategories: Object.keys(CATEGORIES_DATA),
+        usedKeys: [],
+        impostorId: null,
+        currentQuestion: null,
+        turnIndex: 0,
+        countdownSec: 10,
+        countdownTimer: null,
+        advancing: false
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      var els = {
+        homeScreen: $("homeScreen"),
+        onlineSetupScreen: $("onlineSetupScreen"),
+        lobbyScreen: $("lobbyScreen"),
+        playScreen: $("playScreen"),
+        resultsScreen: $("resultsScreen"),
+        roundProgressBadge: $("roundProgressBadge"),
+        hostRoundsSection: $("hostRoundsSection"),
+        guestRoundsBanner: $("guestRoundsBanner"),
+        guestSelectedRoundsText: $("guestSelectedRoundsText"),
+        nextRoundTimerBox: $("nextRoundTimerBox"),
+        nextRoundCountdownNum: $("nextRoundCountdownNum"),
+        nextRoundNowBtn: $("nextRoundNowBtn"),
+        playersList: $("playersList"),
+        categoriesList: $("categoriesList"),
+        playRoundBadge: $("playRoundBadge"),
+        playCategoryBadge: $("playCategoryBadge"),
+        turnPlayerLabel: $("turnPlayerLabel"),
+        secretRoleText: $("secretRoleText"),
+        toggleRevealBtn: $("toggleRevealBtn"),
+        nextTurnBtn: $("nextTurnBtn"),
+        impostorSummary: $("impostorSummary"),
+        majorityQuestionText: $("majorityQuestionText"),
+        impostorQuestionText: $("impostorQuestionText"),
+        scoreButtonsRow: $("scoreButtonsRow"),
+        roomShareBox: $("roomShareBox"),
+        roomCodeBadge: $("roomCodeBadge"),
+        toastEl: $("toastEl")
+      };
+
+      var toastTimer = null;
+      function showToast(msg) {
+        els.toastEl.textContent = msg;
+        els.toastEl.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toastEl.classList.add("hidden");
+        }, 2200);
+      }
+
+      function formatRounds(v) {
+        return (v === Infinity || v === "Infinity") ? "∞" : String(v);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            roundsTotal: state.roundsTotal === Infinity ? "Infinity" : state.roundsTotal,
+            roundIndex: state.roundIndex,
+            players: state.players,
+            selectedCategories: state.selectedCategories,
+            usedKeys: state.usedKeys
+          }));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (!raw) return;
+          state.roundsTotal = raw.roundsTotal === "Infinity" ? Infinity : (Number(raw.roundsTotal) || 5);
+          state.roundIndex = Number(raw.roundIndex) || 1;
+          if (Array.isArray(raw.players) && raw.players.length >= 3) state.players = raw.players;
+          if (Array.isArray(raw.selectedCategories) && raw.selectedCategories.length) {
+            state.selectedCategories = raw.selectedCategories;
+          }
+          if (Array.isArray(raw.usedKeys)) state.usedKeys = raw.usedKeys;
+        } catch (e) {}
+      }
+
+      function clearCountdown() {
+        if (state.countdownTimer) {
+          clearInterval(state.countdownTimer);
+          state.countdownTimer = null;
+        }
+      }
+
+      function showScreen(name) {
+        els.homeScreen.classList.toggle("hidden", name !== "home");
+        els.onlineSetupScreen.classList.toggle("hidden", name !== "onlineSetup");
+        els.lobbyScreen.classList.toggle("hidden", name !== "lobby");
+        els.playScreen.classList.toggle("hidden", name !== "play");
+        els.resultsScreen.classList.toggle("hidden", name !== "results");
+      }
+
+      function renderRoundsUI() {
+        var label = formatRounds(state.roundsTotal);
+        els.roundProgressBadge.textContent = "الجولة " + state.roundIndex + " / " + label;
+        var canControl = (state.mode === "local" || state.isHost);
+        els.hostRoundsSection.classList.toggle("hidden", !canControl);
+        els.guestRoundsBanner.classList.toggle("hidden", canControl);
+        els.guestSelectedRoundsText.textContent = label;
+      }
+
+      function renderPlayers() {
+        els.playersList.innerHTML = "";
+        state.players.forEach(function (p, idx) {
+          var chip = document.createElement("div");
+          chip.className = "player-chip";
+          var nameSpan = document.createElement("span");
+          nameSpan.textContent = p.name + " (" + (p.score || 0) + ")";
+          chip.appendChild(nameSpan);
+
+          if (idx === 0) {
+            var tag = document.createElement("span");
+            tag.className = "badge";
+            tag.textContent = "الليدر";
+            chip.appendChild(tag);
+          }
+
+          if (state.players.length > 3) {
+            var kickBtn = document.createElement("button");
+            kickBtn.type = "button";
+            kickBtn.className = "btn btn-coral";
+            kickBtn.style.padding = "4px 10px";
+            kickBtn.style.fontSize = "0.8rem";
+            kickBtn.textContent = "طرد";
+            kickBtn.onclick = function () {
+              state.players = state.players.filter(function (x) { return x.id !== p.id; });
+              renderPlayers();
+              saveState();
+              showToast("تم طرد " + p.name);
+            };
+            chip.appendChild(kickBtn);
+          }
+          els.playersList.appendChild(chip);
+        });
+      }
+
+      function renderCategories() {
+        els.categoriesList.innerHTML = "";
+        Object.keys(CATEGORIES_DATA).forEach(function (cat) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cat-pill" + (state.selectedCategories.indexOf(cat) !== -1 ? " active" : "");
+          btn.textContent = cat;
+          btn.onclick = function () {
+            if (state.selectedCategories.indexOf(cat) !== -1) {
+              if (state.selectedCategories.length > 1) {
+                state.selectedCategories = state.selectedCategories.filter(function (c) { return c !== cat; });
+              }
+            } else {
+              state.selectedCategories.push(cat);
+            }
+            renderCategories();
+            saveState();
+          };
+          els.categoriesList.appendChild(btn);
+        });
+      }
+
+      function pickQuestion() {
+        var cats = state.selectedCategories.length ? state.selectedCategories : Object.keys(CATEGORIES_DATA);
+        var pool = [];
+        cats.forEach(function (cat) {
+          var list = CATEGORIES_DATA[cat] || [];
+          list.forEach(function (q, idx) {
+            var key = cat + "::" + idx;
+            if (state.usedKeys.indexOf(key) === -1) {
+              pool.push({ key: key, cat: cat, majority: q.majority, impostor: q.impostor });
+            }
+          });
+        });
+        if (!pool.length) {
+          state.usedKeys = [];
+          return pickQuestion();
+        }
+        var item = pool[Math.floor(Math.random() * pool.length)];
+        state.usedKeys.push(item.key);
+        return item;
+      }
+
+      function renderPlayScreen() {
+        var player = state.players[state.turnIndex] || state.players[0];
+        els.playRoundBadge.textContent = "الجولة " + state.roundIndex + " / " + formatRounds(state.roundsTotal);
+        els.playCategoryBadge.textContent = state.currentQuestion ? state.currentQuestion.cat : "عام";
+        els.turnPlayerLabel.textContent = "دور: " + (player ? player.name : "");
+        els.secretRoleText.classList.add("hidden");
+        els.nextTurnBtn.classList.add("hidden");
+        els.toggleRevealBtn.textContent = "اكشف سؤالك";
+      }
+
+      function startRound() {
+        if (state.players.length < 3) {
+          showToast("أضف 3 لاعبين على الأقل");
+          return;
+        }
+        clearCountdown();
+        var imp = state.players[Math.floor(Math.random() * state.players.length)];
+        state.impostorId = imp.id;
+        state.currentQuestion = pickQuestion();
+        state.turnIndex = 0;
+        saveState();
+        renderPlayScreen();
+        showScreen("play");
+      }
+
+      function startCountdown(seconds) {
+        clearCountdown();
+        state.countdownSec = seconds || 10;
+        els.nextRoundCountdownNum.textContent = String(state.countdownSec);
+        els.nextRoundTimerBox.classList.remove("hidden");
+        state.countdownTimer = setInterval(function () {
+          state.countdownSec -= 1;
+          els.nextRoundCountdownNum.textContent = String(Math.max(0, state.countdownSec));
+          if (state.countdownSec <= 0) {
+            clearCountdown();
+            advanceNextRound();
+          }
+        }, 1000);
+      }
+
+      function advanceNextRound() {
+        if (state.advancing) return;
+        state.advancing = true;
+        clearCountdown();
+        try {
+          if (state.roundsTotal !== Infinity && state.roundIndex >= state.roundsTotal) {
+            state.roundIndex = 1;
+            renderRoundsUI();
+            renderPlayers();
+            showScreen("lobby");
+            showToast("انتهت الجولات!");
+            return;
+          }
+          state.roundIndex += 1;
+          renderRoundsUI();
+          startRound();
+        } finally {
+          state.advancing = false;
+        }
+      }
+
+      function renderScoreButtons() {
+        els.scoreButtonsRow.innerHTML = "";
+        state.players.forEach(function (p) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn btn-purple";
+          b.textContent = "+1 لـ " + p.name + " (" + (p.score || 0) + ")";
+          b.onclick = function () {
+            p.score = (p.score || 0) + 1;
+            saveState();
+            renderScoreButtons();
+            renderPlayers();
+            showToast("+1 لـ " + p.name);
+          };
+          els.scoreButtonsRow.appendChild(b);
+        });
+      }
+
+      function openResults() {
+        clearCountdown();
+        var imp = state.players.find(function (p) { return p.id === state.impostorId; });
+        els.impostorSummary.textContent = "النصّاب كان: " + (imp ? imp.name : "غير معروف");
+        els.majorityQuestionText.textContent = state.currentQuestion ? state.currentQuestion.majority : "";
+        els.impostorQuestionText.textContent = state.currentQuestion ? state.currentQuestion.impostor : "";
+        renderScoreButtons();
+        showScreen("results");
+        startCountdown(10);
+      }
+
+      // ربط الأزرار الأساسية
+      $("startLocalBtn").onclick = function () {
+        clearCountdown();
+        state.mode = "local";
+        state.isHost = true;
+        renderRoundsUI();
+        renderPlayers();
+        renderCategories();
+        showScreen("lobby");
+      };
+
+      $("openOnlineBtn").onclick = function () { showScreen("onlineSetup"); };
+      $("backHomeFromOnlineBtn").onclick = function () { showScreen("home"); };
+      $("backHomeFromLobbyBtn").onclick = function () { clearCountdown(); showScreen("home"); };
+
+      $("createRoomBtn").onclick = function () {
+        var name = ($("onlineNameInput").value || "الليدر").trim();
+        var code = Math.random().toString(36).toUpperCase().slice(2, 7);
+        state.mode = "online";
+        state.roomCode = code;
+        state.isHost = true;
+        if (state.players[0]) state.players[0].name = name;
+        els.roomCodeBadge.textContent = "الكود: " + code;
+        els.roomShareBox.classList.remove("hidden");
+        renderRoundsUI();
+        renderPlayers();
+        renderCategories();
+        showScreen("lobby");
+        showToast("تم إنشاء الغرفة " + code);
+      };
+
+      $("joinRoomBtn").onclick = function () {
+        var name = ($("onlineNameInput").value || "لاعب").trim();
+        var code = ($("onlineCodeInput").value || "").trim().toUpperCase();
+        if (!code) {
+          showToast("أدخل كود الغرفة");
+          return;
+        }
+        state.mode = "online";
+        state.roomCode = code;
+        state.isHost = false;
+        state.players.push({ id: "p_" + Date.now().toString(36), name: name, score: 0 });
+        els.roomCodeBadge.textContent = "الكود: " + code;
+        els.roomShareBox.classList.remove("hidden");
+        renderRoundsUI();
+        renderPlayers();
+        renderCategories();
+        showScreen("lobby");
+        showToast("انضممت للغرفة " + code);
+      };
+
+      $("copyInviteBtn").onclick = function () {
+        var url = new URL(location.href);
+        url.searchParams.set("room", state.roomCode);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url.toString()).then(function () {
+            showToast("تم نسخ رابط الدعوة");
+          }).catch(function () {
+            showToast(url.toString());
+          });
+        } else {
+          showToast(url.toString());
+        }
+      };
+
+      $("roundChoices").querySelectorAll("[data-rounds]").forEach(function (btn) {
+        btn.onclick = function () {
+          var raw = btn.getAttribute("data-rounds");
+          state.roundsTotal = raw === "Infinity" ? Infinity : Number(raw);
+          renderRoundsUI();
+          saveState();
+        };
+      });
+
+      $("addPlayerBtn").onclick = function () {
+        var name = ($("playerNameInput").value || "").trim();
+        if (!name) return;
+        state.players.push({ id: "p_" + Date.now().toString(36), name: name, score: 0 });
+        $("playerNameInput").value = "";
+        renderPlayers();
+        saveState();
+      };
+
+      $("selectAllCatsBtn").onclick = function () {
+        state.selectedCategories = Object.keys(CATEGORIES_DATA);
+        renderCategories();
+        saveState();
+      };
+
+      $("clearCatsBtn").onclick = function () {
+        state.selectedCategories = [Object.keys(CATEGORIES_DATA)[0]];
+        renderCategories();
+        saveState();
+      };
+
+      $("resetQuestionsBtn").onclick = function () {
+        state.usedKeys = [];
+        saveState();
+        showToast("تم تصفير الأسئلة");
+      };
+
+      $("startRoundBtn").onclick = startRound;
+
+      els.toggleRevealBtn.onclick = function () {
+        var player = state.players[state.turnIndex];
+        var isImpostor = player && player.id === state.impostorId;
+        var q = state.currentQuestion || { majority: "", impostor: "" };
+        els.secretRoleText.textContent = isImpostor
+          ? "أنت النصّاب — سؤالك: " + q.impostor
+          : "سؤالك: " + q.majority;
+        els.secretRoleText.classList.remove("hidden");
+        els.nextTurnBtn.classList.remove("hidden");
+      };
+
+      els.nextTurnBtn.onclick = function () {
+        if (state.turnIndex + 1 < state.players.length) {
+          state.turnIndex += 1;
+          renderPlayScreen();
+        } else {
+          openResults();
+        }
+      };
+
+      $("skipQuestionBtn").onclick = function () {
+        state.currentQuestion = pickQuestion();
+        renderPlayScreen();
+        showToast("تم تخطي السؤال");
+      };
+
+      $("revealResultsBtn").onclick = openResults;
+      els.nextRoundNowBtn.onclick = advanceNextRound;
+
+      $("backToLobbyBtn").onclick = function () {
+        clearCountdown();
+        renderRoundsUI();
+        renderPlayers();
+        showScreen("lobby");
+      };
+
+      loadState();
+      renderRoundsUI();
+      renderPlayers();
+      renderCategories();
+    })();
+  </script>
 </body>
 </html>
