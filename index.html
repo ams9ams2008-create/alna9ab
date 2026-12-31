@@ -2,1321 +2,362 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>لعبة النصّاب | alna9ab</title>
-  <meta name="description" content="لعبة النصّاب alna9ab - لعبة جماعية أونلاين وبالجلسة: الكل يجاوب على نفس السؤال إلا واحد عنده سؤال مختلف ويحاول يرقعها!" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>alna9ab • النصّاب</title>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
-      --bg: #FFF9F0;
-      --card: #FFFFFF;
-      --primary: #FF5A36;
-      --primary-dark: #D93E1C;
-      --secondary: #2B2D42;
-      --accent: #FFB703;
-      --teal: #06D6A0;
-      --teal-dark: #059669;
-      --purple: #7209B7;
-      --text: #1E1E2F;
-      --muted: #6C757D;
-      --border: #EAE2D6;
-      --shadow: 0 10px 25px rgba(43, 45, 66, 0.08);
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --border: #e2e8f0;
+      --ok: #16a34a;
+      --warn: #dc2626;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      background: var(--bg);
-      background-image: radial-gradient(#E8DEC8 1px, transparent 1px);
-      background-size: 22px 22px;
-      color: var(--text);
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #fffaf4, var(--bg));
+      color: var(--ink);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       padding: 16px;
     }
-
-    .app-container {
-      width: 100%;
-      max-width: 520px;
-      margin: 0 auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    #jsWarningBanner {
-      background: #FEF2F2;
-      border: 2px solid #EF4444;
-      color: #991B1B;
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 16px;
-      font-size: 0.95rem;
-      line-height: 1.6;
-      text-align: right;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      background: var(--card);
-      padding: 10px 16px;
-      border-radius: 18px;
-      border: 2px solid var(--border);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-    }
-
-    .logo-badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 900;
-      font-size: 1.2rem;
-      color: var(--secondary);
-      cursor: pointer;
-    }
-
-    .logo-icon {
-      background: var(--primary);
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      box-shadow: 0 3px 0 var(--primary-dark);
-    }
-
-    .q-counter {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: #FFF3CD;
-      color: #856404;
-      padding: 5px 10px;
-      border-radius: 12px;
-    }
-
-    .reset-q-btn {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 0.8rem;
-      text-decoration: underline;
-    }
-
-    .screen {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-      animation: fadeUp 0.25s ease;
-    }
-
-    .screen.active {
-      display: flex;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    .wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     .card {
       background: var(--card);
-      border-radius: 24px;
-      padding: 24px 20px;
-      border: 2px solid var(--border);
-      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
-
-    h1 {
-      font-size: 2.3rem;
-      font-weight: 900;
-      text-align: center;
-      color: var(--secondary);
-      line-height: 1.2;
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid #fed7aa; border-radius: 999px;
+      padding: 6px 12px; font-size: 0.88rem; font-weight: 700;
     }
-
-    h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--secondary);
-      text-align: center;
+    .banner-warn {
+      background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b;
+      border-radius: 14px; padding: 12px 14px; font-weight: 700; font-size: 0.92rem;
     }
-
-    p.subtitle {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.6;
-      margin-top: 6px;
-    }
-
+    .screen { display: none; flex-direction: column; gap: 12px; }
+    .screen.active { display: flex; }
     .btn {
-      width: 100%;
-      padding: 15px 20px;
-      text-decoration: none;
-      border: none;
-      border-radius: 18px;
-      font-size: 1.1rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      touch-action: manipulation;
-      user-select: none;
+      border: 0; border-radius: 14px; padding: 13px 16px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: #fff;
     }
-
-    .btn:active {
-      transform: translateY(3px);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 5px 0 var(--primary-dark);
-    }
-
-    .btn-primary:active {
-      box-shadow: 0 2px 0 var(--primary-dark);
-    }
-
-    .btn-teal {
-      background: var(--teal);
-      color: #063B2C;
-      box-shadow: 0 5px 0 var(--teal-dark);
-    }
-
-    .btn-teal:active {
-      box-shadow: 0 2px 0 var(--teal-dark);
-    }
-
-    .btn-amber {
-      background: var(--accent);
-      color: #1E1E2F;
-      box-shadow: 0 4px 0 #D99B00;
-      font-size: 0.98rem;
-      padding: 12px 16px;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--secondary);
-      border: 2px solid var(--border);
-      box-shadow: 0 4px 0 var(--border);
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-
+    .btn.secondary { background: #f1f5f9; color: var(--ink); border: 1px solid var(--border); }
+    .btn.small { padding: 8px 12px; font-size: 0.86rem; border-radius: 10px; }
     .mode-card {
-      width: 100%;
-      background: #fff;
-      border: 2.5px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      text-align: right;
-      box-shadow: 0 6px 0 var(--border);
-      touch-action: manipulation;
-      user-select: none;
+      text-align: right; background: #fff; border: 2px solid #fed7aa;
+      border-radius: 16px; padding: 16px; cursor: pointer; width: 100%;
     }
-
-    .mode-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
+    .mode-card h3 { margin: 4px 0; font-size: 1.15rem; }
+    .mode-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .grid-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+    .cat-btn {
+      border: 1.5px solid var(--border); background: #fff; border-radius: 12px;
+      padding: 10px; font-weight: 700; cursor: pointer; text-align: center;
     }
-
-    .mode-card.featured {
-      border-color: var(--primary);
-      background: #FFF6F4;
-      box-shadow: 0 6px 0 #FFD6CC;
+    .cat-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    input, textarea {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; font-size: 1rem; font-family: inherit;
     }
-
-    .mode-emoji {
-      font-size: 2.4rem;
-      background: #fff;
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .mode-info h3 {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--secondary);
-      margin-bottom: 4px;
-    }
-
-    .mode-info p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .badge-tag {
-      display: inline-block;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 8px;
-      margin-bottom: 4px;
-    }
-
-    /* Categories Selector */
-    .cat-section {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 2px dashed var(--border);
-    }
-
-    .cat-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .cat-header span {
-      font-weight: 900;
-      font-size: 0.98rem;
-      color: var(--secondary);
-    }
-
-    .cat-toggle-all {
-      background: #F1F5F9;
-      border: 1.5px solid #CBD5E1;
-      color: var(--secondary);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .cat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .cat-pill {
-      background: #F8FAFC;
-      border: 2px solid #E2E8F0;
-      border-radius: 14px;
-      padding: 10px 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      text-align: right;
-      transition: all 0.12s ease;
-      touch-action: manipulation;
-      user-select: none;
-    }
-
-    .cat-pill.selected {
-      background: #FFF6F4;
-      border-color: var(--primary);
-      box-shadow: 0 3px 0 #FFD6CC;
-    }
-
-    .cat-pill-title {
-      font-size: 0.88rem;
-      font-weight: 900;
-      color: var(--secondary);
-      display: block;
-    }
-
-    .cat-pill-count {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .cat-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 2px solid #CBD5E1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.82rem;
-      font-weight: 900;
-      color: #fff;
-      flex-shrink: 0;
-      background: #fff;
-    }
-
-    .cat-pill.selected .cat-check {
-      background: var(--primary);
-      border-color: var(--primary);
-    }
-
-    .active-cats-badge {
-      background: #EFF6FF;
-      border: 1.5px solid #BFDBFE;
-      color: #1E40AF;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    input[type="text"] {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: 2px solid var(--border);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-      background: #FAFAFA;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    input[type="text"]:focus {
-      border-color: var(--primary);
-      background: #fff;
-    }
-
-    .add-btn {
-      padding: 0 20px;
-      border-radius: 16px;
-      border: none;
-      background: var(--secondary);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      white-space: nowrap;
-      touch-action: manipulation;
-      user-select: none;
-    }
-
-    .players-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .player-chip {
-      background: #F1F5F9;
-      border: 2px solid #E2E8F0;
-      padding: 8px 12px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--secondary);
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #f8fafc; border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
     }
-
-    .player-chip.is-host {
-      background: #FEF3C7;
-      border-color: #F59E0B;
+    .q-box {
+      background: #fff7ed; border: 1.5px dashed #fb923c;
+      border-radius: 16px; padding: 18px; text-align: center;
+      font-size: 1.2rem; font-weight: 800;
     }
-
-    .kick-btn {
-      background: #FEE2E2;
-      color: #DC2626;
-      border: 1.5px solid #FCA5A5;
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      touch-action: manipulation;
-    }
-
-    .kick-btn:hover {
-      background: #DC2626;
-      color: #fff;
-    }
-
-    .pass-box {
-      text-align: center;
-      padding: 20px 10px;
-    }
-
-    .big-avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 28px;
-      background: var(--accent);
-      color: var(--secondary);
-      font-size: 2.6rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 0 #D99B00;
-    }
-
-    .player-turn-name {
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--primary);
-      margin: 6px 0;
-    }
-
-    .cat-pill-mini {
-      display: inline-block;
-      background: rgba(255, 183, 3, 0.2);
-      color: var(--accent);
-      border: 1px solid rgba(255, 183, 3, 0.45);
-      padding: 3px 10px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .question-box {
-      background: linear-gradient(135deg, #2B2D42 0%, #1A1B2E 100%);
-      color: #fff;
-      padding: 22px 18px;
-      border-radius: 20px;
-      text-align: center;
-      margin: 14px 0;
-      box-shadow: 0 8px 20px rgba(43,45,66,0.2);
-    }
-
-    .question-label {
-      font-size: 0.82rem;
-      color: var(--accent);
-      font-weight: 800;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .question-text {
-      font-size: 1.35rem;
-      font-weight: 800;
-      line-height: 1.55;
-    }
-
-    .majority-banner {
-      background: #FFF8E1;
-      border: 2.5px solid #FFB703;
-      border-radius: 20px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .majority-banner .tag {
-      display: inline-block;
-      background: #FFB703;
-      color: #1E1E2F;
-      font-weight: 900;
-      font-size: 0.82rem;
-      padding: 3px 12px;
-      border-radius: 10px;
-      margin-bottom: 8px;
-    }
-
-    .majority-banner .q-main {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--secondary);
-      line-height: 1.5;
-    }
-
-    .answer-item {
-      background: #F8FAFC;
-      border: 2px solid #E2E8F0;
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-    }
-
-    .answer-author {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .answer-body {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--secondary);
-    }
-
-    .vote-option {
-      width: 100%;
-      background: #fff;
-      border: 2.5px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 10px;
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--secondary);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: all 0.15s;
-      touch-action: manipulation;
-      user-select: none;
-    }
-
-    .vote-option:hover {
-      border-color: var(--primary);
-      background: #FFF6F4;
-    }
-
-    .winner-banner {
-      text-align: center;
-      padding: 20px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #FF5A36 0%, #FF8C42 100%);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(255, 90, 54, 0.3);
-    }
-
-    .winner-banner.nassab-won {
-      background: linear-gradient(135deg, #7209B7 0%, #B5179E 100%);
-      box-shadow: 0 8px 20px rgba(114, 9, 183, 0.3);
-    }
-
-    .compare-box {
-      background: #F8FAFC;
-      border: 2px solid #E2E8F0;
-      border-radius: 16px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-
-    .compare-row {
-      padding: 8px 0;
-      border-bottom: 1px dashed #CBD5E1;
-    }
-
-    .compare-row:last-child {
-      border-bottom: none;
-    }
-
-    .score-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 10px 14px;
-      background: #FFF9F0;
-      border-radius: 12px;
-      margin-bottom: 6px;
-      font-weight: 800;
-    }
-
-    .room-code-box {
-      background: #F1F5F9;
-      border: 2px dashed var(--secondary);
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
-      margin: 12px 0;
-    }
-
-    .room-code-num {
-      font-size: 2.2rem;
-      font-weight: 900;
-      letter-spacing: 6px;
-      color: var(--primary);
-      direction: ltr;
-    }
-
-    .share-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .btn-whatsapp {
-      background: #25D366;
-      color: #fff;
-      box-shadow: 0 4px 0 #1DA851;
-      font-size: 0.95rem;
-      padding: 12px;
-    }
-
-    .btn-copy {
-      background: #3B82F6;
-      color: #fff;
-      box-shadow: 0 4px 0 #2563EB;
-      font-size: 0.95rem;
-      padding: 12px;
-    }
-
-    .notice-box {
-      background: #EFF6FF;
-      border: 1.5px solid #BFDBFE;
-      color: #1E40AF;
-      padding: 12px;
-      border-radius: 14px;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      margin-top: 10px;
-    }
-
-    .host-controls-bar {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 2px dashed var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    #confettiCanvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 999;
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .list-item {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; background: #fff;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
   </style>
 </head>
 <body>
-  <canvas id="confettiCanvas"></canvas>
-
-  <div class="app-container">
-    <div id="jsWarningBanner">
-      <strong>⚠️ تنبيه:</strong> افتح الصفحة في متصفح حقيقي (Safari أو Chrome) لتعمل الأزرار.
+  <div class="wrap">
+    <div id="browserWarn" class="banner-warn" style="display:none;">
+      ⚠️ تنبيه: افتح الصفحة في متصفح حقيقي (Safari أو Chrome) لتعمل الأزرار.
     </div>
 
-    <!-- Top Header -->
-    <div class="topbar">
-      <div class="logo-badge" onclick="goHome()">
-        <span class="logo-icon">🕵️</span>
-        <span>alna9ab • النصّاب</span>
-      </div>
-      <div class="q-counter">
-        <span>الأسئلة: <strong id="remainingCount">0</strong>/<strong id="totalCount">0</strong></span>
-        <button type="button" class="reset-q-btn" onclick="resetUsedQuestions()">تصفير</button>
+    <div class="card topbar">
+      <div class="brand">🕵️ alna9ab • النصّاب</div>
+      <div class="row">
+        <span class="pill" id="remainingBadge">الأسئلة: 0/0</span>
+        <button class="btn secondary small" type="button" onclick="resetUsedQuestions()">تصفير</button>
+        <button class="btn secondary small" type="button" onclick="goHome()">الرئيسية</button>
       </div>
     </div>
 
-    <!-- SCREEN 1: HOME -->
-    <div id="screen-home" class="screen active">
-      <div class="card" style="text-align: center;">
-        <div style="font-size: 3.5rem; margin-bottom: 6px;">🎭</div>
-        <h1 style="direction: ltr;">alna9ab</h1>
-        <p class="subtitle">لعبة النصّاب — الكل يجاوب على نفس السؤال... إلا واحد عنده سؤال مختلف ويحاول يرقعها!</p>
+    <!-- الرئيسية -->
+    <section id="screen-home" class="screen active">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.4rem;">🎭</div>
+        <h1 style="margin:6px 0;">alna9ab</h1>
+        <p class="muted">لعبة النصّاب — الكل يجاوب على نفس السؤال... إلا واحد عنده سؤال مختلف ويحاول يرقّعها!</p>
       </div>
-
-      <button type="button" class="mode-card featured" onclick="startLocalSetup()">
-        <div class="mode-emoji">📱</div>
-        <div class="mode-info">
-          <span class="badge-tag">الخيار الأساسي • بدون نت</span>
-          <h3>اللعب بجلسة (تمرير الجوال)</h3>
-          <p>اجمع الشباب ومرروا جوال واحد بينكم، اختر الفئات والكل يكتب إجابته!</p>
-        </div>
+      <button class="mode-card" type="button" onclick="openLocalSetup()">
+        <span class="pill">الخيار الأساسي • بدون نت</span>
+        <h3>📱 اللعب بجلسة (تمرير الجوال)</h3>
+        <p>اجمع الشباب ومرروا جوال واحد بينكم، اختر الفئات والكل يكتب إجابته!</p>
       </button>
-
-      <button type="button" class="mode-card" onclick="openOnlineLobby()">
-        <div class="mode-emoji">🌐</div>
-        <div class="mode-info">
-          <span class="badge-tag" style="background: var(--secondary);">كل لاعب من جواله</span>
-          <h3>لعب أونلاين (رابط مباشر)</h3>
-          <p>أنشئ غرفة، حدد الفئات، وأرسل الرابط لخوياك في الواتساب.</p>
-        </div>
+      <button class="mode-card" type="button" onclick="openOnlineLobby()">
+        <span class="pill">كل لاعب من جواله</span>
+        <h3>🌐 لعب أونلاين (رابط مباشر)</h3>
+        <p>أنشئ غرفة، حدد الفئات، وأرسل الرابط لخوياك.</p>
       </button>
-    </div>
+    </section>
 
-    <!-- SCREEN 2: LOCAL SETUP -->
-    <div id="screen-local-setup" class="screen">
+    <!-- إعداد الجلسة المحلية -->
+    <section id="screen-local-setup" class="screen">
       <div class="card">
-        <h2>إعداد الجلسة</h2>
-        <p class="subtitle">أضف أسماء اللاعبين (3 على الأقل) واختر فئات الأسئلة</p>
-
-        <div class="input-row">
-          <input type="text" id="playerNameInput" placeholder="اكتب اسم اللاعب..." maxlength="20" onkeypress="if(event.key==='Enter') addLocalPlayer()" />
-          <button type="button" class="add-btn" onclick="addLocalPlayer()">+ إضافة</button>
+        <h3>إعداد الجلسة المحلية</h3>
+        <div class="row" style="margin-bottom:10px;">
+          <input id="localPlayerInput" placeholder="اسم اللاعب..." onkeydown="if(event.key==='Enter')addLocalPlayer()" />
+          <button class="btn" type="button" onclick="addLocalPlayer()">إضافة</button>
         </div>
-
-        <div id="localPlayersList" class="players-list"></div>
-
-        <!-- Category Selector for Local -->
-        <div class="cat-section">
-          <div class="cat-header">
-            <span>📂 فئات الأسئلة:</span>
-            <button type="button" class="cat-toggle-all" onclick="toggleAllCategories('local')">تحديد / إلغاء الكل</button>
-          </div>
-          <div id="localCategoriesGrid" class="cat-grid"></div>
+        <div id="localPlayersList" class="row" style="margin-bottom:12px;"></div>
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <strong>الفئات</strong>
+          <button class="btn secondary small" type="button" onclick="toggleAllCategories()">تحديد / إلغاء الكل</button>
         </div>
-
-        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
-          <button type="button" id="startLocalGameBtn" class="btn btn-primary" onclick="beginLocalRound()" disabled>
-            🚀 بدء اللعب
-          </button>
-          <button type="button" class="btn btn-outline" onclick="goHome()">رجوع</button>
-        </div>
+        <div id="localCatGrid" class="grid-cats" style="margin-bottom:14px;"></div>
+        <button class="btn" style="width:100%;" type="button" onclick="beginLocalRound()">ابدأ الجولة</button>
       </div>
-    </div>
+    </section>
 
-    <!-- SCREEN 3: LOCAL PASS PHONE -->
-    <div id="screen-local-pass" class="screen">
-      <div class="card pass-box">
-        <div class="big-avatar" id="passAvatar">؟</div>
-        <p style="font-size: 1.1rem; color: var(--muted); font-weight: 700;">عطوا الجوال لـ</p>
-        <div class="player-turn-name" id="passPlayerName">اللاعب</div>
-        <p class="subtitle" style="margin-bottom: 20px;">تأكد إن محد يناظر الشاشة غيرك!</p>
-        <button type="button" class="btn btn-primary" onclick="showLocalQuestion()">التالي ⬅️</button>
-
-        <div class="host-controls-bar">
-          <button type="button" class="btn btn-amber" onclick="skipCurrentQuestion()">⏭️ سكب السؤال (تغيير السؤال)</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- SCREEN 4: LOCAL QUESTION & ANSWER -->
-    <div id="screen-local-question" class="screen">
+    <!-- دور اللاعب المحلي -->
+    <section id="screen-local-turn" class="screen">
       <div class="card">
-        <div style="text-align: center; font-weight: 800; color: var(--primary);">
-          دور: <span id="qPlayerName">اللاعب</span>
+        <div class="muted" id="localTurnMeta"></div>
+        <h2 id="localTurnName" style="margin:6px 0;"></h2>
+        <div id="localSecretArea" style="display:none;">
+          <div class="q-box" id="localSecretQ" style="margin-bottom:12px;"></div>
+          <textarea id="localAnswerInput" rows="3" placeholder="اكتب إجابتك هنا..."></textarea>
+          <button class="btn" style="width:100%; margin-top:10px;" type="button" onclick="submitLocalAnswer()">إرسال الإجابة</button>
         </div>
-
-        <div class="question-box">
-          <div class="cat-pill-mini" id="localQuestionCatBadge">فئة</div>
-          <span class="question-label">سؤالك السري هو:</span>
-          <div class="question-text" id="secretQuestionText">...</div>
-        </div>
-
-        <label style="font-weight: 800; font-size: 0.95rem; display: block; margin-bottom: 6px;">اكتب إجابتك:</label>
-        <input type="text" id="localAnswerInput" placeholder="اكتب إجابتك هنا..." maxlength="80" onkeypress="if(event.key==='Enter') submitLocalAnswer()" />
-
-        <button type="button" class="btn btn-teal" style="margin-top: 16px;" onclick="submitLocalAnswer()">التالي ✔️</button>
-
-        <div class="host-controls-bar">
-          <button type="button" class="btn btn-amber" onclick="skipCurrentQuestion()">⏭️ سكب السؤال (جولة بسؤال جديد)</button>
+        <div id="localRevealArea">
+          <button class="btn" style="width:100%;" type="button" onclick="revealLocalQuestion()">كشف سؤالي</button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- SCREEN 5: REVEAL ALL ANSWERS + MAJORITY QUESTION -->
-    <div id="screen-reveal" class="screen">
+    <!-- التصويت المحلي -->
+    <section id="screen-local-vote" class="screen">
       <div class="card">
-        <h2>إجابات الجميع 👀</h2>
-        <p class="subtitle" style="margin-bottom: 14px;">قارنوا إجابات الكل بالسؤال الأصلي واكشفوا النصّاب!</p>
-
-        <div class="majority-banner">
-          <span class="tag">📌 سؤال الجميع (<span id="revealCatLabel">عام</span>)</span>
-          <div class="q-main" id="revealMajorityQuestion">...</div>
-        </div>
-
-        <div id="allAnswersList"></div>
-
-        <button type="button" class="btn btn-primary" style="margin-top: 16px;" onclick="startVotingPhase()">
-          🗳️ بدء التصويت
-        </button>
-
-        <div class="host-controls-bar">
-          <button type="button" class="btn btn-amber" onclick="skipCurrentQuestion()">⏭️ سكب السؤال (جولة جديدة)</button>
-        </div>
+        <h3 id="localVoterTitle">التصويت</h3>
+        <div id="localAnswersList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
+        <div id="localVoteButtons" class="row"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- SCREEN 6: VOTING -->
-    <div id="screen-vote" class="screen">
+    <!-- نتائج الجولة -->
+    <section id="screen-result" class="screen">
       <div class="card">
-        <div style="text-align: center; font-weight: 800; color: var(--primary); margin-bottom: 4px;" id="voterTurnLabel">
-          تصويت: اللاعب
+        <h2 id="resultHeadline">نتيجة الجولة</h2>
+        <p id="resultDetails"></p>
+        <div id="resultBreakdown" style="display:flex; flex-direction:column; gap:8px; margin:12px 0;"></div>
+        <div class="row">
+          <button class="btn" type="button" onclick="playNextRound()">جولة جديدة</button>
+          <button class="btn secondary" type="button" onclick="goHome()">الرئيسية</button>
         </div>
-        <h2>من تتوقع هو النصّاب؟ 🕵️</h2>
-        <p class="subtitle" style="margin-bottom: 16px;">اختر الشخص اللي تحس إجابته شاطحة!</p>
-
-        <div id="voteOptionsList"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- SCREEN 7: RESULTS & WINNER -->
-    <div id="screen-result" class="screen">
+    <!-- لوبي الأونلاين -->
+    <section id="screen-online-lobby" class="screen">
       <div class="card">
-        <div id="winnerBanner" class="winner-banner">
-          <div style="font-size: 3rem;" id="winnerEmoji">🎉</div>
-          <h2 style="color: #fff; font-size: 1.8rem; margin: 6px 0;" id="winnerTitle">فازوا الجماعة!</h2>
-          <p style="font-weight: 700; opacity: 0.95;" id="winnerSubtitle">النصّاب هو فلان!</p>
+        <h3>غرفة الأونلاين</h3>
+        <div class="row" style="margin-bottom:10px;">
+          <input id="onlineNameInput" placeholder="اسمك..." />
+          <button class="btn" type="button" onclick="createOnlineRoom()">إنشاء غرفة</button>
+          <input id="joinRoomInput" placeholder="كود الغرفة للانضمام..." />
+          <button class="btn secondary" type="button" onclick="joinOnlineRoom()">دخول</button>
         </div>
-
-        <div class="compare-box">
-          <div class="compare-row">
-            <span style="font-size: 0.82rem; font-weight: 800; color: var(--teal-dark);">✅ سؤال الجميع (غير النصّاب):</span>
-            <div style="font-weight: 800; margin-top: 2px;" id="resMajorityQ">...</div>
-          </div>
-          <div class="compare-row">
-            <span style="font-size: 0.82rem; font-weight: 800; color: var(--primary);">🕵️ سؤال النصّاب (<span id="resNassabName"></span>):</span>
-            <div style="font-weight: 800; margin-top: 2px;" id="resNassabQ">...</div>
-          </div>
-        </div>
-
-        <div style="margin-top: 16px;">
-          <h3 style="font-size: 1.05rem; font-weight: 900; margin-bottom: 8px;">🏆 جدول النقاط:</h3>
-          <div id="scoreboardList"></div>
-        </div>
-
-        <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px;">
-          <button type="button" id="nextRoundBtn" class="btn btn-primary" onclick="playNextRound()">🔄 جولة جديدة (سؤال جديد)</button>
-          <div id="guestNextWait" style="display: none; text-align: center; font-weight: 800; color: var(--primary); padding: 10px;">
-            ⏳ بانتظار الليدر يبدأ الجولة الجديدة...
-          </div>
-          <button type="button" class="btn btn-outline" onclick="goHome()">🏠 القائمة الرئيسية</button>
-        </div>
+        <div id="onlineRoomInfo" class="muted" style="margin-bottom:8px;"></div>
+        <div id="onlinePlayersList" style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;"></div>
+        <div id="onlineCatGrid" class="grid-cats" style="margin-bottom:12px;"></div>
+        <button id="hostStartBtn" class="btn" style="width:100%; display:none;" type="button" onclick="hostStartOnlineRound()">ابدأ الجولة الأونلاين</button>
       </div>
-    </div>
+    </section>
 
-    <!-- SCREEN 8: ONLINE LOBBY -->
-    <div id="screen-online-lobby" class="screen">
+    <!-- سؤال الأونلاين -->
+    <section id="screen-online-question" class="screen">
       <div class="card">
-        <h2>لعب أونلاين 🌐</h2>
-        <p class="subtitle">كل لاعب يدخل من جواله عبر كود أو رابط الغرفة</p>
-
-        <div style="margin-top: 16px;">
-          <label style="font-weight: 800; font-size: 0.9rem;">اسمك في اللعبة:</label>
-          <input type="text" id="onlineMyName" placeholder="اكتب اسمك..." maxlength="18" style="margin-top: 6px;" onkeypress="if(event.key==='Enter'){ document.getElementById('joinRoomCodeInput').value.trim().length===4 ? joinOnlineRoom() : createOnlineRoom(); }" />
+        <div class="pill" id="onlineQuestionCatBadge" style="margin-bottom:10px;"></div>
+        <div class="q-box" id="onlineSecretQ" style="margin-bottom:12px;"></div>
+        <textarea id="onlineAnswerInput" rows="3" placeholder="اكتب إجابتك..."></textarea>
+        <button id="submitOnlineAnsBtn" class="btn" style="width:100%; margin-top:10px;" type="button" onclick="submitOnlineAnswer()">إرسال الإجابة</button>
+        <div id="onlineAnswerWait" class="muted" style="display:none; margin-top:10px;">بانتظار باقي اللاعبين...</div>
+        <div id="hostQuestionControls" class="row" style="display:none; margin-top:12px;">
+          <button class="btn secondary" type="button" onclick="hostSkipOnlineQuestion()">تخطي السؤال</button>
         </div>
-
-        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
-          <button type="button" class="btn btn-primary" onclick="createOnlineRoom()">✨ إنشاء غرفة جديدة (ليدر)</button>
-        </div>
-
-        <div style="text-align: center; margin: 14px 0; font-weight: 800; color: var(--muted);">— أو انضم لغرفة موجودة —</div>
-
-        <div class="input-row" style="margin-top: 0;">
-          <input type="text" id="joinRoomCodeInput" placeholder="كود الغرفة (4 أرقام)" maxlength="4" style="text-align: center; letter-spacing: 4px; direction: ltr;" onkeypress="if(event.key==='Enter') joinOnlineRoom()" />
-          <button type="button" class="add-btn" onclick="joinOnlineRoom()">دخول</button>
-        </div>
-
-        <div id="onlineStatusMsg" style="text-align: center; color: var(--primary); font-weight: 800; margin-top: 10px; font-size: 0.9rem;"></div>
-
-        <div class="notice-box" id="localFileNotice" style="display: none;">
-          💡 <strong>ملاحظة:</strong> أنت فاتح اللعبة كملف محلي (`file://`). عشان يشتغل رابط الأونلاين مع أصدقائك، افتح رابط GitHub Pages المباشر!
-        </div>
-
-        <button type="button" class="btn btn-outline" style="margin-top: 16px;" onclick="goHome()">رجوع</button>
       </div>
-    </div>
+    </section>
 
-    <!-- SCREEN 9: ONLINE ROOM WAITING -->
-    <div id="screen-online-room" class="screen">
+    <!-- تصويت الأونلاين -->
+    <section id="screen-online-vote" class="screen">
       <div class="card">
-        <h2>غرفة <span style="direction:ltr; display:inline-block;">alna9ab</span> أونلاين</h2>
-        <div class="room-code-box">
-          <div style="font-size: 0.85rem; font-weight: 800; color: var(--muted);">كود الغرفة</div>
-          <div class="room-code-num" id="displayRoomCode">0000</div>
-          <div class="share-grid">
-            <button type="button" class="btn btn-copy" onclick="copyRoomLink()">📋 نسخ الرابط</button>
-            <a id="whatsappShareBtn" class="btn btn-whatsapp" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" onclick="return handleWhatsAppClick(event)">💬 إرسال واتساب</a>
-          </div>
-        </div>
-
-        <div style="font-weight: 800; margin-top: 10px;">اللاعبون المتصلون (<span id="onlineCount">1</span>):</div>
-        <div id="onlinePlayersList" class="players-list"></div>
-
-        <!-- Host Category Selector -->
-        <div id="hostCategorySection" class="cat-section" style="display: none;">
-          <div class="cat-header">
-            <span>📂 اختر الفئات للجولة (تحكم الليدر):</span>
-            <button type="button" class="cat-toggle-all" onclick="toggleAllCategories('online')">الكل</button>
-          </div>
-          <div id="onlineCategoriesGrid" class="cat-grid"></div>
-        </div>
-
-        <!-- Guest View of Selected Categories -->
-        <div id="guestCategoryBanner" class="active-cats-badge" style="display: none;">
-          📂 الفئات المختارة: <span id="guestSelectedCatsText">الكل</span>
-        </div>
-
-        <div id="hostStartArea" style="margin-top: 18px;">
-          <button type="button" id="startOnlineBtn" class="btn btn-primary" onclick="hostStartOnlineRound()" disabled>🚀 بدء الجولة للجميع</button>
-        </div>
-        <div id="guestWaitArea" style="display: none; text-align: center; margin-top: 18px; font-weight: 800; color: var(--primary);">
-          ⏳ بانتظار الليدر يختار الفئات ويبدأ الجولة...
-        </div>
-
-        <button type="button" class="btn btn-outline" style="margin-top: 12px;" onclick="leaveOnlineRoom()">خروج من الغرفة</button>
+        <h3>صوّت على النصّاب</h3>
+        <div id="onlineVoteAnswers" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
+        <div id="onlineVoteButtons" class="row"></div>
+        <div id="onlineVoteWait" class="muted" style="display:none; margin-top:10px;">تم تسجيل صوتك، بانتظار البقية...</div>
       </div>
-    </div>
-
-    <!-- SCREEN 10: ONLINE QUESTION -->
-    <div id="screen-online-question" class="screen">
-      <div class="card">
-        <div class="question-box">
-          <div class="cat-pill-mini" id="onlineQuestionCatBadge">فئة</div>
-          <span class="question-label">سؤالك السري هو:</span>
-          <div class="question-text" id="onlineSecretQ">...</div>
-        </div>
-        <input type="text" id="onlineAnswerInput" placeholder="اكتب إجابتك هنا..." maxlength="80" onkeypress="if(event.key==='Enter') sendOnlineAnswer()" />
-        <button type="button" id="submitOnlineAnsBtn" class="btn btn-teal" style="margin-top: 14px;" onclick="sendOnlineAnswer()">إرسال الإجابة ✔️</button>
-        <div id="onlineAnswerWait" style="display: none; text-align: center; margin-top: 14px; font-weight: 800; color: var(--teal-dark);">
-          ✅ تم إرسال إجابتك! بانتظار بقية اللاعبين...
-        </div>
-
-        <div id="hostQuestionControls" class="host-controls-bar" style="display: none;">
-          <button type="button" class="btn btn-amber" onclick="hostSkipOnlineQuestion()">⏭️ سكب السؤال (تغيير السؤال للجميع)</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- SCREEN 11: ONLINE REVEAL & VOTE -->
-    <div id="screen-online-reveal" class="screen">
-      <div class="card">
-        <h2>إجابات الجميع 👀</h2>
-        <div class="majority-banner">
-          <span class="tag">📌 سؤال الجميع (<span id="onlineRevealCatLabel">عام</span>)</span>
-          <div class="q-main" id="onlineMajorityQ">...</div>
-        </div>
-
-        <div id="onlineAnswersList"></div>
-
-        <div id="onlineVoteSection" style="margin-top: 16px;">
-          <h3 style="text-align: center; margin-bottom: 10px;">🗳️ صوّت على النصّاب:</h3>
-          <div id="onlineVoteButtons"></div>
-        </div>
-        <div id="onlineVoteWait" style="display: none; text-align: center; margin-top: 14px; font-weight: 800; color: var(--primary);">
-          ⏳ تم تسجيل تصويتك! بانتظار البقية...
-        </div>
-
-        <div id="hostRevealControls" class="host-controls-bar" style="display: none;">
-          <button type="button" class="btn btn-amber" onclick="hostSkipOnlineQuestion()">⏭️ سكب السؤال (جولة جديدة)</button>
-        </div>
-      </div>
-    </div>
-
+    </section>
   </div>
 
   <script>
-    (function() {
-      var banner = document.getElementById('jsWarningBanner');
-      if (banner) banner.style.display = 'none';
+    var safeStorage = (function() {
+      var mem = {};
+      function get(k) {
+        try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return mem[k] !== undefined ? mem[k] : null; }
+      }
+      function set(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { mem[k] = v; }
+      }
+      return { get: get, set: set };
     })();
 
-    var __actionLockUntil = 0;
-    function canRunAction() {
-      var now = Date.now();
-      if (now < __actionLockUntil) return false;
-      __actionLockUntil = now + 240;
-      return true;
-    }
-
-    var memoryStore = {};
-    var safeStorage = {
-      get: function(key, fallback) {
-        try {
-          var val = window.localStorage.getItem(key);
-          return val !== null ? JSON.parse(val) : fallback;
-        } catch (e) {
-          return memoryStore[key] !== undefined ? memoryStore[key] : fallback;
-        }
-      },
-      set: function(key, value) {
-        memoryStore[key] = value;
-        try {
-          window.localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) {}
-      }
-    };
-
-    // ==================== CATEGORIES & QUESTIONS BANK (12 فئة) ====================
     var CATEGORIES = [
-      { id: 'movies', name: 'مسلسلات وأفلام', emoji: '🎬' },
-      { id: 'what_would_you_do', name: 'وش بتسوي؟', emoji: '🤔' },
+      { id: 'movies', name: 'أفلام ومسلسلات', emoji: '🎬' },
+      { id: 'what_would_you_do', name: 'ماذا لو', emoji: '🤔' },
       { id: 'food', name: 'أكل ومطاعم', emoji: '🍔' },
-      { id: 'daily', name: 'مواقف ويوميات', emoji: '📱' },
-      { id: 'general', name: 'أسئلة عامة', emoji: '🌍' },
+      { id: 'daily', name: 'يوميّات', emoji: '📱' },
+      { id: 'general', name: 'عام', emoji: '⚡' },
       { id: 'rate', name: 'تقييم وأرقام', emoji: '🔢' },
       { id: 'coffee', name: 'القهوة والكافيهات', emoji: '☕' },
-      { id: 'travel', name: 'السفر والطلعات', emoji: '✈️' },
-      { id: 'gaming', name: 'الألعاب والقيمنق', emoji: '🎮' },
-      { id: 'sports', name: 'الرياضة والملعب', emoji: '⚽' },
-      { id: 'cars', name: 'السيارات والطرق', emoji: '🚗' },
-      { id: 'nostalgia', name: 'ذكريات وتحديات', emoji: '🔥' }
+      { id: 'travel', name: 'سفر وكشتات', emoji: '🧭' },
+      { id: 'gaming', name: 'قيمنق', emoji: '🎮' },
+      { id: 'sports', name: 'رياضة', emoji: '⚽' },
+      { id: 'cars', name: 'سيارات وطرق', emoji: '🚗' },
+      { id: 'nostalgia', name: 'ذكريات وتحديات', emoji: '🕰️' }
     ];
+    var allCatIds = CATEGORIES.map(function(c) { return c.id; });
 
     var QUESTIONS_BANK = [
-      // === 1. مسلسلات وأفلام (movies) ===
-      { cat: 'movies', m: "وش أفضل مسلسل تابعته وما تمل من إعادته؟", i: "وش أكثر مسلسل مشهور تحس إنه ما يستاهل الضجة؟" },
-      { cat: 'movies', m: "لو عطوك تذكرة سينما مجانية الحين، أي نوع أفلام تختار؟", i: "وش أكثر نوع أفلام يجيب لك النوم؟" },
-      { cat: 'movies', m: "وش أكثر شخصية في مسلسل أو فيلم تحسها تشبهك؟", i: "وش أكثر شخصية شريرة في فيلم أو مسلسل تعجبك؟" },
-      { cat: 'movies', m: "وش أفضل فيلم رعب أو إثارة شفته بحياتك؟", i: "وش أكثر فيلم كوميدي يضحكك كل ما شفته؟" },
-      { cat: 'movies', m: "وش أفضل أنمي أو كرتون تابعته بحياتك؟", i: "وش أكثر مسلسل عربي أو خليجي عالق في ذاكرتك؟" },
-      { cat: 'movies', m: "لو بتمثل دور بطولة في فيلم، وش بيكون نوع الفيلم؟", i: "وش أكثر فيلم نهايته صدمتك وما توقعتها؟" },
-      { cat: 'movies', m: "وش أفضل منصة تتابع فيها أفلام ومسلسلات (نتفليكس، شاهد، يوتيوب...)؟", i: "وش السناك اللي مستحيل تتابع فيلم بدونه؟" },
-      { cat: 'movies', m: "من الممثل اللي إذا شفت اسمه على فيلم تتحمس تتابعه فوراً؟", i: "وش أكثر مسلسل سحبت عليه من أول حلقتين؟" },
-      { cat: 'movies', m: "وش أفضل فيلم شفته في السينما وكان يستاهل التذكرة؟", i: "وش أطول مسلسل تابعته وخلصت كل مواسمه؟" },
-      { cat: 'movies', m: "لو تقدر تدخل تعيش داخل عالم مسلسل أو فيلم، أي واحد تختار؟", i: "وش أكثر فيلم أو مسلسل خلاك تدمع أو تتأثر؟" },
-      { cat: 'movies', m: "وش أفضل برنامج يوتيوب تتابعه باستمرار؟", i: "وش أكثر نوع مقاطع تطلع لك في الإكسبلور؟" },
-      { cat: 'movies', m: "وش أكثر شيء يضحكك في مقاطع التيك توك أو الريلز؟", i: "وش أكثر نوع مقاطع تسوي لها سكيب بسرعة؟" },
-
-      // === 2. وش بتسوي؟ (what_would_you_do) ===
-      { cat: 'what_would_you_do', m: "لو فزت بمليون ريال اليوم، وش أول شيء بتشتريه؟", i: "لو معك 500 ريال ولازم تصرفها خلال ساعة، وين بتروح؟" },
-      { cat: 'what_would_you_do', m: "لو انقطعت الكهرباء والنت 24 ساعة، وش بتسوي؟", i: "وش أكثر شيء يسليك إذا مسكت خط سفر طويل؟" },
-      { cat: 'what_would_you_do', m: "لو تقدر تسافر لأي دولة الحين على حساب غيرك، وين بتروح؟", i: "وش أكثر ديرة سافرت لها وتحس إنك ما ودك ترجع لها؟" },
-      { cat: 'what_would_you_do', m: "لو صرت وزير ليوم واحد، وش أول قرار بتطلعه؟", i: "لو صرت مدير مدرستك أو جامعتك ليوم واحد، وش بتغير؟" },
-      { cat: 'what_would_you_do', m: "لو فتحوا مطعم باسمك، وش بتكون أكلته الرئيسية؟", i: "وش الأكلة اللي تعرف تطبخها بإتقان؟" },
-      { cat: 'what_would_you_do', m: "لو خيروك تعيش في مدينة ساحلية أو جبلية، وش تختار؟", i: "وش أكثر مدينة سعودية ودك تزورها قريب؟" },
-      { cat: 'what_would_you_do', m: "لو انحشرت في مصعد مع شخص مشهور، من تتمنى يكون؟", i: "من الشخص اللي لو شفته في مكان عام بتروح تصور معه؟" },
-      { cat: 'what_would_you_do', m: "لو تقدر تتعلم لغة جديدة في يوم واحد، وش تختار؟", i: "لو تقدر تتقن مهارة جديدة في يوم واحد، وش تختار؟" },
-      { cat: 'what_would_you_do', m: "لو رجع فيك الزمن 5 سنوات، وش نصيحتك لنفسك؟", i: "وش أكبر هدف ودك تحققه خلال السنة الجاية؟" },
-      { cat: 'what_would_you_do', m: "لو صرت مليونير، وش الشيء اللي مستحيل تتخلى عنه من حياتك الحالية؟", i: "وش أول شيء بتغيره في حياتك لو تحسنت ظروفك المادية؟" },
-      { cat: 'what_would_you_do', m: "لو تقدر تسكن في أي دولة لمدة سنة، وين تروح؟", i: "وش أكثر دولة تتمنى تجرب أكلها الشعبي؟" },
-      { cat: 'what_would_you_do', m: "لو طلبوا منك تختار اسم ثاني لنفسك، وش بتختار؟", i: "وش اللقب اللي ينادونك فيه الشباب دايم؟" },
-      { cat: 'what_would_you_do', m: "لو فتحت مشروع تجاري بسيط، وش بيكون مجاله؟", i: "وش أكثر مشروع تحسه ناجح ومربح هالأيام؟" },
-      { cat: 'what_would_you_do', m: "لو تقدر تشتري تذكرة مباراة نهائية، أي فريقين ودك تشوف؟", i: "وش أفضل ملعب أو فعالية رياضية حضرتها؟" },
-      { cat: 'what_would_you_do', m: "لو عطوك صلاحية تحذف تطبيق واحد من العالم، وش تحذف؟", i: "وش التطبيق اللي تحس العالم ما يقدر يعيش بدونه؟" },
-      { cat: 'what_would_you_do', m: "لو صرت بطل خارق، وش القوة اللي تختارها؟", i: "وش أكثر قوة خارقة تحسها مالها فايدة؟" },
-      { cat: 'what_would_you_do', m: "لو لقيت شنطة فيها 50 ألف ريال بالشارع بدون أي إثبات، وش بتسوي؟", i: "لو حول لك شخص غريب مبلغ بالغلط في حسابك، وش بتسوي؟" },
-      { cat: 'what_would_you_do', m: "لو خيروك تعيش بدون جوال شهر كامل أو بدون سيارة شهر كامل، وش تختار؟", i: "لو اضطريت تاكل أكلة وحدة بس لمدة أسبوع كامل، وش تختار؟" },
-
-      // === 3. أكل ومطاعم (food) ===
-      { cat: 'food', m: "وش أكثر مطعم تطلب منه وقت الجوع آخر الليل؟", i: "وش أسوأ مطعم جربته بحياتك ومستحيل ترجع له؟" },
-      { cat: 'food', m: "وش أكلة شعبية مستحيل تمل منها؟", i: "وش أكلة شعبية ما تتقبلها أبداً؟" },
-      { cat: 'food', m: "وش مشروبك المفضل في الكافيهات؟", i: "وش أكثر مشروب تحس سعره مبالغ فيه على الفاضي؟" },
-      { cat: 'food', m: "وش أكثر شيء تطلبه من البقالة؟", i: "وش أكثر شيء تشتريه من الصيدلية؟" },
-      { cat: 'food', m: "وش أفضل نوع تمر تحبه مع القهوة السعودية؟", i: "وش أفضل حلى تحب تاكله مع القهوة؟" },
-      { cat: 'food', m: "وش أفضل فطور يوم الجمعة؟", i: "وش أفضل عشاء في يوم برد ومطر؟" },
-      { cat: 'food', m: "وش أفضل تطبيق توصيل طلبات تعتمد عليه؟", i: "وش أكثر تطبيق تحذفه وترجع تحمله؟" },
-      { cat: 'food', m: "وش الشيء اللي مستحيل تاكله حتى لو كنت ميت جوع؟", i: "وش الشيء اللي مستعد تاكله كل يوم بدون ملل؟" },
-      { cat: 'food', m: "وش أفضل وقت تشرب فيه قهوتك؟", i: "وش أكثر مشروب تشربه في الصباح؟" },
-      { cat: 'food', m: "وش أفضل عصير طازج تحب تطلبه؟", i: "وش أفضل آيسكريم تحب تاكله في الصيف؟" },
-      { cat: 'food', m: "وش الشيء اللي دايم تشتريه من السوبرماركت حتى لو ما تحتاجه؟", i: "وش الشيء اللي دايم تنسى تشتريه من السوبرماركت؟" },
-      { cat: 'food', m: "وش أفضل وجبة سريعة (برجر/شاورما/بيتزا...) عندك؟", i: "وش أكثر وجبة تحسها ثقيلة على المعدة؟" },
-      { cat: 'food', m: "وش أكثر شيء ينرفزك في المطاعم الكشخة؟", i: "وش أكثر شيء يعجبك في البوفيات الشعبية؟" },
-      { cat: 'food', m: "وش أفضل أكلة على سفرة رمضان بالنسبة لك؟", i: "وش أكثر شيء تشربه على الفطور في رمضان؟" },
-      { cat: 'food', m: "وش أفضل نوع شوكولاتة أو سناك عندك؟", i: "وش أكثر سناك مالح تحب تاكله وقت الفيلم؟" },
-      { cat: 'food', m: "وش أكثر أكلة تحبها من يد الوالدة أو البيت؟", i: "وش أكثر أكلة تطلبها إذا كنت مستعجل؟" },
-
-      // === 4. مواقف ويوميات (daily) ===
-      { cat: 'daily', m: "وش أغرب مكان نمت فيه بحياتك؟", i: "وش أفضل مكان تحب تذاكر أو تشتغل فيه؟" },
-      { cat: 'daily', m: "وش الشيء اللي مستحيل تطلع من البيت بدونه؟", i: "وش الشيء اللي دايم تنساه وتضطر ترجع للبيت عشانه؟" },
-      { cat: 'daily', m: "وش أكثر تطبيق تفتحه أول ما تصحى من النوم؟", i: "وش أكثر تطبيق تحس إنك مضيع فلوسك عليه؟" },
-      { cat: 'daily', m: "وش أكثر حركة تنرفزك في الشارع من السواقين؟", i: "وش أكثر حركة تنرفزك في قروبات الواتساب؟" },
-      { cat: 'daily', m: "وش أكثر عذر تستخدمه إذا تأخرت على الشباب؟", i: "وش أكثر تصريفة تقولها إذا ما ودك تطلع من البيت؟" },
-      { cat: 'daily', m: "وش أكثر شيء يخليك تعصب بسرعة؟", i: "وش أكثر شيء يضحكك حتى لو كنت متضايق؟" },
-      { cat: 'daily', m: "وش أول شيء تسويه إذا رجعت البيت من دوام أو جامعة؟", i: "وش آخر شيء تسويه قبل لا تحط راسك وتنام؟" },
-      { cat: 'daily', m: "وش أكثر كلمة ترددها في كلامك اليومي؟", i: "وش أكثر كلمة تنرفزك إذا سمعتها من أحد؟" },
-      { cat: 'daily', m: "وش أكثر صوت يزعجك وأنت تحاول تنام؟", i: "وش الصوت اللي يروقك ويهدي أعصابك؟" },
-      { cat: 'daily', m: "وش أكثر موقف محرج صار لك في عزيمة أو مناسبة؟", i: "وش أكثر موقف مضحك صار لك في السفر؟" },
-      { cat: 'daily', m: "وش أول شيء تطالع فيه في الشخص أول ما تقابله؟", i: "وش أكثر شيء يلفت انتباهك في أي مطعم تدخله؟" },
-      { cat: 'daily', m: "وش أكثر شيء يضيع وقتك بدون ما تحس؟", i: "وش أكثر شيء تحس إنه مفيد وتسويه كل يوم؟" },
-      { cat: 'daily', m: "وش أكثر شيء يخليك تتحمس للدوام أو الدراسة؟", i: "وش أكثر شيء يخليك تسحب على الدوام أو الطلعة؟" },
-      { cat: 'daily', m: "وش الشيء اللي دايم يخلص شحنه في أسوأ وقت؟", i: "وش الجهاز الإلكتروني اللي ما تقدر تستغني عنه؟" },
-      { cat: 'daily', m: "وش أسوأ تجربة لك مع شركات الشحن والتوصيل؟", i: "وش أكثر طلب تأخر عليك وانقهرت؟" },
-      { cat: 'daily', m: "وش أكثر شيء يخليك تتوتر قبل أي مقابلة أو اختبار؟", i: "وش طريقتك عشان تهدي نفسك إذا توترت؟" },
-      { cat: 'daily', m: "وش أكثر شيء يخرب مزاجك أول ما تصحى؟", i: "وش أفضل شيء يعدل مزاجك في ثواني؟" },
-      { cat: 'daily', m: "وش الشيء اللي دايم تشيله في شنطتك أو سيارتك احتياط؟", i: "وش أكثر شيء مرمي في سيارتك ماله داعي؟" },
-
-      // === 5. أسئلة عامة (general) ===
-      { cat: 'general', m: "وش أكثر طريق يرفع ضغطك بسبب الزحمة؟", i: "وش أكثر مكان تروح له في الويكند عشان تغير جو؟" },
-      { cat: 'general', m: "وش أسوأ هدية وصلتك بحياتك؟", i: "وش أغلى شيء شريته لنفسك وتحسفت عليه؟" },
-      { cat: 'general', m: "وش أول سيارة تتمنى تمتلكها أو تمتلك مثلها؟", i: "وش أكثر سيارة تشوفها منتشرة بالشارع بشكل مبالغ فيه؟" },
-      { cat: 'general', m: "وش أفضل وقت بالنسبة لك للطلعات والتمشية؟", i: "وش أسوأ وقت تطلع فيه من البيت؟" },
-      { cat: 'general', m: "وش أكثر رياضة تحب تتابعها أو تلعبها؟", i: "وش أكثر رياضة تحس إنها مملة وما تفهم قوانينها؟" },
-      { cat: 'general', m: "وش أفضل حي تتمنى تسكن فيه؟", i: "وش أكثر حي تحس زحمته لا تطاق؟" },
-      { cat: 'general', m: "وش الشيء اللي لو لقيته بالشارع مستحيل تاخذه؟", i: "وش الشيء اللي دايم يضيع منك في البيت؟" },
-      { cat: 'general', m: "وش أفضل موسم في السنة بالسعودية؟", i: "وش أكثر شهر في السنة تحس إنه يمر ببطء؟" },
-      { cat: 'general', m: "وش أفضل لعبة لعبتها في طفولتك؟", i: "وش أكثر لعبة إدمان لعبتها على الجوال أو السوني؟" },
-      { cat: 'general', m: "وش أكثر شيء يخوفك في البر أو الكشتات؟", i: "وش أهم غرض لازم يكون معك في عزبة الكشتة؟" },
-      { cat: 'general', m: "وش أكثر مادة دراسية كنت تبدع فيها؟", i: "وش أكثر مادة دراسية كنت شايل همها؟" },
-      { cat: 'general', m: "وش أكثر صفة تعجبك في خويك المفضل؟", i: "وش الصفة اللي مستحيل تتحملها في أي صديق؟" },
-      { cat: 'general', m: "وش أكثر شيء تكرهه في فصل الصيف؟", i: "وش أكثر شيء تحبه في فصل الشتاء؟" },
-      { cat: 'general', m: "وش أكثر مكان تروح له إذا طفشت لحالك؟", i: "وش أفضل مكان تجمع فيه الشباب؟" },
-      { cat: 'general', m: "وش أفضل لون تحبه في الملابس؟", i: "وش أكثر لون تحبه في السيارات؟" },
-      { cat: 'general', m: "وش أكثر حيوان تحب تربيه أو تشوفه؟", i: "وش أكثر حشرة أو حيوان تقرف منه؟" },
-      { cat: 'general', m: "وش أفضل طريقة تقضي فيها إجازة نهاية الأسبوع؟", i: "وش أسوأ طريقة ممكن يضيع فيها الويكند؟" },
-      { cat: 'general', m: "وش أكثر شيء تحب تسويه وقت المطر؟", i: "وش أكثر شيء تسويه وقت الغبار؟" },
-      { cat: 'general', m: "وش أفضل ذكرى عندك من أيام المدرسة؟", i: "وش أكثر عقاب أو موقف صار لك في المدرسة؟" },
-      { cat: 'general', m: "وش أكثر شيء تحبه في رمضان؟", i: "وش أكثر شيء تحبه في أيام العيد؟" },
-      { cat: 'general', m: "وش أفضل مكان في البيت تحب تجلس فيه؟", i: "وش أكثر مكان في البيت تحس إنه دايم حوسة؟" },
-      { cat: 'general', m: "وش أكثر شيء تحب تشتريه أونلاين؟", i: "وش أكثر شيء تفضل تشتريه من المحل بنفسك؟" },
-      { cat: 'general', m: "وش أكثر شيء يعجبك في شخصيتك؟", i: "وش أكثر عادة ودك تتركها في شخصيتك؟" },
-      { cat: 'general', m: "وش أفضل وقت تسوق فيه السيارة؟", i: "وش أكثر مشوار تحب تمسك فيه خط؟" },
-      { cat: 'general', m: "وش أكثر شيء تحب تسويه إذا سافرت بالطيارة؟", i: "وش أكثر شيء يزعجك في السفر بالطيارة؟" },
-      { cat: 'general', m: "وش أفضل عطر تستخدمه أو يعجبك ريحته؟", i: "وش أكثر ريحة تكرهها وتصدع براسك؟" },
-      { cat: 'general', m: "وش أكثر شيء تحبه في جمعة الأهل؟", i: "وش أكثر شيء تحبه في جمعة الأصدقاء؟" },
-      { cat: 'general', m: "وش أفضل طريقة تتعامل فيها مع الشخص العصبي؟", i: "وش أفضل طريقة تتعامل فيها مع الشخص البارد؟" },
-      { cat: 'general', m: "وش أكثر شيء يبهرك في التكنولوجيا الجديدة؟", i: "وش أكثر اختراع تتمنى يصير حقيقة قريب؟" },
-      { cat: 'general', m: "وش أفضل مكان للتمشية في الليل؟", i: "وش أفضل مكان للتمشية الصباح بدري؟" },
-      { cat: 'general', m: "وش أكثر شيء يخليك تحس بالفخر بنفسك؟", i: "وش أكثر إنجاز بسيط يفرحك في يومك؟" },
-      { cat: 'general', m: "وش كلمتك الأخيرة للي يشك فيك إنك النصّاب؟", i: "وش أكثر جملة يقولها النصّاب عشان يبرر لنفسه؟" },
-
-      // === 6. تقييم وأرقام (rate) ===
-      { cat: 'rate', m: "كم ساعة تقضيها على الجوال يومياً برأيك؟", i: "كم ساعة تنام في اليوم بالعادة؟" },
-      { cat: 'rate', m: "كم تعطي نفسك من 10 في السواقة؟", i: "كم تعطي نفسك من 10 في الطبخ؟" },
-      { cat: 'rate', m: "كم ريال تشوف إنه مبلغ مناسب كهدية زواج لخويك؟", i: "كم ريال تصرف بالعادة في طلعة ويكند وحدة؟" },
-      { cat: 'rate', m: "كم مرة في الأسبوع تاكل من مطاعم؟", i: "كم مرة في الشهر تروح للحلاق أو الصالون؟" },
-      { cat: 'rate', m: "كم دقيقة تحتاج عشان تتجهز لطلعة مهمة؟", i: "كم دقيقة تقعد في السيارة بعد ما توصل البيت؟" },
-      { cat: 'rate', m: "كم شاحن جوال خرب عليك خلال آخر سنة؟", i: "كم مره طاح جوالك وانكسرت شاشته؟" },
-      { cat: 'rate', m: "كم نسبة شحن جوالك الحين تقريباً؟", i: "كم نسبة طاقتك ونشاطك اليوم من 100؟" },
-      { cat: 'rate', m: "كم مرة تغسل سيارتك في الشهر؟", i: "كم مرة ترتب غرفتك أو مكتبك في الشهر؟" },
-      { cat: 'rate', m: "كم عدد التنبيهات غير المقروءة في جوالك الحين؟", i: "كم عدد الصور الموجودة في ألبوم جوالك تقريباً؟" },
-      { cat: 'rate', m: "كم ساعة تقدر تصمد بدون قهوة أو كافيين؟", i: "كم ساعة تقدر تصمد بدون جوال وإنترنت؟" },
-      { cat: 'rate', m: "كم تعطي نفسك من 10 في حفظ الأسرار؟", i: "كم تعطي نفسك من 10 في التخطيط للطلعات؟" },
-      { cat: 'rate', m: "كم مرة غيرت جوالك خلال آخر 4 سنوات؟", i: "وش أفضل جوال استخدمته في حياتك؟" },
-      { cat: 'rate', m: "كم تعطي نفسك من 10 في الكرم والعزايم؟", i: "كم تعطي نفسك من 10 في الالتزام بالمواعيد؟" },
-      { cat: 'rate', m: "كم ساعة أطول نومة نمتها متواصلة؟", i: "كم ساعة أطول مدة قعدت فيها صاحي بدون نوم؟" },
-
-      // === 7. القهوة والكافيهات (coffee) ===
-      { cat: 'coffee', m: "أفضل وقت للقهوة السوداء؟", i: "أفضل وقت للقهوة بالحليب؟" },
-      { cat: 'coffee', m: "إيحاء قهوة يعجبك فوراً؟", i: "إيحاء قهوة تستغربه أول مرة؟" },
-      { cat: 'coffee', m: "أكثر شي يرفع سعر الكوب؟", i: "أكثر شي يخليك ترجع للكافيه؟" },
-      { cat: 'coffee', m: "جلسة كافيه تناسب المذاكرة؟", i: "جلسة كافيه تناسب السوالف؟" },
-      { cat: 'coffee', m: "حلى يمشي مع الإسبريسو؟", i: "حلى يمشي مع الماتشا؟" },
-
-      // === 8. السفر والطلعات (travel) ===
-      { cat: 'travel', m: "أول شي تجهزه قبل السفر؟", i: "أول شي تنساه في البيت؟" },
-      { cat: 'travel', m: "أفضل مقعد في الطيارة؟", i: "أفضل مقعد في السيارة؟" },
-      { cat: 'travel', m: "وجهة تناسب أسبوع كامل؟", i: "وجهة تكفيها نهاية أسبوع؟" },
-      { cat: 'travel', m: "أكثر شي يطوّل الطريق؟", i: "أكثر شي يختصر الطريق؟" },
-      { cat: 'travel', m: "سناك ما يغيب عن الشنطة؟", i: "سناك يذوب بسرعة في الطريق؟" },
-
-      // === 9. الألعاب والقيمنق (gaming) ===
-      { cat: 'gaming', m: "طور لعب يرفع الضغط؟", i: "طور لعب يروق الأعصاب؟" },
-      { cat: 'gaming', m: "عذر كلاسيكي عند الخسارة؟", i: "عذر كلاسيكي عند التأخير؟" },
-      { cat: 'gaming', m: "لعبة تصلح مع العائلة؟", i: "لعبة تصلح للتحدي بين اثنين؟" },
-      { cat: 'gaming', m: "أكثر شي يخرّب القيم؟", i: "أكثر شي يقلب القيم لصالحك؟" },
-      { cat: 'gaming', m: "سلاح أو شخصية الكل يختارها؟", i: "سلاح أو شخصية محد يلمسها؟" },
-
-      // === 10. الرياضة والملعب (sports) ===
-      { cat: 'sports', m: "مركز في الكورة يبغى لياقة عالية؟", i: "مركز في الكورة يبغى هدوء؟" },
-      { cat: 'sports', m: "لقطة تخلي الجمهور يوقف؟", i: "لقطة تخلي الحكم يراجع الفار؟" },
-      { cat: 'sports', m: "رياضة تتابعها حتى لو مو جوك؟", i: "رياضة تجربها لو جاك عرض؟" },
-      { cat: 'sports', m: "أكثر شي يرفع حماس المدرج؟", i: "أكثر شي يسكّت المدرج؟" },
-      { cat: 'sports', m: "قرار تحكيمي يطول النقاش فيه؟", i: "تبديل يغيّر مجرى المباراة؟" },
-
-      // === 11. السيارات والطرق (cars) ===
-      { cat: 'cars', m: "أكثر شي يضايقك في الزحمة؟", i: "أكثر شي يريحك في الخط السريع؟" },
-      { cat: 'cars', m: "لون سيارة يلفت النظر؟", i: "لون سيارة يجمع الغبار بسرعة؟" },
-      { cat: 'cars', m: "صوت في السيارة يخليك توقف؟", i: "ميزة في السيارة تحبها بالشتاء؟" },
-      { cat: 'cars', m: "موقف يختبر صبر السواق؟", i: "حركة في الطريق تنرفز الجميع؟" },
-      { cat: 'cars', m: "أغنية أو بودكاست يمشي الخط؟", i: "شي لازم يكون في الدرج؟" },
-
-      // === 12. ذكريات وتحديات (nostalgia) ===
-      { cat: 'nostalgia', m: "كرتون قديم مستحيل تنساه؟", i: "لعبة حارة كانت تجمع الكل؟" },
-      { cat: 'nostalgia', m: "حركة كنت تسويها وأنت صغير؟", i: "شي كنت تخاف منه وأنت صغير؟" },
-      { cat: 'nostalgia', m: "قرار تاخذه بدون تفكير؟", i: "قرار تاخذ فيه أسبوع تفكير؟" },
-      { cat: 'nostalgia', m: "تحدي يفضح الكذّاب بسرعة؟", i: "تحدي يبيّن سرعة البديهة؟" },
-      { cat: 'nostalgia', m: "أصعب شي تسويه قدام الناس؟", i: "أسهل شي تسويه وأنت لحالك؟" }
+      { cat: 'movies', m: 'وش أفضل مسلسل تابعته وما تمل من إعادته؟', i: 'وش أكثر مسلسل مشهور تحس إنه ما يستاهل الضجة؟' },
+      { cat: 'movies', m: 'أفضل فيلم شفته في السينما وكان يستاهل؟', i: 'أكثر فيلم سحبت عليه في نصه؟' },
+      { cat: 'movies', m: 'أفضل أنمي أو كرتون تابعته؟', i: 'أكثر نهاية مسلسل قهرتك؟' },
+      { cat: 'what_would_you_do', m: 'لو فزت بمليون ريال اليوم، وش أول شيء تشتريه؟', i: 'لو معك 500 ريال ولازم تصرفها خلال ساعة؟' },
+      { cat: 'what_would_you_do', m: 'لو انقطعت الكهرباء والنت 24 ساعة، وش تسوي؟', i: 'وش أكثر شيء يسليك في خط سفر طويل؟' },
+      { cat: 'what_would_you_do', m: 'لو تقدر تسافر لأي دولة الحين على حساب غيرك؟', i: 'وش أكثر ديرة ودك تزورها في الويكند؟' },
+      { cat: 'food', m: 'وش أكثر مطعم تطلب منه آخر الليل؟', i: 'وش أسوأ مطعم جربته ومستحيل ترجع له؟' },
+      { cat: 'food', m: 'وش أفضل وجبة سريعة عندك؟', i: 'إضافة تخرب البيتزا فوراً؟' },
+      { cat: 'food', m: 'أفضل صوص يضبط مع البطاطس؟', i: 'مستحيل تاكله حتى لو ميت جوع؟' },
+      { cat: 'daily', m: 'مستحيل تطلع من البيت بدونه؟', i: 'دايم تنساه وترجع للبيت عشانه؟' },
+      { cat: 'daily', m: 'أكثر تطبيق تفتحه أول ما تصحى؟', i: 'أكثر إشعار يوترّك فوراً؟' },
+      { cat: 'daily', m: 'كم منبه تحط قبل الدوام؟', i: 'أسرع غفوة أخذتها في حياتك؟' },
+      { cat: 'general', m: 'أكثر طريق يرفع ضغطك بالزحمة؟', i: 'أفضل حي تتمنى تسكن فيه؟' },
+      { cat: 'general', m: 'أفضل موسم في السنة بالسعودية؟', i: 'أكثر شهر يمر ببطء؟' },
+      { cat: 'general', m: 'أكثر جملة يقولها النصّاب؟', i: 'كلمتك الأخيرة للي يشك فيك؟' },
+      { cat: 'rate', m: 'كم ساعة تقضيها على الجوال يومياً؟', i: 'كم ساعة تنام في اليوم بالعادة؟' },
+      { cat: 'rate', m: 'كم تعطي نفسك من 10 في السواقة؟', i: 'كم تعطي نفسك من 10 في التمثيل؟' },
+      { cat: 'rate', m: 'كم كوب قهوة تشرب في اليوم؟', i: 'كم ساعة تصمد بدون جوال؟' },
+      { cat: 'coffee', m: 'أفضل وقت للقهوة السوداء؟', i: 'أفضل وقت للقهوة بالحليب؟' },
+      { cat: 'coffee', m: 'أكثر شي يخليك ترجع للكافيه؟', i: 'أكثر شي يرفع سعر الكوب؟' },
+      { cat: 'travel', m: 'أول شي تجهزه قبل السفر؟', i: 'أول شي تنساه في البيت؟' },
+      { cat: 'travel', m: 'أفضل مقعد في السيارة؟', i: 'سناك ما يغيب عن الشنطة؟' },
+      { cat: 'gaming', m: 'عذر كلاسيكي عند الخسارة؟', i: 'أكثر شي يقلب القيم لصالحك؟' },
+      { cat: 'gaming', m: 'لعبة تصلح للتحدي بين اثنين؟', i: 'طور لعب يرفع الضغط؟' },
+      { cat: 'sports', m: 'أكثر شي يرفع حماس المدرج؟', i: 'لقطة تخلي الحكم يراجع الفار؟' },
+      { cat: 'sports', m: 'مركز في الكورة يبغى لياقة؟', i: 'رياضة تجربها لو جاك عرض؟' },
+      { cat: 'cars', m: 'أكثر شي يضايقك في الزحمة؟', i: 'أكثر شي يريحك في الخط السريع؟' },
+      { cat: 'cars', m: 'لون سيارة يلفت النظر؟', i: 'ميزة في السيارة تحبها بالشتاء؟' },
+      { cat: 'nostalgia', m: 'كرتون قديم مستحيل تنساه؟', i: 'لعبة حارة كانت تجمع الكل؟' },
+      { cat: 'nostalgia', m: 'تحدي يفضح الكذّاب بسرعة؟', i: 'أصعب شي تسويه قدام الناس؟' }
     ];
 
-    var allCatIds = CATEGORIES.map(function(c) { return c.id; });
-    var selectedCategories = safeStorage.get('alna9ab_selected_cats', allCatIds.slice());
+    var selectedCategories = safeStorage.get('alna9ab_selected_cats');
     if (!Array.isArray(selectedCategories) || selectedCategories.length === 0) {
       selectedCategories = allCatIds.slice();
     }
+    var usedIndices = safeStorage.get('alna9ab_used_q');
+    if (!Array.isArray(usedIndices)) usedIndices = [];
 
-    var usedIndices = safeStorage.get('alna9ab_used_q', []);
-    var localPlayers = safeStorage.get('alna9ab_players', []);
-    var scores = {};
-    var currentRound = {
-      catName: '',
-      majorityQ: '',
-      imposterQ: '',
-      imposterIndex: 0,
-      turnIndex: 0,
-      answers: [],
-      voterIndex: 0,
-      votes: {}
-    };
+    var localPlayers = safeStorage.get('alna9ab_local_players') || ['وليد', 'مهند', 'سعد'];
+    var currentRound = null;
+    var isOnlineMode = false;
+    var isHost = false;
+    var peer = null;
+    var myPeerId = '';
+    var myName = '';
+    var guestConns = [];
+    var hostConn = null;
+    var onlinePlayers = [];
+    var onlineRoundActive = false;
+    var onlineRoundData = null;
+    var onlineAnswers = {};
+    var onlineVotes = {};
+    var myOnlineVote = '';
 
-    function getCategoryMeta(catId) {
-      for (var i = 0; i < CATEGORIES.length; i++) {
-        if (CATEGORIES[i].id === catId) return CATEGORIES[i];
-      }
-      return { id: 'general', name: 'أسئلة عامة', emoji: '🌍' };
+    function stopConfetti() {}
+
+    function showScreen(id) {
+      var screens = document.querySelectorAll('.screen');
+      for (var i = 0; i < screens.length; i++) screens[i].classList.remove('active');
+      var el = document.getElementById(id);
+      if (el) el.classList.add('active');
     }
 
-    function getCategoryCount(catId) {
-      var c = 0;
-      for (var i = 0; i < QUESTIONS_BANK.length; i++) {
-        if (QUESTIONS_BANK[i].cat === catId) c++;
+    function goHome() {
+      isOnlineMode = false;
+      showScreen('screen-home');
+      updateRemainingUI();
+    }
+
+    function getCategoryMeta(id) {
+      for (var i = 0; i < CATEGORIES.length; i++) {
+        if (CATEGORIES[i].id === id) return CATEGORIES[i];
       }
-      return c;
+      return { id: id, name: id, emoji: '✨' };
     }
 
     function getPoolIndices() {
-      var indices = [];
+      var pool = [];
       for (var i = 0; i < QUESTIONS_BANK.length; i++) {
-        if (selectedCategories.indexOf(QUESTIONS_BANK[i].cat) !== -1) {
-          indices.push(i);
-        }
+        if (selectedCategories.indexOf(QUESTIONS_BANK[i].cat) !== -1) pool.push(i);
       }
-      return indices;
+      return pool;
     }
 
     function updateRemainingUI() {
       var pool = getPoolIndices();
-      var rem = 0;
+      var usedInPool = 0;
       for (var i = 0; i < pool.length; i++) {
-        if (usedIndices.indexOf(pool[i]) === -1) rem++;
+        if (usedIndices.indexOf(pool[i]) !== -1) usedInPool++;
       }
-      document.getElementById('remainingCount').textContent = rem;
-      document.getElementById('totalCount').textContent = pool.length;
+      var rem = Math.max(0, pool.length - usedInPool);
+      document.getElementById('remainingBadge').textContent = 'الأسئلة: ' + rem + '/' + pool.length;
     }
 
     function resetUsedQuestions() {
       usedIndices = [];
       safeStorage.set('alna9ab_used_q', usedIndices);
       updateRemainingUI();
-      alert('تم تصفير سجل الأسئلة! رجعت لك جميع الأسئلة كاملة.');
     }
 
     function pickUniqueQuestion() {
       var pool = getPoolIndices();
       if (pool.length === 0) {
         selectedCategories = allCatIds.slice();
+        safeStorage.set('alna9ab_selected_cats', selectedCategories);
         pool = getPoolIndices();
       }
       var available = [];
@@ -1324,9 +365,8 @@
         if (usedIndices.indexOf(pool[i]) === -1) available.push(pool[i]);
       }
       if (available.length === 0) {
-        usedIndices = usedIndices.filter(function(idx) {
-          return pool.indexOf(idx) === -1;
-        });
+        usedIndices = usedIndices.filter(function(idx) { return pool.indexOf(idx) === -1; });
+        safeStorage.set('alna9ab_used_q', usedIndices);
         available = pool.slice();
       }
       var chosen = available[Math.floor(Math.random() * available.length)];
@@ -1336,624 +376,300 @@
       return QUESTIONS_BANK[chosen];
     }
 
-    // ==================== CATEGORY UI RENDERING ====================
-    function renderCategoryGrids() {
-      renderSingleCategoryGrid('localCategoriesGrid', 'local');
-      renderSingleCategoryGrid('onlineCategoriesGrid', 'online');
-      updateRemainingUI();
+    function renderCategoryGrid(containerId) {
+      var el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = '';
+      CATEGORIES.forEach(function(cat) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-btn' + (selectedCategories.indexOf(cat.id) !== -1 ? ' active' : '');
+        btn.textContent = cat.emoji + ' ' + cat.name;
+        btn.onclick = function() {
+          var pos = selectedCategories.indexOf(cat.id);
+          if (pos === -1) selectedCategories.push(cat.id);
+          else if (selectedCategories.length > 1) selectedCategories.splice(pos, 1);
+          safeStorage.set('alna9ab_selected_cats', selectedCategories);
+          renderCategoryGrid('localCatGrid');
+          renderCategoryGrid('onlineCatGrid');
+          updateRemainingUI();
+        };
+        el.appendChild(btn);
+      });
     }
 
-    function renderSingleCategoryGrid(containerId, context) {
-      var grid = document.getElementById(containerId);
-      if (!grid) return;
-      grid.innerHTML = '';
-      for (var i = 0; i < CATEGORIES.length; i++) {
-        (function(cat) {
-          var isSelected = selectedCategories.indexOf(cat.id) !== -1;
-          var count = getCategoryCount(cat.id);
-          var pill = document.createElement('div');
-          pill.className = 'cat-pill' + (isSelected ? ' selected' : '');
-          pill.innerHTML =
-            '<div>' +
-              '<span class="cat-pill-title">' + cat.emoji + ' ' + escapeHTML(cat.name) + '</span>' +
-              '<span class="cat-pill-count">' + count + ' سؤال</span>' +
-            '</div>' +
-            '<span class="cat-check">' + (isSelected ? '✓' : '') + '</span>';
-          pill.onclick = function() {
-            toggleCategory(cat.id, context);
-          };
-          grid.appendChild(pill);
-        })(CATEGORIES[i]);
-      }
-    }
-
-    function toggleCategory(catId, context) {
-      var idx = selectedCategories.indexOf(catId);
-      if (idx !== -1) {
-        if (selectedCategories.length === 1) {
-          alert('لازم تختار فئة واحدة على الأقل!');
-          return;
-        }
-        selectedCategories.splice(idx, 1);
-      } else {
-        selectedCategories.push(catId);
-      }
-      safeStorage.set('alna9ab_selected_cats', selectedCategories);
-      renderCategoryGrids();
-      if (context === 'online' && isHost) {
-        broadcastLobby();
-      }
-    }
-
-    function toggleAllCategories(context) {
+    function toggleAllCategories() {
       if (selectedCategories.length === CATEGORIES.length) {
         selectedCategories = [CATEGORIES[0].id];
       } else {
         selectedCategories = allCatIds.slice();
       }
       safeStorage.set('alna9ab_selected_cats', selectedCategories);
-      renderCategoryGrids();
-      if (context === 'online' && isHost) {
-        broadcastLobby();
-      }
+      renderCategoryGrid('localCatGrid');
+      renderCategoryGrid('onlineCatGrid');
+      updateRemainingUI();
     }
 
-    function getSelectedCategoriesLabel(catIdsList) {
-      if (!catIdsList || catIdsList.length === CATEGORIES.length) {
-        return 'جميع الفئات (' + CATEGORIES.length + ')';
-      }
-      return catIdsList.map(function(id) {
-        var meta = getCategoryMeta(id);
-        return meta.emoji + ' ' + meta.name;
-      }).join(' • ');
-    }
-
-    function showScreen(id) {
-      var screens = document.querySelectorAll('.screen');
-      for (var i = 0; i < screens.length; i++) {
-        screens[i].classList.remove('active');
-      }
-      document.getElementById(id).classList.add('active');
-      window.scrollTo(0, 0);
-    }
-
-    function goHome() {
-      stopConfetti();
-      isOnlineMode = false;
-      showScreen('screen-home');
-    }
-
-    // ==================== LOCAL PASS & PLAY ====================
-    function startLocalSetup() {
-      if (!canRunAction()) return;
+    function openLocalSetup() {
       isOnlineMode = false;
       renderLocalPlayers();
-      renderCategoryGrids();
+      renderCategoryGrid('localCatGrid');
+      updateRemainingUI();
       showScreen('screen-local-setup');
     }
 
     function addLocalPlayer() {
-      if (!canRunAction()) return;
-      var input = document.getElementById('playerNameInput');
-      var name = input.value.trim();
+      var inp = document.getElementById('localPlayerInput');
+      var name = (inp.value || '').trim();
       if (!name) return;
-      if (localPlayers.indexOf(name) !== -1) {
-        alert('هذا الاسم موجود مسبقاً!');
-        return;
-      }
       localPlayers.push(name);
-      safeStorage.set('alna9ab_players', localPlayers);
-      input.value = '';
-      input.focus();
+      safeStorage.set('alna9ab_local_players', localPlayers);
+      inp.value = '';
       renderLocalPlayers();
     }
 
     function removeLocalPlayer(idx) {
-      var kickedName = localPlayers[idx];
+      if (localPlayers.length <= 3) return;
       localPlayers.splice(idx, 1);
-      if (kickedName) delete scores[kickedName];
-      safeStorage.set('alna9ab_players', localPlayers);
+      safeStorage.set('alna9ab_local_players', localPlayers);
       renderLocalPlayers();
     }
 
     function renderLocalPlayers() {
-      var list = document.getElementById('localPlayersList');
-      list.innerHTML = '';
-      for (var i = 0; i < localPlayers.length; i++) {
-        var p = localPlayers[i];
-        if (scores[p] === undefined) scores[p] = 0;
-        var chip = document.createElement('div');
+      var box = document.getElementById('localPlayersList');
+      box.innerHTML = '';
+      localPlayers.forEach(function(name, idx) {
+        var chip = document.createElement('span');
         chip.className = 'player-chip';
-        chip.innerHTML = '<span>' + escapeHTML(p) + '</span><button type="button" class="kick-btn" onclick="removeLocalPlayer(' + i + ')">طرد ✕</button>';
-        list.appendChild(chip);
-      }
-      document.getElementById('startLocalGameBtn').disabled = localPlayers.length < 3;
+        chip.innerHTML = name + (localPlayers.length > 3 ? ' <button type="button" onclick="removeLocalPlayer(' + idx + ')">×</button>' : '');
+        box.appendChild(chip);
+      });
     }
 
     function beginLocalRound() {
-      if (localPlayers.length < 3) return;
-      var qPair = pickUniqueQuestion();
-      var catMeta = getCategoryMeta(qPair.cat);
-      var impIdx = Math.floor(Math.random() * localPlayers.length);
+      if (localPlayers.length < 3) {
+        alert('أضف 3 لاعبين على الأقل.');
+        return;
+      }
+      var q = pickUniqueQuestion();
+      var catMeta = getCategoryMeta(q.cat);
       currentRound = {
         catName: catMeta.emoji + ' ' + catMeta.name,
-        majorityQ: qPair.m,
-        imposterQ: qPair.i,
-        imposterIndex: impIdx,
+        majorityQ: q.m,
+        imposterQ: q.i,
+        imposterIndex: Math.floor(Math.random() * localPlayers.length),
         turnIndex: 0,
         answers: [],
         voterIndex: 0,
         votes: {}
       };
-      preparePassScreen();
+      showLocalTurn();
     }
 
-    function skipCurrentQuestion() {
-      if (!canRunAction()) return;
-      if (!confirm('تبي تسوي سكب وتغير السؤال الحالي لجولة جديدة؟')) return;
-      beginLocalRound();
-    }
-
-    function preparePassScreen() {
-      var player = localPlayers[currentRound.turnIndex];
-      document.getElementById('passPlayerName').textContent = player;
-      document.getElementById('passAvatar').textContent = player.charAt(0);
-      showScreen('screen-local-pass');
-    }
-
-    function showLocalQuestion() {
-      if (!canRunAction()) return;
-      var idx = currentRound.turnIndex;
-      var player = localPlayers[idx];
-      var isImp = idx === currentRound.imposterIndex;
-      document.getElementById('qPlayerName').textContent = player;
-      document.getElementById('localQuestionCatBadge').textContent = 'فئة: ' + currentRound.catName;
-      document.getElementById('secretQuestionText').textContent = isImp ? currentRound.imposterQ : currentRound.majorityQ;
+    function showLocalTurn() {
+      var name = localPlayers[currentRound.turnIndex];
+      document.getElementById('localTurnMeta').textContent = 'الفئة: ' + currentRound.catName + ' • لاعب ' + (currentRound.turnIndex + 1) + ' من ' + localPlayers.length;
+      document.getElementById('localTurnName').textContent = name;
+      document.getElementById('localSecretArea').style.display = 'none';
+      document.getElementById('localRevealArea').style.display = 'block';
       document.getElementById('localAnswerInput').value = '';
-      showScreen('screen-local-question');
-      setTimeout(function() { document.getElementById('localAnswerInput').focus(); }, 100);
+      showScreen('screen-local-turn');
+    }
+
+    function revealLocalQuestion() {
+      var isImp = currentRound.turnIndex === currentRound.imposterIndex;
+      document.getElementById('localSecretQ').textContent = isImp ? currentRound.imposterQ : currentRound.majorityQ;
+      document.getElementById('localRevealArea').style.display = 'none';
+      document.getElementById('localSecretArea').style.display = 'block';
     }
 
     function submitLocalAnswer() {
-      if (!canRunAction()) return;
-      var ans = document.getElementById('localAnswerInput').value.trim();
-      if (!ans) {
-        alert('اكتب إجابتك أولاً!');
-        return;
-      }
-      currentRound.answers.push({
-        name: localPlayers[currentRound.turnIndex],
-        answer: ans
-      });
+      var ans = (document.getElementById('localAnswerInput').value || '').trim() || '—';
+      currentRound.answers.push({ player: localPlayers[currentRound.turnIndex], answer: ans });
       currentRound.turnIndex++;
       if (currentRound.turnIndex < localPlayers.length) {
-        preparePassScreen();
+        showLocalTurn();
       } else {
-        showRevealAnswers();
+        currentRound.voterIndex = 0;
+        showLocalVote();
       }
     }
 
-    function showRevealAnswers() {
-      document.getElementById('revealCatLabel').textContent = currentRound.catName;
-      document.getElementById('revealMajorityQuestion').textContent = currentRound.majorityQ;
-
-      var list = document.getElementById('allAnswersList');
-      list.innerHTML = '';
-      for (var i = 0; i < currentRound.answers.length; i++) {
-        var item = currentRound.answers[i];
-        var div = document.createElement('div');
-        div.className = 'answer-item';
-        div.innerHTML =
-          '<div class="answer-author">👤 ' + escapeHTML(item.name) + '</div>' +
-          '<div class="answer-body">' + escapeHTML(item.answer) + '</div>';
-        list.appendChild(div);
-      }
-      showScreen('screen-reveal');
-    }
-
-    function startVotingPhase() {
-      if (!canRunAction()) return;
-      currentRound.voterIndex = 0;
-      currentRound.votes = {};
-      for (var i = 0; i < localPlayers.length; i++) {
-        currentRound.votes[localPlayers[i]] = 0;
-      }
-      renderVoteTurn();
-    }
-
-    function renderVoteTurn() {
+    function showLocalVote() {
       var voter = localPlayers[currentRound.voterIndex];
-      document.getElementById('voterTurnLabel').textContent = 'تصويت: ' + voter;
-      var container = document.getElementById('voteOptionsList');
-      container.innerHTML = '';
-
-      for (var i = 0; i < localPlayers.length; i++) {
-        var candidate = localPlayers[i];
-        if (candidate === voter) continue;
-        (function(cand) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'vote-option';
-          btn.innerHTML = '<span>🕵️ ' + escapeHTML(cand) + '</span><span>تصويت ⬅️</span>';
-          btn.onclick = function() { castLocalVote(cand); };
-          container.appendChild(btn);
-        })(candidate);
-      }
-      showScreen('screen-vote');
-    }
-
-    function castLocalVote(candidate) {
-      currentRound.votes[candidate] = (currentRound.votes[candidate] || 0) + 1;
-      currentRound.voterIndex++;
-      if (currentRound.voterIndex < localPlayers.length) {
-        renderVoteTurn();
-      } else {
-        finishLocalRound();
-      }
-    }
-
-    function finishLocalRound() {
-      var imposterName = localPlayers[currentRound.imposterIndex];
-      var maxVotes = -1;
-      var mostVoted = [];
-
-      for (var i = 0; i < localPlayers.length; i++) {
-        var name = localPlayers[i];
-        var count = currentRound.votes[name] || 0;
-        if (count > maxVotes) {
-          maxVotes = count;
-          mostVoted = [name];
-        } else if (count === maxVotes) {
-          mostVoted.push(name);
-        }
-      }
-
-      var caught = mostVoted.length === 1 && mostVoted[0] === imposterName;
-      var banner = document.getElementById('winnerBanner');
-
-      if (caught) {
-        banner.classList.remove('nassab-won');
-        document.getElementById('winnerEmoji').textContent = '🎉🔥';
-        document.getElementById('winnerTitle').textContent = 'كفشتوا النصّاب! فازوا الجماعة!';
-        document.getElementById('winnerSubtitle').textContent = 'النصّاب كان (' + imposterName + ') وحصل على ' + maxVotes + ' أصوات!';
-        for (var j = 0; j < localPlayers.length; j++) {
-          var p = localPlayers[j];
-          if (p !== imposterName) scores[p] = (scores[p] || 0) + 1;
-        }
-      } else {
-        banner.classList.add('nassab-won');
-        document.getElementById('winnerEmoji').textContent = '😈👑';
-        document.getElementById('winnerTitle').textContent = 'فاز النصّاب (' + imposterName + ')!';
-        document.getElementById('winnerSubtitle').textContent = 'قدر يمشيها عليكم وما قدرتوا تصيدونه!';
-        scores[imposterName] = (scores[imposterName] || 0) + 2;
-      }
-
-      document.getElementById('resMajorityQ').textContent = currentRound.majorityQ;
-      document.getElementById('resNassabName').textContent = imposterName;
-      document.getElementById('resNassabQ').textContent = currentRound.imposterQ;
-
-      document.getElementById('nextRoundBtn').style.display = 'flex';
-      document.getElementById('guestNextWait').style.display = 'none';
-
-      renderScoreboard();
-      showScreen('screen-result');
-      launchConfetti();
-    }
-
-    function renderScoreboard() {
-      var list = document.getElementById('scoreboardList');
+      document.getElementById('localVoterTitle').textContent = 'دور التصويت: ' + voter;
+      var list = document.getElementById('localAnswersList');
       list.innerHTML = '';
-      var sorted = localPlayers.slice().sort(function(a, b) {
-        return (scores[b] || 0) - (scores[a] || 0);
-      });
-      for (var i = 0; i < sorted.length; i++) {
-        var p = sorted[i];
+      currentRound.answers.forEach(function(item) {
         var row = document.createElement('div');
-        row.className = 'score-row';
-        row.innerHTML = '<span>' + (i === 0 ? '🥇' : '👤') + ' ' + escapeHTML(p) + '</span><span>' + (scores[p] || 0) + ' نقطة</span>';
+        row.className = 'list-item';
+        row.innerHTML = '<strong>' + item.player + '</strong><span>' + item.answer + '</span>';
         list.appendChild(row);
-      }
+      });
+      var btns = document.getElementById('localVoteButtons');
+      btns.innerHTML = '';
+      localPlayers.forEach(function(target) {
+        if (target === voter) return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn secondary';
+        b.textContent = target;
+        b.onclick = function() {
+          currentRound.votes[voter] = target;
+          currentRound.voterIndex++;
+          if (currentRound.voterIndex < localPlayers.length) showLocalVote();
+          else showLocalResult();
+        };
+        btns.appendChild(b);
+      });
+      showScreen('screen-local-vote');
     }
 
-  function playNextRound() {
-      stopConfetti();
-      __actionLockUntil = 0;
-      if (isOnlineMode) {
-        if (isHost) {
-          onlineAnswers = {};
-          onlineVotes = {};
-          onlineRoundActive = false;
-          hostStartOnlineRound();
-        }
-      } else {
-        beginLocalRound();
-      }
-    }
-
-    // ==================== ONLINE MULTIPLAYER (PeerJS + Google STUN) ====================
-    var peer = null;
-    var isOnlineMode = false;
-    var isHost = false;
-    var roomCode = '';
-    var myOnlineName = '';
-    var hostConn = null;
-    var guestConns = [];
-    var onlinePlayers = [];
-    var onlineAnswers = {};
-    var onlineVotes = {};
-    var onlineRoundData = null;
-    var onlineRoundActive = false;
-
-    var PEER_CONFIG = {
-      config: {
-        iceServers: [
-          { urls: 'stun:stun.l.google.com:19302' },
-          { urls: 'stun:stun1.l.google.com:19302' },
-          { urls: 'stun:stun2.l.google.com:19302' }
-        ]
-      }
-    };
-
-    function ensurePeerJS(callback) {
-      if (typeof window.Peer !== 'undefined') {
-        callback();
-        return;
-      }
-      var s = document.createElement('script');
-      s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
-      s.onload = callback;
-      s.onerror = function() {
-        document.getElementById('onlineStatusMsg').textContent = 'تعذر الاتصال بالسيرفر، تأكد من وجود اتصال بالإنترنت.';
-      };
-      document.head.appendChild(s);
+    function showLocalResult() {
+      var impName = localPlayers[currentRound.imposterIndex];
+      var tally = {};
+      Object.keys(currentRound.votes).forEach(function(k) {
+        var v = currentRound.votes[k];
+        tally[v] = (tally[v] || 0) + 1;
+      });
+      var topName = impName, topVotes = -1;
+      Object.keys(tally).forEach(function(k) {
+        if (tally[k] > topVotes) { topVotes = tally[k]; topName = k; }
+      });
+      var caught = topName === impName;
+      document.getElementById('resultHeadline').textContent = caught ? '🎉 صادوا النصّاب!' : '😈 النصّاب رقّعها وفاز!';
+      document.getElementById('resultDetails').textContent = 'النصّاب كان: ' + impName + ' | سؤال الأغلبية: ' + currentRound.majorityQ + ' | سؤال النصّاب: ' + currentRound.imposterQ;
+      var box = document.getElementById('resultBreakdown');
+      box.innerHTML = '';
+      currentRound.answers.forEach(function(item) {
+        var row = document.createElement('div');
+        row.className = 'list-item';
+        row.innerHTML = '<span><strong>' + item.player + '</strong>: ' + item.answer + '</span><span>أصوات: ' + (tally[item.player] || 0) + '</span>';
+        box.appendChild(row);
+      });
+      showScreen('screen-result');
     }
 
     function openOnlineLobby() {
-      if (!canRunAction()) return;
       isOnlineMode = true;
-      if (window.location.protocol === 'file:') {
-        document.getElementById('localFileNotice').style.display = 'block';
-      }
+      renderCategoryGrid('onlineCatGrid');
+      updateRemainingUI();
       showScreen('screen-online-lobby');
     }
 
+    function ensurePeer(cb) {
+      if (peer && !peer.destroyed) { cb(peer); return; }
+      peer = new Peer();
+      peer.on('open', function(id) {
+        myPeerId = id;
+        cb(peer);
+      });
+    }
+
     function createOnlineRoom() {
-      if (!canRunAction()) return;
-      myOnlineName = document.getElementById('onlineMyName').value.trim();
-      if (!myOnlineName) { alert('اكتب اسمك أولاً!'); return; }
-      document.getElementById('onlineStatusMsg').textContent = 'جاري إنشاء الغرفة...';
-
-      ensurePeerJS(function() {
-        if (peer) { try { peer.destroy(); } catch (e) {} }
-        isHost = true;
-        onlineRoundActive = false;
-        roomCode = String(Math.floor(1000 + Math.random() * 9000));
-        peer = new Peer('alna9ab-room-' + roomCode, PEER_CONFIG);
-
-        peer.on('open', function(id) {
-          document.getElementById('onlineStatusMsg').textContent = '';
-          onlinePlayers = [{ id: id, name: myOnlineName, isHost: true }];
-          guestConns = [];
-          document.getElementById('displayRoomCode').textContent = roomCode;
-          updateShareLinks();
-
-          document.getElementById('hostCategorySection').style.display = 'block';
-          document.getElementById('guestCategoryBanner').style.display = 'none';
-          document.getElementById('hostStartArea').style.display = 'block';
-          document.getElementById('guestWaitArea').style.display = 'none';
-
-          renderCategoryGrids();
-          updateOnlineLobbyUI();
-          showScreen('screen-online-room');
-        });
-
-        peer.on('connection', function(conn) {
-          conn.on('data', function(data) { handleHostReceive(conn, data); });
-          conn.on('close', function() {
-            var leftPlayer = onlinePlayers.find(function(p) { return p.id === conn.peer; });
-            guestConns = guestConns.filter(function(c) { return c !== conn; });
-            onlinePlayers = onlinePlayers.filter(function(p) { return p.id !== conn.peer; });
-            if (leftPlayer && onlineRoundActive) {
-              delete onlineAnswers[leftPlayer.name];
-              delete onlineVotes[leftPlayer.name];
-              checkAllOnlineAnswers();
-              checkAllOnlineVotes();
-            }
-            broadcastLobby();
-          });
-        });
-
-        peer.on('error', function() {
-          document.getElementById('onlineStatusMsg').textContent = 'تعذر إنشاء الغرفة، اضغط مرة ثانية للمحاولة.';
+      myName = (document.getElementById('onlineNameInput').value || '').trim() || 'الليدر';
+      isHost = true;
+      guestConns = [];
+      ensurePeer(function(p) {
+        onlinePlayers = [{ id: p.id, name: myName }];
+        document.getElementById('onlineRoomInfo').textContent = 'كود الغرفة: ' + p.id;
+        document.getElementById('hostStartBtn').style.display = 'flex';
+        renderOnlinePlayers();
+        p.on('connection', function(conn) {
+          guestConns.push(conn);
+          conn.on('data', function(msg) { handleHostMessage(conn, msg); });
         });
       });
     }
 
     function joinOnlineRoom() {
-      if (!canRunAction()) return;
-      myOnlineName = document.getElementById('onlineMyName').value.trim();
-      var code = document.getElementById('joinRoomCodeInput').value.trim();
-      if (!myOnlineName) { alert('اكتب اسمك أولاً!'); return; }
-      if (code.length !== 4) { alert('أدخل كود الغرفة المكون من 4 أرقام!'); return; }
-      document.getElementById('onlineStatusMsg').textContent = 'جاري الاتصال بالغرفة...';
-
-      ensurePeerJS(function() {
-        if (peer) { try { peer.destroy(); } catch (e) {} }
-        isHost = false;
-        onlineRoundActive = false;
-        roomCode = code;
-        peer = new Peer(PEER_CONFIG);
-        var connected = false;
-
-        var timeout = setTimeout(function() {
-          if (!connected) {
-            document.getElementById('onlineStatusMsg').textContent = 'انتهى وقت الاتصال — تأكد أن كود الغرفة صحيح وأن صاحب الغرفة فاتح الصفحة.';
-          }
-        }, 12000);
-
-        peer.on('open', function() {
-          hostConn = peer.connect('alna9ab-room-' + roomCode, { reliable: true });
-          hostConn.on('open', function() {
-            connected = true;
-            clearTimeout(timeout);
-            document.getElementById('onlineStatusMsg').textContent = '';
-            hostConn.send({ type: 'join', name: myOnlineName });
-            document.getElementById('displayRoomCode').textContent = roomCode;
-            updateShareLinks();
-
-            document.getElementById('hostCategorySection').style.display = 'none';
-            document.getElementById('guestCategoryBanner').style.display = 'block';
-            document.getElementById('hostStartArea').style.display = 'none';
-            document.getElementById('guestWaitArea').style.display = 'block';
-
-            showScreen('screen-online-room');
-          });
-          hostConn.on('data', function(data) { handleGuestReceive(data); });
-          hostConn.on('close', function() {
-            if (isOnlineMode) {
-              alert('انقطع الاتصال أو تم إغلاق الغرفة.');
-              isOnlineMode = false;
-              goHome();
-            }
-          });
+      var code = (document.getElementById('joinRoomInput').value || '').trim();
+      if (!code) return;
+      myName = (document.getElementById('onlineNameInput').value || '').trim() || 'لاعب';
+      isHost = false;
+      ensurePeer(function(p) {
+        hostConn = p.connect(code);
+        hostConn.on('open', function() {
+          hostConn.send({ type: 'join', name: myName });
         });
-
-        peer.on('error', function(err) {
-          clearTimeout(timeout);
-          if (err && err.type === 'peer-unavailable') {
-            document.getElementById('onlineStatusMsg').textContent = 'الغرفة غير موجودة! تأكد من الكود المكون من 4 أرقام.';
-          } else {
-            document.getElementById('onlineStatusMsg').textContent = 'حدث خطأ في الاتصال، حاول مرة أخرى.';
-          }
-        });
+        hostConn.on('data', function(msg) { handleGuestMessage(msg); });
       });
     }
 
-    function hostKickPlayer(playerId) {
+    function broadcastOnline(payload) {
+      guestConns.forEach(function(c) {
+        if (c && c.open) c.send(payload);
+      });
+    }
+
+    function renderOnlinePlayers() {
+      var box = document.getElementById('onlinePlayersList');
+      box.innerHTML = '';
+      onlinePlayers.forEach(function(pl, idx) {
+        var row = document.createElement('div');
+        row.className = 'list-item';
+        var kickBtn = (isHost && idx > 0) ? '<button class="btn secondary small" type="button" onclick="kickOnlinePlayer(\'' + pl.id + '\')">طرد</button>' : '';
+        row.innerHTML = '<strong>' + pl.name + (idx === 0 ? ' (الليدر)' : '') + '</strong>' + kickBtn;
+        box.appendChild(row);
+      });
+    }
+
+    function kickOnlinePlayer(id) {
       if (!isHost) return;
-      var targetPlayer = onlinePlayers.find(function(p) { return p.id === playerId; });
-      if (!targetPlayer || targetPlayer.isHost) return;
-      if (!confirm('متأكد تبي تطرد اللاعب (' + targetPlayer.name + ') من الغرفة؟')) return;
-
-      var targetConn = guestConns.find(function(c) { return c.peer === playerId; });
-      if (targetConn) {
-        try {
-          targetConn.send({ type: 'kicked' });
-        } catch (e) {}
-        setTimeout(function() {
-          try { targetConn.close(); } catch (e) {}
-        }, 150);
-      }
-
-      guestConns = guestConns.filter(function(c) { return c.peer !== playerId; });
-      onlinePlayers = onlinePlayers.filter(function(p) { return p.id !== playerId; });
-      delete scores[targetPlayer.name];
-      delete onlineAnswers[targetPlayer.name];
-      delete onlineVotes[targetPlayer.name];
-      if (onlineRoundActive) {
-        checkAllOnlineAnswers();
-        checkAllOnlineVotes();
-      }
-      broadcastLobby();
+      onlinePlayers = onlinePlayers.filter(function(p) { return p.id !== id; });
+      guestConns.forEach(function(c) {
+        if (c.peer === id && c.open) c.send({ type: 'kicked' });
+      });
+      renderOnlinePlayers();
+      broadcastOnline({ type: 'lobby_update', players: onlinePlayers });
     }
 
-    function handleHostReceive(conn, data) {
-      if (data.type === 'join') {
-        var cleanName = String(data.name || '').trim().slice(0, 18);
-        var finalName = cleanName;
-        var counter = 2;
-        while (onlinePlayers.some(function(p) { return p.name === finalName; })) {
-          finalName = cleanName + ' ' + counter;
-          counter++;
-        }
-        guestConns.push(conn);
-        onlinePlayers.push({ id: conn.peer, name: finalName, isHost: false });
-        if (scores[finalName] === undefined) scores[finalName] = 0;
-        if (finalName !== cleanName) {
-          conn.send({ type: 'assigned_name', name: finalName });
-        }
-        broadcastLobby();
-      } else if (data.type === 'answer') {
-        onlineAnswers[data.name] = data.answer;
+    function handleHostMessage(conn, msg) {
+      if (!msg || !msg.type) return;
+      if (msg.type === 'join') {
+        onlinePlayers.push({ id: conn.peer, name: msg.name || 'لاعب' });
+        renderOnlinePlayers();
+        broadcastOnline({ type: 'lobby_update', players: onlinePlayers });
+      } else if (msg.type === 'answer') {
+        onlineAnswers[conn.peer] = msg.answer || '—';
         checkAllOnlineAnswers();
-      } else if (data.type === 'vote') {
-        onlineVotes[data.voter] = data.target;
+      } else if (msg.type === 'vote') {
+        onlineVotes[conn.peer] = msg.target;
         checkAllOnlineVotes();
       }
     }
 
-    function broadcastLobby() {
-      updateOnlineLobbyUI();
-      var payload = {
-        type: 'lobby',
-        players: onlinePlayers,
-        selectedCats: selectedCategories
-      };
-      for (var i = 0; i < guestConns.length; i++) {
-        guestConns[i].send(payload);
-      }
-    }
-
-    function updateOnlineLobbyUI() {
-      document.getElementById('onlineCount').textContent = onlinePlayers.length;
-      var list = document.getElementById('onlinePlayersList');
-      list.innerHTML = '';
-      for (var i = 0; i < onlinePlayers.length; i++) {
-        (function(p) {
-          if (scores[p.name] === undefined) scores[p.name] = 0;
-          var chip = document.createElement('div');
-          chip.className = 'player-chip' + (p.isHost ? ' is-host' : '');
-          if (p.isHost) {
-            chip.innerHTML = '<span>👑 ' + escapeHTML(p.name) + ' (الليدر)</span>';
-          } else if (isHost) {
-            chip.innerHTML = '<span>👤 ' + escapeHTML(p.name) + '</span><button type="button" class="kick-btn" onclick="hostKickPlayer(\'' + escapeHTML(p.id) + '\')">طرد ✕</button>';
-          } else {
-            chip.innerHTML = '<span>👤 ' + escapeHTML(p.name) + '</span>';
-          }
-          list.appendChild(chip);
-        })(onlinePlayers[i]);
-      }
-      if (isHost) {
-        document.getElementById('startOnlineBtn').disabled = onlinePlayers.length < 3;
-      }
-    }
-
-    function handleGuestReceive(data) {
-      if (data.type === 'assigned_name') {
-        myOnlineName = data.name;
-      } else if (data.type === 'kicked') {
-        isOnlineMode = false;
-        if (peer) { try { peer.destroy(); } catch (e) {} }
-        alert('تم طردك من الغرفة بواسطة الليدر.');
+    function handleGuestMessage(msg) {
+      if (!msg || !msg.type) return;
+      if (msg.type === 'lobby_update') {
+        onlinePlayers = msg.players || [];
+        renderOnlinePlayers();
+      } else if (msg.type === 'kicked') {
+        alert('تم طردك من الغرفة.');
         goHome();
-      } else if (data.type === 'lobby') {
-        onlinePlayers = data.players;
-        if (data.selectedCats) {
-          document.getElementById('guestSelectedCatsText').textContent = getSelectedCategoriesLabel(data.selectedCats);
-        }
-        updateOnlineLobbyUI();
-      } else if (data.type === 'start_round') {
-        stopConfetti();
+      } else if (msg.type === 'start_round') {
         onlineRoundActive = true;
-        document.getElementById('onlineQuestionCatBadge').textContent = 'فئة: ' + (data.catName || 'عام');
-        document.getElementById('onlineSecretQ').textContent = data.question;
+        myOnlineVote = '';
+        document.getElementById('onlineQuestionCatBadge').textContent = 'فئة: ' + msg.catName;
+        document.getElementById('onlineSecretQ').textContent = msg.question;
         document.getElementById('onlineAnswerInput').value = '';
         document.getElementById('submitOnlineAnsBtn').style.display = 'flex';
         document.getElementById('onlineAnswerWait').style.display = 'none';
         document.getElementById('hostQuestionControls').style.display = 'none';
         showScreen('screen-online-question');
-      } else if (data.type === 'reveal') {
-        renderOnlineReveal(data.majorityQ, data.answers, data.catName);
-      } else if (data.type === 'result') {
-        onlineRoundActive = false;
-        renderOnlineResult(data);
+      } else if (msg.type === 'start_vote') {
+        renderOnlineVoteScreen(msg.answers || []);
+      } else if (msg.type === 'round_result') {
+        renderOnlineResult(msg);
       }
     }
 
-   function hostStartOnlineRound() {
-      if (onlinePlayers.length < 3) return;
+    function hostStartOnlineRound() {
+      if (onlinePlayers.length < 3) {
+        alert('يحتاج الأونلاين 3 لاعبين على الأقل.');
+        return;
+      }
       stopConfetti();
-      __actionLockUntil = 0;
       onlineRoundActive = true;
       var qPair = pickUniqueQuestion();
       var catMeta = getCategoryMeta(qPair.cat);
@@ -1961,10 +677,12 @@
       var impIdx = Math.floor(Math.random() * onlinePlayers.length);
       onlineAnswers = {};
       onlineVotes = {};
+      myOnlineVote = '';
       onlineRoundData = {
         catName: catLabel,
         majorityQ: qPair.m,
         imposterQ: qPair.i,
+        imposterId: onlinePlayers[impIdx].id,
         imposterName: onlinePlayers[impIdx].name
       };
 
@@ -1979,36 +697,12 @@
 
       for (var i = 1; i < onlinePlayers.length; i++) {
         var p = onlinePlayers[i];
-        var isImp = i === impIdx;
         var conn = guestConns.find(function(c) { return c.peer === p.id; });
-        if (conn) {
+        if (conn && conn.open) {
           conn.send({
             type: 'start_round',
             catName: catLabel,
-            question: isImp ? qPair.i : qPair.m
-          });
-        }
-      }
-    }
-
-      var hostIsImp = impIdx === 0;
-      document.getElementById('onlineQuestionCatBadge').textContent = 'فئة: ' + catLabel;
-      document.getElementById('onlineSecretQ').textContent = hostIsImp ? qPair.i : qPair.m;
-      document.getElementById('onlineAnswerInput').value = '';
-      document.getElementById('submitOnlineAnsBtn').style.display = 'flex';
-      document.getElementById('onlineAnswerWait').style.display = 'none';
-      document.getElementById('hostQuestionControls').style.display = 'flex';
-      showScreen('screen-online-question');
-
-      for (var i = 1; i < onlinePlayers.length; i++) {
-        var p = onlinePlayers[i];
-        var isImp = i === impIdx;
-        var conn = guestConns.find(function(c) { return c.peer === p.id; });
-        if (conn) {
-          conn.send({
-            type: 'start_round',
-            catName: catLabel,
-            question: isImp ? qPair.i : qPair.m
+            question: i === impIdx ? qPair.i : qPair.m
           });
         }
       }
@@ -2016,288 +710,123 @@
 
     function hostSkipOnlineQuestion() {
       if (!isHost) return;
-      if (!confirm('تبي تسوي سكب للسؤال الحالي وتبدأ سؤال جديد للجميع؟')) return;
       hostStartOnlineRound();
     }
 
-    function sendOnlineAnswer() {
-      if (!canRunAction()) return;
-      var ans = document.getElementById('onlineAnswerInput').value.trim();
-      if (!ans) { alert('اكتب إجابتك أولاً!'); return; }
+    function submitOnlineAnswer() {
+      var ans = (document.getElementById('onlineAnswerInput').value || '').trim() || '—';
       document.getElementById('submitOnlineAnsBtn').style.display = 'none';
       document.getElementById('onlineAnswerWait').style.display = 'block';
-
       if (isHost) {
-        onlineAnswers[myOnlineName] = ans;
+        onlineAnswers[myPeerId] = ans;
         checkAllOnlineAnswers();
-      } else {
-        hostConn.send({ type: 'answer', name: myOnlineName, answer: ans });
+      } else if (hostConn && hostConn.open) {
+        hostConn.send({ type: 'answer', answer: ans });
       }
     }
 
     function checkAllOnlineAnswers() {
-      if (!onlineRoundActive || !onlineRoundData) return;
-      if (Object.keys(onlineAnswers).length >= onlinePlayers.length) {
-        var payload = {
-          type: 'reveal',
-          catName: onlineRoundData.catName,
-          majorityQ: onlineRoundData.majorityQ,
-          answers: onlineAnswers
-        };
-        renderOnlineReveal(payload.majorityQ, payload.answers, payload.catName);
-        for (var i = 0; i < guestConns.length; i++) {
-          guestConns[i].send(payload);
-        }
-      }
+      if (!isHost || !onlineRoundActive) return;
+      if (Object.keys(onlineAnswers).length < onlinePlayers.length) return;
+      var payloadAnswers = onlinePlayers.map(function(p) {
+        return { id: p.id, name: p.name, answer: onlineAnswers[p.id] || '—' };
+      });
+      broadcastOnline({ type: 'start_vote', answers: payloadAnswers });
+      renderOnlineVoteScreen(payloadAnswers);
     }
 
-    function renderOnlineReveal(majorityQ, answersObj, catName) {
-      document.getElementById('onlineRevealCatLabel').textContent = catName || 'عام';
-      document.getElementById('onlineMajorityQ').textContent = majorityQ;
-      var list = document.getElementById('onlineAnswersList');
-      list.innerHTML = '';
-      var keys = Object.keys(answersObj);
-      for (var i = 0; i < keys.length; i++) {
-        var name = keys[i];
-        var div = document.createElement('div');
-        div.className = 'answer-item';
-        div.innerHTML = '<div class="answer-author">👤 ' + escapeHTML(name) + '</div><div class="answer-body">' + escapeHTML(answersObj[name]) + '</div>';
-        list.appendChild(div);
-      }
-
-      var voteBtns = document.getElementById('onlineVoteButtons');
-      voteBtns.innerHTML = '';
-      for (var j = 0; j < onlinePlayers.length; j++) {
-        var p = onlinePlayers[j];
-        if (p.name === myOnlineName) continue;
-        (function(targetName) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'vote-option';
-          btn.innerHTML = '<span>🕵️ ' + escapeHTML(targetName) + '</span><span>تصويت ⬅️</span>';
-          btn.onclick = function() { submitOnlineVote(targetName); };
-          voteBtns.appendChild(btn);
-        })(p.name);
-      }
-
-      document.getElementById('onlineVoteSection').style.display = 'block';
+    function renderOnlineVoteScreen(answersList) {
+      myOnlineVote = '';
       document.getElementById('onlineVoteWait').style.display = 'none';
-      document.getElementById('hostRevealControls').style.display = isHost ? 'flex' : 'none';
-      showScreen('screen-online-reveal');
-    }
-
-    function submitOnlineVote(target) {
-      document.getElementById('onlineVoteSection').style.display = 'none';
-      document.getElementById('onlineVoteWait').style.display = 'block';
-
-      if (isHost) {
-        onlineVotes[myOnlineName] = target;
-        checkAllOnlineVotes();
-      } else {
-        hostConn.send({ type: 'vote', voter: myOnlineName, target: target });
-      }
+      var list = document.getElementById('onlineVoteAnswers');
+      list.innerHTML = '';
+      answersList.forEach(function(item) {
+        var row = document.createElement('div');
+        row.className = 'list-item';
+        row.innerHTML = '<strong>' + item.name + '</strong><span>' + item.answer + '</span>';
+        list.appendChild(row);
+      });
+      var btns = document.getElementById('onlineVoteButtons');
+      btns.innerHTML = '';
+      onlinePlayers.forEach(function(p) {
+        if (p.id === myPeerId) return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn secondary';
+        b.textContent = p.name;
+        b.onclick = function() {
+          if (myOnlineVote) return;
+          myOnlineVote = p.id;
+          document.getElementById('onlineVoteWait').style.display = 'block';
+          if (isHost) {
+            onlineVotes[myPeerId] = p.id;
+            checkAllOnlineVotes();
+          } else if (hostConn && hostConn.open) {
+            hostConn.send({ type: 'vote', target: p.id });
+          }
+        };
+        btns.appendChild(b);
+      });
+      showScreen('screen-online-vote');
     }
 
     function checkAllOnlineVotes() {
-      if (!onlineRoundActive || !onlineRoundData) return;
-      if (Object.keys(onlineVotes).length >= onlinePlayers.length) {
-        onlineRoundActive = false;
-        var counts = {};
-        var voters = Object.keys(onlineVotes);
-        for (var i = 0; i < voters.length; i++) {
-          var t = onlineVotes[voters[i]];
-          counts[t] = (counts[t] || 0) + 1;
-        }
-        var maxV = -1, top = [];
-        var candidates = Object.keys(counts);
-        for (var j = 0; j < candidates.length; j++) {
-          var n = candidates[j], c = counts[n];
-          if (c > maxV) { maxV = c; top = [n]; }
-          else if (c === maxV) top.push(n);
-        }
-
-        var impName = onlineRoundData.imposterName;
-        var caught = top.length === 1 && top[0] === impName;
-        if (caught) {
-          for (var k = 0; k < onlinePlayers.length; k++) {
-            var pn = onlinePlayers[k].name;
-            if (pn !== impName) scores[pn] = (scores[pn] || 0) + 1;
-          }
-        } else {
-          scores[impName] = (scores[impName] || 0) + 2;
-        }
-
-        var resPayload = {
-          type: 'result',
-          caught: caught,
-          imposterName: impName,
-          majorityQ: onlineRoundData.majorityQ,
-          imposterQ: onlineRoundData.imposterQ,
-          scores: scores
-        };
-        renderOnlineResult(resPayload);
-        for (var m = 0; m < guestConns.length; m++) {
-          guestConns[m].send(resPayload);
-        }
-      }
-    }
-
-    function renderOnlineResult(data) {
-      var banner = document.getElementById('winnerBanner');
-      if (data.caught) {
-        banner.classList.remove('nassab-won');
-        document.getElementById('winnerEmoji').textContent = '🎉🔥';
-        document.getElementById('winnerTitle').textContent = 'كفشتوا النصّاب! فازوا الجماعة!';
-        document.getElementById('winnerSubtitle').textContent = 'النصّاب كان (' + data.imposterName + ')!';
-      } else {
-        banner.classList.add('nassab-won');
-        document.getElementById('winnerEmoji').textContent = '😈👑';
-        document.getElementById('winnerTitle').textContent = 'فاز النصّاب (' + data.imposterName + ')!';
-        document.getElementById('winnerSubtitle').textContent = 'قدر يمشيها عليكم!';
-      }
-
-      document.getElementById('resMajorityQ').textContent = data.majorityQ;
-      document.getElementById('resNassabName').textContent = data.imposterName;
-      document.getElementById('resNassabQ').textContent = data.imposterQ;
-
-      if (isHost) {
-        document.getElementById('nextRoundBtn').style.display = 'flex';
-        document.getElementById('guestNextWait').style.display = 'none';
-      } else {
-        document.getElementById('nextRoundBtn').style.display = 'none';
-        document.getElementById('guestNextWait').style.display = 'block';
-      }
-
-      localPlayers = onlinePlayers.map(function(p) { return p.name; });
-      scores = data.scores;
-      renderScoreboard();
-      showScreen('screen-result');
-      launchConfetti();
-    }
-
-    function getShareUrl() {
-      try {
-        var url = new URL(window.location.href);
-        url.searchParams.set('room', roomCode);
-        return url.toString();
-      } catch (e) {
-        var base = window.location.href.split('?')[0].split('#')[0];
-        return base + '?room=' + encodeURIComponent(roomCode);
-      }
-    }
-
-    function getShareMessage() {
-      return 'حياكم في لعبة alna9ab (النصّاب) 🕵️🔥\nكود الغرفة: ' + roomCode + '\nادخلوا من الرابط:\n' + getShareUrl();
-    }
-
-    function updateShareLinks() {
-      var waBtn = document.getElementById('whatsappShareBtn');
-      if (waBtn && roomCode) {
-        waBtn.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(getShareMessage());
-      }
-    }
-
-    function handleWhatsAppClick(e) {
-      updateShareLinks();
-      var waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(getShareMessage());
-      if (window.self !== window.top) {
-        if (e && e.preventDefault) e.preventDefault();
-        var win = window.open(waUrl, '_blank', 'noopener,noreferrer');
-        if (!win) {
-          try { window.top.location.href = waUrl; } catch (err) { window.location.href = waUrl; }
-        }
-        return false;
-      }
-      return true;
-    }
-
-    function copyRoomLink() {
-      var link = getShareUrl();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link).then(function() {
-          alert('تم نسخ رابط الغرفة! أرسله لأصدقائك.');
-        }).catch(function() {
-          fallbackCopy(link);
-        });
-      } else {
-        fallbackCopy(link);
-      }
-    }
-
-    function fallbackCopy(text) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      alert('تم نسخ رابط الغرفة! أرسله لأصدقائك.');
-    }
-
-    function leaveOnlineRoom() {
-      if (peer) { try { peer.destroy(); } catch (e) {} }
-      isOnlineMode = false;
+      if (!isHost || !onlineRoundActive) return;
+      if (Object.keys(onlineVotes).length < onlinePlayers.length) return;
       onlineRoundActive = false;
-      goHome();
-    }
-
-    renderCategoryGrids();
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var r = params.get('room');
-      if (r && r.length === 4) {
-        openOnlineLobby();
-        document.getElementById('joinRoomCodeInput').value = r;
-      }
-    } catch (e) {}
-
-    function escapeHTML(str) {
-      return String(str).replace(/[&<>"']/g, function(m) {
-        return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m];
+      var tally = {};
+      Object.keys(onlineVotes).forEach(function(voterId) {
+        var targetId = onlineVotes[voterId];
+        tally[targetId] = (tally[targetId] || 0) + 1;
       });
+      var topId = onlineRoundData.imposterId, maxV = -1;
+      Object.keys(tally).forEach(function(id) {
+        if (tally[id] > maxV) { maxV = tally[id]; topId = id; }
+      });
+      var caught = topId === onlineRoundData.imposterId;
+      var breakdown = onlinePlayers.map(function(p) {
+        return { name: p.name, answer: onlineAnswers[p.id] || '—', votes: tally[p.id] || 0 };
+      });
+      var resultMsg = {
+        type: 'round_result',
+        caught: caught,
+        imposterName: onlineRoundData.imposterName,
+        majorityQ: onlineRoundData.majorityQ,
+        imposterQ: onlineRoundData.imposterQ,
+        breakdown: breakdown
+      };
+      broadcastOnline(resultMsg);
+      renderOnlineResult(resultMsg);
     }
 
-    var confettiAnim = null;
-    function launchConfetti() {
-      var canvas = document.getElementById('confettiCanvas');
-      var ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      var colors = ['#FF5A36', '#FFB703', '#06D6A0', '#3B82F6', '#7209B7'];
-      var pieces = [];
-      for (var i = 0; i < 85; i++) {
-        pieces.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height - canvas.height,
-          r: Math.random() * 7 + 4,
-          c: colors[Math.floor(Math.random() * colors.length)],
-          vy: Math.random() * 3 + 2,
-          vx: Math.random() * 2 - 1
-        });
+    function renderOnlineResult(msg) {
+      document.getElementById('resultHeadline').textContent = msg.caught ? '🎉 صادوا النصّاب!' : '😈 النصّاب رقّعها وفاز!';
+      document.getElementById('resultDetails').textContent = 'النصّاب كان: ' + msg.imposterName + ' | سؤال الأغلبية: ' + msg.majorityQ + ' | سؤال النصّاب: ' + msg.imposterQ;
+      var box = document.getElementById('resultBreakdown');
+      box.innerHTML = '';
+      (msg.breakdown || []).forEach(function(item) {
+        var row = document.createElement('div');
+        row.className = 'list-item';
+        row.innerHTML = '<span><strong>' + item.name + '</strong>: ' + item.answer + '</span><span>أصوات: ' + item.votes + '</span>';
+        box.appendChild(row);
+      });
+      showScreen('screen-result');
+    }
+
+    function playNextRound() {
+      stopConfetti();
+      if (isOnlineMode) {
+        if (!isHost) return;
+        onlineAnswers = {};
+        onlineVotes = {};
+        onlineRoundActive = false;
+        hostStartOnlineRound();
+      } else {
+        beginLocalRound();
       }
-
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (var j = 0; j < pieces.length; j++) {
-          var p = pieces[j];
-          ctx.fillStyle = p.c;
-          ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
-          p.y += p.vy;
-          p.x += p.vx;
-          if (p.y > canvas.height) p.y = -10;
-        }
-        confettiAnim = requestAnimationFrame(draw);
-      }
-      draw();
     }
 
-    function stopConfetti() {
-      if (confettiAnim) cancelAnimationFrame(confettiAnim);
-      var canvas = document.getElementById('confettiCanvas');
-      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-    }
+    updateRemainingUI();
   </script>
 </body>
 </html>
