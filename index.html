@@ -1655,11 +1655,16 @@
       }
     }
 
-    function playNextRound() {
-      if (!canRunAction()) return;
+  function playNextRound() {
       stopConfetti();
+      __actionLockUntil = 0;
       if (isOnlineMode) {
-        if (isHost) hostStartOnlineRound();
+        if (isHost) {
+          onlineAnswers = {};
+          onlineVotes = {};
+          onlineRoundActive = false;
+          hostStartOnlineRound();
+        }
       } else {
         beginLocalRound();
       }
@@ -1945,10 +1950,10 @@
       }
     }
 
-    function hostStartOnlineRound() {
-      if (!canRunAction()) return;
+   function hostStartOnlineRound() {
       if (onlinePlayers.length < 3) return;
       stopConfetti();
+      __actionLockUntil = 0;
       onlineRoundActive = true;
       var qPair = pickUniqueQuestion();
       var catMeta = getCategoryMeta(qPair.cat);
@@ -1962,6 +1967,29 @@
         imposterQ: qPair.i,
         imposterName: onlinePlayers[impIdx].name
       };
+
+      var hostIsImp = impIdx === 0;
+      document.getElementById('onlineQuestionCatBadge').textContent = 'فئة: ' + catLabel;
+      document.getElementById('onlineSecretQ').textContent = hostIsImp ? qPair.i : qPair.m;
+      document.getElementById('onlineAnswerInput').value = '';
+      document.getElementById('submitOnlineAnsBtn').style.display = 'flex';
+      document.getElementById('onlineAnswerWait').style.display = 'none';
+      document.getElementById('hostQuestionControls').style.display = 'flex';
+      showScreen('screen-online-question');
+
+      for (var i = 1; i < onlinePlayers.length; i++) {
+        var p = onlinePlayers[i];
+        var isImp = i === impIdx;
+        var conn = guestConns.find(function(c) { return c.peer === p.id; });
+        if (conn) {
+          conn.send({
+            type: 'start_round',
+            catName: catLabel,
+            question: isImp ? qPair.i : qPair.m
+          });
+        }
+      }
+    }
 
       var hostIsImp = impIdx === 0;
       document.getElementById('onlineQuestionCatBadge').textContent = 'فئة: ' + catLabel;
